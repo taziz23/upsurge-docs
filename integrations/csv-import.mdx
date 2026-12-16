@@ -26,7 +26,7 @@ Only one CSV import can be active for a site at a time.
 Headers are case-sensitive and each may appear at most once. Any column that is not a standard column must be either mapped to a product field or marked as ignored; otherwise the import is rejected with `Unsupported CSV columns`.
 
 | Column | Required | Accepted value |
-|---|---:|---|
+| --- | --: | --- |
 | `sku` | Yes | Non-empty, at most 100 characters; identifies an existing product within the selected site |
 | `name` | Yes | Non-empty, at most 255 characters |
 | `price` | Yes | Non-negative number |
@@ -69,20 +69,16 @@ Columns mapped in **Product fields** import metadata such as color, size, materi
 - Variant-scoped mappings require `variant_id` or `variant_sku` on the row. CSV import updates existing variants; it cannot create variants.
 - Value aliases configured on the mapping are applied, for example `Navy Blue = Navy`.
 
-<Tip>
+<Check>
+  **To clear a value**
 
-**To clear a value**
-
-
-A blank optional cell means “leave unchanged,” not “delete.” Use the product editor or Product API to clear a standard field. For a mapped metadata column, use `__CLEAR__`.
-
-
-</Tip>
+  A blank optional cell means “leave unchanged,” not “delete.” Use the product editor or Product API to clear a standard field. For a mapped metadata column, use `__CLEAR__`.
+</Check>
 
 ## Job lifecycle
 
 | Status | Meaning |
-|---|---|
+| --- | --- |
 | `uploading` | The resumable file upload has not been finalized. |
 | `queued` | Upload metadata passed validation and processing is waiting to start or resume. |
 | `processing` | Rows are being parsed and upserted. |
@@ -175,7 +171,7 @@ The error-report endpoint returns a temporary redirect to a private, five-minute
 ## Common errors
 
 | Error | Cause and fix |
-|---|---|
+| --- | --- |
 | `403 Website not found or not owned by merchant` | Use a site from the authenticated workspace. |
 | `409 An import is already active for this website` | Wait for or cancel the existing site import. |
 | Unsupported, missing, or duplicate headers | Start from the downloaded template. Map or ignore every extra column in **CSV preview**. |
