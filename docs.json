@@ -19,7 +19,9 @@
           {
             "group": "Getting started",
             "icon": "rocket",
-            "pages": []
+            "pages": [
+              "getting-started"
+            ]
           }
         ]
       },
