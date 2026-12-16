@@ -48,12 +48,20 @@
           {
             "group": "Analytics",
             "icon": "chart-column",
-            "pages": []
+            "pages": [
+              "analytics",
+              "analytics/conversions",
+              "analytics/partner-attribution"
+            ]
           },
           {
             "group": "Customers",
             "icon": "contact-round",
-            "pages": []
+            "pages": [
+              "customers",
+              "customers/audiences",
+              "customers/leads"
+            ]
           }
         ]
       },

@@ -1,0 +1,63 @@
+---
+title: "Partner attribution"
+description: "See the orders credited to your affiliate networks and partners, with revenue, commission, contribution, and whether each network verified the order."
+---
+
+The **Partner attribution** data source in Analytics shows the orders credited to your affiliate networks and their partners: AWIN, CJ, and any network you register yourself. Each order appears once, with its revenue, commission, partner contribution, and whether the network verified it.
+
+Open **Dashboard → Analytics**, then choose **Partner attribution** under **Filters → Data source**. The link `/dashboard/analytics?data_source=partner_attribution` opens it directly.
+
+## Before you start
+
+- Turn on partner attribution for the site in [Settings → Partner attribution](/workspace#partner-attribution), and register any networks Upsurge does not connect to.
+- Send orders from your server to [`/partner-attribution/conversions`](/developers/api/partner-attribution#ingest-trusted-conversions), with the partner touches that led to them. Browser purchase events alone are not credited to partners.
+- Connect AWIN or CJ in [Integrations](/integrations/third-party-connections#ads-and-analytics) to verify their orders against the network's transaction report.
+
+## Who gets credit
+
+The most recent eligible partner click within the site's attribution window gets the credit, whichever network it belongs to. Earlier clicks from other partners are assists. A voucher mapped to a partner is used only when the order has no eligible click.
+
+- An AWIN or CJ click carries the network's click ID (`awc` or `cjevent`).
+- A click from a registered network carries a partner ID. Registered networks never carry click IDs.
+
+Because the last click wins across all networks, a registered network's click after an AWIN or CJ click takes the credit. AWIN or CJ then receives no server-side submission for that order, although its own browser tag may still record it.
+
+## Verification
+
+Every credited order has a verification state:
+
+| State | Meaning |
+|---|---|
+| **Verified** | The network's transaction report matched the order. Orders the network reported that Upsurge never tracked are shown as **Reported by network** and count as verified. |
+| **Pending** | The order is credited to a connected AWIN or CJ account, and the network has not reported it yet. |
+| **Not confirmed** | The network had not reported the order 7 days after it was placed. |
+| **Unverified** | The order is credited to a network Upsurge cannot check, such as one you registered, or to AWIN or CJ without a connection for the site. |
+| **Unknown** | The order was recorded before Upsurge started checking orders with networks. |
+
+Upsurge keeps reading AWIN and CJ reports for 90 days, so a **Not confirmed** order, or an unverified AWIN or CJ order, can still become **Verified**. Orders credited to a registered network stay **Unverified**. Verification does not change the order's revenue. The network's own status (pending, approved, declined, or cancelled) is shown separately: a declined order is still verified.
+
+## Read the results
+
+The view uses the site and dates selected at the top of Analytics. Dates follow the site's reporting timezone, or UTC with **All sites**.
+
+- **Orders**, **Revenue**, **Commission**, and **Partner contribution** sum each order once.
+  - **Commission** is the network's confirmed commission for verified orders, and your [commission estimate](/workspace#partner-attribution) for the rest. Its basis shows how much is **Confirmed**, **Estimated**, and **Unknown**.
+  - When a network reports a verified order in a different currency from the order, the order stays **Verified**, but until the network declines or cancels it, its commission is your estimate in the order's currency, counted as **Estimated**. Upsurge never converts currencies.
+  - **Partner contribution** is gross profit less commission, over the orders where both are known. It reads as unavailable rather than zero when no order has both.
+  - **Assists** are listed under the totals and never added to them: an assisted order already counts under the partner credited with it.
+- **Partner results over time** shows revenue, orders, commission, or contribution by day, week, or month.
+- **Partner breakdown** lists results by network, partner, role, and verification state, with the network's own status counts.
+
+Filter by network, verification state, attribution role, partner ID, voucher, or landing page. Amounts in different currencies are never added together: when the results hold more than one currency, choose the one to show.
+
+Select **Export CSV** to download the breakdown in the selected currency. It contains totals only, never order or click IDs, and requires the **Export analytics** permission.
+
+## Partner attribution and the Affiliate traffic channel
+
+The **Affiliate** traffic channel in the other data sources is read from UTM tags on storefront visits: a `utm_medium` containing `affiliate` or `partner`. It counts sessions and activity whether or not an order followed, and it does not credit partners.
+
+Partner attribution counts orders: the ones your server sent, credited to a network and partner from their clicks or vouchers, and the ones AWIN or CJ reported that Upsurge never tracked. The two can differ, and **All data sources** does not include partner results, because those orders are already part of your store orders.
+
+## AWIN and CJ connection health
+
+The last successful sync, the orders the network verified, failed syncs, and orders that could not be sent are shown on each AWIN or CJ connection in [Integrations](/integrations/third-party-connections#ads-and-analytics). Results refresh automatically; you can also refresh up to 90 days there.
