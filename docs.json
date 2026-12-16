@@ -34,7 +34,12 @@
         "group": "Growth",
         "pages": [
           "campaigns",
-          "workflows"
+          "workflows",
+          "experiments",
+          "recommendations",
+          "smart-search",
+          "overlays",
+          "chatbots"
         ]
       },
       {
