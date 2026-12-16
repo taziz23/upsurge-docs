@@ -1,0 +1,25 @@
+---
+title: "Choose a storefront integration"
+description: "Decide who renders products and who tracks visits for script, plugin, React, mixed widget and server-rendered storefronts."
+---
+
+Start with the part of the storefront you want to own. A theme can run the CDN snippet without a JavaScript build. For custom product cards, the private preview puts search results and click handlers in your application.
+
+| Your storefront | Start here | Who reports page views? |
+| --- | --- | --- |
+| Existing theme or a site with a script slot | [Install the CDN snippet](/developers/sdk/installation). Add [Smart Search](/developers/sdk/smart-search) where you need it. | The snippet can report the initial page and browser navigation after analytics consent. |
+| Shopify or WooCommerce with Upsurge installed | Keep the platform integration. Check the [storefront connection](/getting-started/connect-storefront) before adding any code. | Shopify's pixel handles visits. WooCommerce uses its installed tracker. |
+| Custom JavaScript or React cards | Use the [headless preview](/developers/sdk/headless-preview). Choose the TypeScript client alone or add the React provider and hooks. | Your storefront reports each committed visit once. |
+| Custom cards with managed chat or offers | Add [widget components](/developers/sdk/headless-preview#mixed-widgets) under the same provider. | Your storefront still owns visits. Campaign targeting can react to navigation independently. |
+| Next.js with products in the initial HTML | Add a [server-side query and hydration](/developers/sdk/headless-preview#server-rendering) to the React setup. | The server supplies results. Keep one browser navigation handler. |
+| A backend that renders the whole page | Follow the [server API guide](/developers/api/server-side-search-and-recommendations) for search, clicks and orders. | Your application owns visits and consent. |
+
+## Keep one browser owner
+
+Pick one of the snippet, the platform installation or the preview client per page. A mixed installation means custom cards and managed widgets sharing **one client**. Loading the CDN core alongside the provider can cause an ownership error. Sharing the same site ID does not combine two trackers.
+
+The [CDN configuration](/developers/sdk/configuration) offers automatic page views. If your router sends them, disable both automatic options in the snippet. In the preview, report only committed navigation, including the first visit if you count it. Rendering a card, opening chat, filtering results and hydrating a page do not each count as a visit.
+
+## Before using a real site
+
+Register the exact storefront origin. Connect the [consent manager](/developers/sdk/identity-and-privacy) before expecting optional events. Use a site ID in the browser and keep keys for server requests in server configuration. For a credential-free trial, start with the [local playground](/developers/sdk/headless-preview#local-playground).

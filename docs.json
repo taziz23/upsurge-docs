@@ -100,7 +100,9 @@
             "icon": "settings",
             "pages": [
               "workspace",
-              "workspace/sites-and-api-keys"
+              "workspace/sites-and-api-keys",
+              "workspace/team-and-roles",
+              "workspace/notifications"
             ]
           }
         ]
@@ -111,7 +113,12 @@
           {
             "group": "Browser SDK",
             "icon": "code",
-            "pages": []
+            "pages": [
+              "developers/sdk",
+              "developers/sdk/storefront",
+              "developers/sdk/installation",
+              "developers/sdk/headless-preview"
+            ]
           },
           {
             "group": "API reference",

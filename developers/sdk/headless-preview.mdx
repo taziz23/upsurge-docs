@@ -1,0 +1,193 @@
+---
+title: "TypeScript and React preview"
+description: "Run the local Next.js shop, integrate search and recommendations, and add managed chat, offers and server rendering."
+---
+
+The private preview includes a working Next.js app and four ESM packages with TypeScript declarations. Use the archive supplied with your preview. The `@upsurgehq` packages are unpublished. Use the four matching `0.1.0-preview.7` archives from this kit. If you use a theme or plugin, start with [Choose a storefront integration](/developers/sdk/storefront).
+
+Each package includes the Upsurge Storefront SDK License in `LICENSE`. Production use of this preview requires written permission from Upsurge. Keep the license and applicable notices with distributed copies. Browser apps can serve them in an accessible notices file.
+
+## Local playground
+
+Use Node.js 22 and npm in a POSIX shell. From the directory containing the archive, run the following commands.
+
+```sh
+tar -xzf upsurgehq-playground.tgz
+cd upsurge-playground
+npm ci
+npm run typecheck
+npm run dev:local
+```
+
+The first install needs registry access or a populated npm cache for Next.js and other public dependencies. The four Upsurge packages come from `vendor/`. Local mode ignores configured site credentials and uses bundled product data, images and fonts.
+
+1. Open [Sneaker Deals](http://127.0.0.1:3107/?q=Metro) and check for **Local demo**. View the page with JavaScript disabled to verify that the server sends two matching products. Re-enable JavaScript and reload for the interactive steps.
+2. Clear the search. Open **Privacy**, check **Analytics** and search for **Metro**. Open a result and allow personalization. Select a pair under **More like this**.
+3. Choose **Simulate purchase**. The **Simulated events** panel shows the latest event first. Look for one `recommendation_click` and one `purchase`. Nothing leaves this tab. No order, payment or dashboard conversion is created.
+4. Turn on **Marketing** with **Personalization** enabled. Ask a question in **Demo chat** or select **Demo offer** to see the four pairs under $155. Withdraw either permission to remove both widgets. Turn off Analytics to clear the event history.
+
+The demo uses the React hooks and widget lifecycle with local search, predetermined replies and a sample offer. A connected site uses its own catalog and eligible campaigns.
+
+## Install in your app
+
+Copy `vendor/` to your project. For a React application with managed widgets and a Node.js server, install the matching files together.
+
+```sh
+npm install ./vendor/upsurgehq-core-0.1.0-preview.7.tgz ./vendor/upsurgehq-react-0.1.0-preview.7.tgz ./vendor/upsurgehq-widgets-0.1.0-preview.7.tgz ./vendor/upsurgehq-server-0.1.0-preview.7.tgz
+```
+
+For plain JavaScript, install just the core tarball. Add the React tarball for hooks and the widgets tarball for managed surfaces. You can install the server tarball independently on a backend. Keep its imports on the server.
+
+## Connect a test site
+
+Use an authorized staging site. Register `http://127.0.0.1:3107` as a storefront origin and publish a Smart Search configuration with indexed products. Stop the local process. Create `.env.local` in the playground directory with your staging site ID.
+
+```dotenv
+NEXT_PUBLIC_UPSURGE_SITE_ID=site_replace_me
+NEXT_PUBLIC_UPSURGE_ENVIRONMENT=staging
+```
+
+Run `npm run dev` and check for **Staging**. This makes real requests, can consume allowance and can record events. The local inspector and simulated purchase disappear. Add `NEXT_PUBLIC_UPSURGE_COLLECTION` only for a published collection slug. Use `npm run dev:local` to return to local mode. In your own application, set the environment explicitly. The SDK defaults to production.
+
+## Use the browser client
+
+Create a client once for the lifetime of your storefront. The public site ID selects the site. The client handles browser authentication. Leave out the CDN snippet. Here is a plain TypeScript integration.
+
+```ts
+import { createUpsurgeClient, type Consent } from '@upsurgehq/core';
+
+export function startStore(siteId: string, choices: Consent) {
+  const client = createUpsurgeClient({ siteId, environment: 'staging', initialConsent: choices });
+  return {
+    search: (q: string) => client.search({ q }),
+    onPrivacyChange: (next: Consent) => client.setConsent(next),
+    onVisit() {
+      if (client.getConsent().analytics) {
+        client.track('page_view', { page_url: location.origin + location.pathname });
+      }
+    },
+    dispose: () => client.shutdown(),
+  };
+}
+```
+
+Call `onVisit` once from the router's committed navigation callback. Await `dispose()` when removing the storefront. With React, use the provider below as your sole client owner instead.
+
+## Render search and recommendations
+
+Place the provider above your cards. Put hooks inside client components. Pass the original product to `getItemProps` and spread the returned props on its interactive element. These handlers retain click position and track visible recommendations. Avoid also reporting those events manually.
+
+```tsx
+'use client';
+
+import { useState } from 'react';
+import { UpsurgeProvider, useSearch, useConsent, useRecommendations } from '@upsurgehq/react';
+
+function Similar({ productId }: { productId: string }) {
+  const related = useRecommendations({ context: 'product_page', productId, limit: 3 });
+  if (related.error) return <button onClick={related.refetch}>Retry suggestions</button>;
+  return <section aria-label="Similar products">
+    {related.products.map(p => (
+      <a key={p.product_id} href={'/products/' + encodeURIComponent(p.product_id)}
+        {...related.getItemProps(p)}>{p.name}</a>
+    ))}
+  </section>;
+}
+
+function Catalog() {
+  const [q, setQuery] = useState('');
+  const [selected, select] = useState<string>();
+  const { consent } = useConsent();
+  const results = useSearch({ q }, { debounceMs: 180 });
+  return <>
+    <label>Search <input value={q} onChange={e => setQuery(e.target.value)} /></label>
+    {results.isLoading && <p role="status">Searching…</p>}
+    {results.error && <button onClick={results.refetch}>Retry search</button>}
+    {results.products.map(p => {
+      const item = results.getItemProps(p);
+      return <button key={p.product_id} onClick={() => { item.onClick(); select(p.product_id); }}>
+        {p.title}
+      </button>;
+    })}
+    {selected && consent.personalization && <Similar productId={selected} />}
+  </>;
+}
+
+export function Store({ siteId }: { siteId: string }) {
+  return <UpsurgeProvider siteId={siteId} environment="staging">
+    <Catalog />
+  </UpsurgeProvider>;
+}
+```
+
+### Consent and sign-in
+
+The npm client and React provider never show the [CDN Privacy tab](/developers/sdk/identity-and-privacy#storefront-privacy-tab) or grant purposes based on location. Both paths respect Global Privacy Control for advertising and partner attribution.
+
+Start with known choices from your consent manager in `initialConsent`. Omitted purposes start off. Forward changes, including withdrawals, to `setConsent` from `useConsent()`. A partial update leaves other choices unchanged. Here is a personalization control for the provider above.
+
+```tsx
+'use client';
+
+import { useConsent } from '@upsurgehq/react';
+
+export function Personalization() {
+  const { consent, setConsent } = useConsent();
+  return <label>
+    <input type="checkbox" checked={consent.personalization}
+      onChange={e => setConsent({ personalization: e.target.checked })} />
+    Personalize my suggestions
+  </label>;
+}
+```
+
+Analytics controls event reporting. Personalization controls shopper context and browser recommendations. For a signed-in shopper with personalization consent, obtain a short-lived profile token from your trusted backend. Get the existing client with `useUpsurge()` and call `client.setProfileToken(token)`. Refresh the token for the same shopper. On logout or account change, call `client.reset()` before supplying a different token. Keep signing credentials on your server.
+
+## Mixed widgets
+
+Add these components alongside `<Catalog />` inside the existing provider. Mount only what you need. Keep the same page-view handler. In a connected app, chat and offers require both personalization and marketing consent and an eligible campaign. Confirm that your test CDN serves the matching `4.2.0` feature scripts. The preview archive does not deploy them. If a script is missing or uses an incompatible storage format, its feature stays off. Catalog search can still work.
+
+```tsx
+'use client';
+
+import { UpsurgeChat, UpsurgeOverlays } from '@upsurgehq/widgets/react';
+
+export function Campaigns() {
+  return <><UpsurgeChat /><UpsurgeOverlays /></>;
+}
+```
+
+## Server rendering
+
+For connected Next.js server rendering, request [server access](/developers/api/server-side-search-and-recommendations#get-access). Give a matching staging key the `search:read` permission. Set `UPSURGE_SECRET_KEY` only on the server and restart the app. Never use a `NEXT_PUBLIC_` prefix for the key.
+
+In a server-only module, create a fresh request context using the current consent and a stable visit ID from your own session. Keep the result private to that request.
+
+```ts
+import { createUpsurgeServerClient, type ShopperContext } from '@upsurgehq/server';
+
+export function searchForVisit(siteId: string, apiKey: string, shopper: ShopperContext, q: string) {
+  const api = createUpsurgeServerClient({ siteId, apiKey, environment: 'staging' });
+  return api.forRequest(shopper).search({ q });
+}
+```
+
+Follow the working example in the archive.
+
+- **`app/server-catalog.ts`** imports `server-only` and selects public product fields and click metadata. Keep keys, session identifiers, tokens and private attributes out of browser props and shared caches.
+- **`app/page.tsx`** generates a fresh random `requestKey` for this render. The example starts anonymous. Use your trusted session in a real store.
+- **`app/storefront.tsx`** passes the same key to the provider and the snapshot. Pass the snapshot as `initialData` to `useSearch` or `useCollection`. Matching results hydrate without another query. A different request, site or shopper context needs fresh results.
+
+For a real checkout, enable revenue attribution for the site and client, await `client.flush()` and pass the available `client.getJourneyToken()` to your checkout server. Report authoritative orders with a stable order ID and idempotency key. See [conversion tracking](/developers/sdk/conversion-tracking).
+
+## Versioning and troubleshooting
+
+Pin the matching preview files and commit your lockfile. The browser packages are tested with React 18.2 and 19 and TypeScript 5 and 6. The included Next.js app uses React 19. Preview interfaces can change before v1. Replace the set together when upgrading and keep the previous archive and lockfile for rollback. CDN releases follow the [snippet installation](/developers/sdk/installation) separately.
+
+| Symptom | What to check |
+| --- | --- |
+| npm looks for an Upsurge package online | Copy the matching tarballs and install them together using local paths. Check that the app resolves a single copy of React. |
+| A second tracker tries to start | Remove the extra snippet, client or provider. For a shared client, unmount its consumers before awaiting shutdown. |
+| No suggestions or widgets | Check the current choices in Privacy. For connected tests, check the index, campaign eligibility and registered origin. |
+| No server-rendered cards | Without a key or when access is disabled, the connected example uses browser search. Check site, environment and key scope. Other errors show a manual retry to avoid a duplicate request. |
+| Duplicate events | Use one router handler for visits and one set of item handlers per card. Check that the snapshot and provider share the same request key. |
