@@ -20,14 +20,22 @@
             "group": "Getting started",
             "icon": "rocket",
             "pages": [
-              "getting-started"
+              "getting-started",
+              "getting-started/account-and-workspace",
+              "getting-started/connect-storefront",
+              "getting-started/first-event",
+              "getting-started/troubleshooting",
+              "getting-started/merchant-assistant"
             ]
           }
         ]
       },
       {
         "group": "Growth",
-        "pages": []
+        "pages": [
+          "campaigns",
+          "workflows"
+        ]
       },
       {
         "group": "Performance",
