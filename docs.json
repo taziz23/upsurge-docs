@@ -130,7 +130,13 @@
             "group": "API reference",
             "icon": "code",
             "pages": [
-              "developers/api"
+              "developers/api",
+              "developers/api/authentication",
+              "developers/api/events",
+              "developers/api/server-side-search-and-recommendations",
+              "developers/api/partner-attribution",
+              "developers/api/endpoints",
+              "developers/api/errors-and-limits"
             ]
           }
         ]
