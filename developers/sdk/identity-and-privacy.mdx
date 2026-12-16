@@ -1,0 +1,134 @@
+---
+title: "Identity and Privacy"
+description: "Browser sessions, authenticated user identity, DNT, optional fingerprinting, and personalization consent."
+---
+
+The SDK separates session, authenticated-user, and optional device identity. Keep each identifier within the merchant workspace that created it.
+
+## Storefront Privacy tab
+
+The headless npm and React clients leave consent to the storefront. They start with all optional purposes off and never open the Privacy tab.
+
+Starting with SDK 4.0.0, a storefront that loads the CDN script without consent settings gets a small **Privacy** tab at the bottom left. It opens on request and keeps the same label after a choice. Visitors can accept or reject all three purposes, use the sliders button to choose individually, or minimize the card without changing anything. The tab reopens saved settings for withdrawal.
+
+| Visitor without a saved choice | Analytics, personalization and marketing |
+| --- | --- |
+| EU, UK or California | Off until the visitor opts in |
+| Unknown country or unresolved US state | Off until the visitor opts in |
+| Other known locations | On once the policy and controls have loaded |
+| Global Privacy Control (GPC) in any location | Off even with an earlier grant. The tab explains the browser opt-out. |
+
+The fallback never enables ad-platform sharing or fingerprinting. The location decision comes from the network connection and may differ from the visitor’s residence. These defaults describe SDK behavior. Review the rules for the markets you serve before relying on them.
+
+The tab saves only explicit choices in first-party local storage for 182 days. The 4.2 preview separates them by API origin and site ID. The fallback checks saved choices on page load. If storage is unavailable, a new choice applies on this page only. SDK 3.x has no tab and keeps all optional processing off without merchant consent.
+
+## Identity layers
+
+| Identifier | Source | Behavior |
+| --- | --- | --- |
+| `session_id` | SDK session manager | Memory-only before consent; persisted after a processing purpose is granted; rotates after inactivity or reset. |
+| `user_id` | Your `identify()` call | Optional merchant-scoped authenticated user ID. |
+| `device_id` | SDK device identity | Random and memory-only before consent; persisted after grant; separately consented fingerprinting can replace it. |
+
+Identify a user after your storefront authentication succeeds and analytics or personalization consent has been granted:
+
+```js
+window.upsurge.identify('customer_48291', {
+  customer_segment: 'loyalty_member',
+});
+```
+
+On logout or account switching:
+
+```js
+window.upsurge.setProfileToken();
+window.upsurge.reset();
+```
+
+<Warning>
+  **Do not send raw personal data**
+
+  Do not use email addresses, phone numbers, postal addresses, IP addresses, or other direct identifiers as browser event properties. Use your merchant-scoped user ID and consented, non-sensitive traits.
+</Warning>
+
+## Signed-in customers
+
+`identify()` labels events with your customer ID, but any script on a page can call it with any ID. So browser requests use what Upsurge knows about a customer (profile fields like `{{profile.first_name}}`, customer groups, cohorts, order history) only when your server vouches for who is signed in. Without that, overlays, chatbots, recommendations, Smart Search and workflows personalize by the visitor's own device and session, and the visitor's events update only that device's profile and audiences.
+
+Shopify and WooCommerce storefronts do this automatically through the Upsurge app and plugin. On a custom storefront, mint a token on your server with a secret API key that has `profiles:write`:
+
+```bash
+curl -X POST https://api.upsur.ge/api/v1/profile-tokens \
+  -H "X-API-Key: $UPSURGE_SECRET_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"merchant_user_id":"customer_48291"}'
+```
+
+The response carries `data.profile_token` and `data.expires_at`. Mint it only for the customer your storefront just authenticated, and only after they allowed personalization. Pass it to the page with the signed-in session, then:
+
+```js
+window.upsurge.identify('customer_48291');
+window.upsurge.setProfileToken(profileToken);
+```
+
+Tokens last five minutes. Fetch a new one from your server and call `setProfileToken()` again before `expires_at`; an expired token never breaks the page, it just leaves the visitor anonymous. Never send the secret key to the browser, and keep `profiles:write` keys on servers you trust: they can mint a token for any of your customers. Shopify and WooCommerce customer IDs (`shopify:…`, `woocommerce:…`) are refused here; those stores' own integrations issue their tokens.
+
+## Do Not Track
+
+Set `respectDoNotTrack: true` if your privacy policy treats the browser DNT preference as an opt-out. When DNT is present, the SDK disables tracking during initialization.
+
+## Global Privacy Control
+
+With merchant-managed consent, from SDK 3.5.0 the browser's Global Privacy Control signal (`navigator.globalPrivacyControl`) wins over the site's consent for two things. First, `advertising` stays off whatever the initial `consent` or `setConsent()` says, and events carry `advertising_consent: false` even on a site that never supplies an advertising choice, so a signed-in shopper's profile records the denial. Second, partner attribution captures, decorates, tracks and returns nothing, even with analytics and marketing granted, and the SDK clears the touches and partner experiment assignments it stored on an earlier visit. Marketing itself is unchanged, so overlays, the chatbot and workflow campaigns keep following the site's consent. `getDiagnostics().consent.global_privacy_control` tells you whether the signal was sent. It is read once, when the SDK is constructed. The API applies the same rule to any browser request that carries `Sec-GPC: 1`, so cores older than 3.5.0 can't grant advertising or store partner touches either.
+
+## Consent manager integration
+
+Pass the current `consent` object at initialization on every page to use your own consent manager. If the manager loads asynchronously, start with `consent: {}`. This keeps tracking off while you wait and prevents the Upsurge tab from appearing. The legacy `revenueAttribution.consent` and `workflowCommands.consent` objects also suppress the tab.
+
+Call `setConsent()` after the visitor chooses and whenever they change their preferences.
+
+```js
+// Run this callback after a valid recorded choice, and whenever the visitor changes it.
+function onConsentChanged(choice) {
+  window.upsurge.setConsent({
+    analytics: choice.analytics === true,
+    personalization: choice.personalization === true,
+    marketing: choice.marketing === true,
+    advertising: choice.advertising === true,
+    fingerprinting: choice.fingerprinting === true,
+  });
+}
+```
+
+If the fallback already started, the first merchant update removes the tab and replaces the fallback permissions. After that, `setConsent()` updates only the purposes you supply. Your consent manager retains the merchant-managed choice and proof of consent.
+
+Analytics enables event capture. Personalization enables recommendations and cart/profile context. Marketing plus personalization enables overlays, proactive chatbots and workflow campaigns. Partner attribution also requires analytics. A grant for one purpose does not authorize another.
+
+Advertising (SDK 3.1.0 and later) covers sharing the shopper's data with ad platforms: Google Consent Mode's `ad_user_data` and `ad_personalization`. Map it to your CMP's advertising category. It is separate from marketing, so a marketing grant never allows ad uploads or ad audiences. Until you supply an advertising choice, events carry no advertising flag and the shopper's advertising consent stays unknown, which ad features treat as not granted. The exception is a browser that sends [Global Privacy Control](#global-privacy-control): its events always carry a denial. For a signed-in shopper (see [Signed-in customers](#signed-in-customers)), the choice is also recorded on their customer profile. The SDK remembers in `localStorage` when the choice last changed on this browser, so a choice your CMP supplies again on every page keeps its original time.
+
+Withdrawal aborts pending optional requests, discards queued events, removes SDK browser storage, stops campaign managers and invalidates late responses. Unrelated merchant storage remains intact. Regranting never replays the old queue. Already delivered server data requires the merchant’s authenticated withdrawal/erasure workflow.
+
+## Fingerprinting
+
+Fingerprinting requires both `enableFingerprinting: true` in configuration and a separate `consent.fingerprinting: true` choice, together with a granted processing purpose. Enabling the feature alone never loads the fingerprint library.
+
+Use `setConsent({ fingerprinting: false })` or `clearFingerprint()` when that choice is withdrawn. Pending fingerprint work cannot recreate a stored identifier after withdrawal. `isFingerprintingEnabled()` reports the runtime state.
+
+## Profile personalization
+
+`updateProfilePersonalization()` and `clearProfilePersonalization()` accept a curated merchant-scoped field set such as first name, display name, preferences, loyalty tier, lifecycle stage, value bands, and recent product/category IDs. They require analytics and personalization consent, plus consent metadata or an existing consent grant reference.
+
+What the browser can and cannot write:
+
+- With a profile token set (see [Signed-in customers](#signed-in-customers)), these calls update or clear that customer's profile. SDK 3.0.8 and later send the token with the events.
+- Without one, they update or clear the visitor's own record on this device, which overlays, chatbots and recommendations on the same browser read back.
+- The ID you passed to `identify()` never picks whose profile is written, because any script on the page could pass someone else's ID. It only labels the analytics event.
+- From your server, a secret API key can update any customer's profile (`POST /api/v1/profile-personalization`).
+
+The SDK removes raw email, phone, address, location, and IP-shaped fields from personalization updates before queueing. These helpers use ordinary event ingestion. After analytics or personalization is withdrawn, use the authenticated server/privacy workflow to clear a stored profile; a browser clear event cannot bypass denial.
+
+Use server-side governed imports for sensitive identity processing; do not attempt to reconstruct cross-merchant identity in the browser.
+
+## Legacy consent setters
+
+`setAttributionConsent({ analytics, advertising })` maps `analytics` to analytics and `advertising` to both marketing and advertising. It does not grant personalization or fingerprinting. `setWorkflowCommandConsent({ marketing, personalization })` maps only to those two choices. Initial legacy configuration follows the same purpose mapping, with top-level `consent` taking precedence. Migrate to a single `setConsent()` callback from your CMP. See [Configuration](/developers/sdk/configuration).

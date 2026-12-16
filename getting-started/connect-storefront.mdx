@@ -1,0 +1,87 @@
+---
+title: "Connect a Storefront"
+description: "Register the storefront and initialize the browser SDK with its public site ID."
+---
+
+Upsurge hosts the production browser SDK and platform APIs. The SDK loads from `cdn.upsur.ge`; event, configuration, and widget requests go to the API at `api.upsur.ge`. Register the storefront domain first so platform traffic can be associated with the correct site.
+
+## Get the site ID
+
+Use the path that matches your workspace state.
+
+<Tabs>
+  <Tab title="During setup">
+
+Complete the five-step setup wizard. The success screen shows the site ID and a ready-to-paste installation snippet.
+
+  </Tab>
+  <Tab title="Add another site">
+
+Open **Dashboard → Sites**, select **Add site**, and complete the site form. The new site ID is safe to place in storefront code. See [Sites and API keys](/workspace/sites-and-api-keys).
+
+  </Tab>
+  <Tab title="Server API access">
+
+Open **Dashboard → API Keys** only for server-to-server REST integrations. These keys are never used by the browser SDK.
+
+  </Tab>
+</Tabs>
+
+The site ID is public. Browser security comes from the short-lived, origin-bound runtime token that the SDK obtains automatically—not from keeping the site ID secret or relying on CORS.
+
+## Add the browser script
+
+Replace `site_replace_me` with the site ID from the dashboard. The production CDN and dashboard origins are fixed platform addresses.
+
+Shopify stores can follow the [illustrated Shopify app setup guide](/integrations/shopify) to install the app and configure its theme embed and app blocks instead of editing theme code. WooCommerce stores can use the Upsurge WordPress plugin.
+
+Add this as early as practical in the storefront `<head>`:
+
+```html storefront.html
+<script>
+  window.UpsurgeQueue = window.UpsurgeQueue || [];
+  window.UpsurgeQueue.push([
+    'init',
+    {
+      siteId: 'site_replace_me',
+      conversionEventType: 'purchase',
+      respectDoNotTrack: true,
+    },
+  ]);
+</script>
+<script
+  async
+  src="https://cdn.upsur.ge/sdk/upsurge.min.js"
+></script>
+```
+
+If the storefront sends a Content Security Policy, allow the CDN and API origins as described in [Content Security Policy](/developers/sdk/installation#content-security-policy).
+
+## Queue calls made before the script loads
+
+Because the script is asynchronous, add early calls as arrays:
+
+```html
+<script>
+  window.UpsurgeQueue.push([
+    'trackProductView',
+    {
+      product_id: 'SKU-TRAIL-123',
+      product_name: 'Trail Runner',
+      product_price: 129.0,
+      currency: 'USD',
+    },
+  ]);
+</script>
+```
+
+After initialization, the tracker is available as `window.upsurge` and you can call its methods directly.
+
+## Optional initialization choices
+
+- `conversionEventType` can be `purchase` (default) or `checkout_complete`.
+- `respectDoNotTrack` defaults to `false`; enable it when your consent policy requires browser DNT to disable tracking.
+- `enableFingerprinting` defaults to `false` and should remain opt-in.
+- automatic initial page-view and single-page-app navigation tracking are enabled by default.
+
+Continue to [Send and verify the first event](/getting-started/first-event).

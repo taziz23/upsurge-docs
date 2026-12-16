@@ -2,53 +2,169 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "version": 2,
-  "name": "Mintlify Starter Kit",
+  "name": "Upsurge Docs",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#1E6EB8",
+    "light": "#64AAE8",
+    "dark": "#1B63A7"
   },
   "favicon": "/favicon.svg",
   "navigation": {
-    "pages": [
+    "groups": [
       {
-        "group": "Getting Started",
+        "group": "Get started",
         "pages": [
           "index",
-          "quickstart"
+          "overview",
+          {
+            "group": "Getting started",
+            "icon": "rocket",
+            "root": "getting-started",
+            "pages": [
+              "getting-started/account-and-workspace",
+              "getting-started/connect-storefront",
+              "getting-started/first-event",
+              "getting-started/troubleshooting",
+              "getting-started/merchant-assistant"
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Growth",
+        "pages": [
+          "campaigns",
+          "workflows",
+          "experiments",
+          "recommendations",
+          "smart-search",
+          "overlays",
+          "chatbots"
+        ]
+      },
+      {
+        "group": "Performance",
+        "pages": [
+          {
+            "group": "Analytics",
+            "icon": "chart-column",
+            "root": "analytics",
+            "pages": [
+              "analytics/conversions",
+              "analytics/partner-attribution"
+            ]
+          },
+          {
+            "group": "Customers",
+            "icon": "contact-round",
+            "root": "customers",
+            "pages": [
+              "customers/audiences",
+              "customers/leads"
+            ]
+          },
+          "support-inbox"
+        ]
+      },
+      {
+        "group": "Catalog",
+        "pages": [
+          {
+            "group": "Products",
+            "icon": "package",
+            "root": "integrations/products",
+            "pages": [
+              "integrations/product-sync",
+              "integrations/csv-import",
+              "integrations/product-fields"
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Workspace",
+        "pages": [
+          {
+            "group": "Integrations",
+            "icon": "zap",
+            "root": "integrations",
+            "pages": [
+              "integrations/third-party-connections",
+              "integrations/shopify",
+              "integrations/chatgpt",
+              "integrations/store-coupons"
+            ]
+          },
+          {
+            "group": "Workspace",
+            "icon": "settings",
+            "root": "workspace",
+            "pages": [
+              "workspace/sites-and-api-keys",
+              "workspace/team-and-roles",
+              "workspace/notifications"
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Developers",
+        "pages": [
+          {
+            "group": "Browser SDK",
+            "icon": "code",
+            "root": "developers/sdk",
+            "pages": [
+              "developers/sdk/storefront",
+              "developers/sdk/installation",
+              "developers/sdk/headless-preview",
+              "developers/sdk/configuration",
+              "developers/sdk/public-methods",
+              "developers/sdk/event-tracking",
+              "developers/sdk/conversion-tracking",
+              "developers/sdk/identity-and-privacy",
+              "developers/sdk/smart-search"
+            ]
+          },
+          {
+            "group": "API reference",
+            "icon": "code",
+            "root": "developers/api",
+            "pages": [
+              "developers/api/authentication",
+              "developers/api/events",
+              "developers/api/server-side-search-and-recommendations",
+              "developers/api/partner-attribution",
+              "developers/api/endpoints",
+              "developers/api/errors-and-limits",
+              {
+                "group": "Server API endpoints",
+                "openapi": {
+                  "source": "openapi/server-api.yaml",
+                  "directory": "developers/api/server"
+                }
+              }
+            ]
+          }
         ]
       }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
+    ]
   },
   "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
+    "light": "/logo/upsurge-main-logo.png",
+    "dark": "/logo/upsurge-main-logo-light.png"
   },
   "navbar": {
     "links": [
       {
         "label": "Support",
-        "href": "mailto:support@mintlify.com"
+        "href": "mailto:hello@upsur.ge"
       }
     ],
     "primary": {
       "type": "button",
       "label": "Dashboard",
-      "href": "https://app.mintlify.com"
+      "href": "https://dashboard.upsur.ge/dashboard"
     }
   },
   "contextual": {
@@ -64,10 +180,153 @@
     ]
   },
   "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+    "links": [
+      {
+        "header": "Docs",
+        "items": [
+          {
+            "label": "Overview",
+            "href": "/overview"
+          },
+          {
+            "label": "Getting started",
+            "href": "/getting-started"
+          },
+          {
+            "label": "SDK installation",
+            "href": "/developers/sdk/installation"
+          }
+        ]
+      },
+      {
+        "header": "Product",
+        "items": [
+          {
+            "label": "Event tracking",
+            "href": "/developers/sdk/event-tracking"
+          },
+          {
+            "label": "Recommendations",
+            "href": "/recommendations"
+          },
+          {
+            "label": "Overlays",
+            "href": "/overlays"
+          },
+          {
+            "label": "Chatbots",
+            "href": "/chatbots"
+          },
+          {
+            "label": "Experiments",
+            "href": "/experiments"
+          },
+          {
+            "label": "Smart Search",
+            "href": "/smart-search"
+          },
+          {
+            "label": "Workflows",
+            "href": "/workflows"
+          },
+          {
+            "label": "Analytics",
+            "href": "/analytics"
+          },
+          {
+            "label": "Customers",
+            "href": "/customers"
+          },
+          {
+            "label": "Integrations",
+            "href": "/integrations"
+          }
+        ]
+      },
+      {
+        "header": "More",
+        "items": [
+          {
+            "label": "Workspace and team",
+            "href": "/workspace"
+          },
+          {
+            "label": "API reference",
+            "href": "/developers/api"
+          },
+          {
+            "label": "Platform",
+            "href": "https://dashboard.upsur.ge/dashboard"
+          }
+        ]
+      }
+    ]
+  },
+  "description": "Launch tracking, search, recommendations, overlays, chatbots, and conversion workflows with confidence.",
+  "appearance": {
+    "default": "light"
+  },
+  "fonts": {
+    "family": "Geist"
+  },
+  "icons": {
+    "library": "lucide"
+  },
+  "redirects": [
+    {
+      "source": "/campaigns/recommendations",
+      "destination": "/recommendations",
+      "permanent": true
+    },
+    {
+      "source": "/campaigns/overlays",
+      "destination": "/overlays",
+      "permanent": true
+    },
+    {
+      "source": "/campaigns/chatbots",
+      "destination": "/chatbots",
+      "permanent": true
+    },
+    {
+      "source": "/campaigns/experiments",
+      "destination": "/experiments",
+      "permanent": true
+    },
+    {
+      "source": "/sdk",
+      "destination": "/developers/sdk",
+      "permanent": true
+    },
+    {
+      "source": "/sdk/:slug*",
+      "destination": "/developers/sdk/:slug*",
+      "permanent": true
+    },
+    {
+      "source": "/api",
+      "destination": "/developers/api",
+      "permanent": true
+    },
+    {
+      "source": "/api/:slug*",
+      "destination": "/developers/api/:slug*",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference",
+      "destination": "/developers/api",
+      "permanent": true
+    },
+    {
+      "source": "/2026.07",
+      "destination": "/overview",
+      "permanent": false
+    },
+    {
+      "source": "/2026.07/:slug*",
+      "destination": "/:slug*",
+      "permanent": false
     }
-  }
+  ]
 }

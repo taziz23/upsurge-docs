@@ -1,0 +1,132 @@
+---
+title: "Recommendation Campaigns"
+sidebarTitle: "Recommendations"
+description: "Configure recommendation algorithms, where campaigns show, audiences, activation, and experiments."
+icon: "shopping-cart"
+---
+
+Recommendation campaigns rank catalog products or offer a manually selected bundle for a site. Their quality depends on catalog health, stable interaction events, and a configuration that has an explicit fallback.
+
+## Before you create a campaign
+
+- The site is active and the browser SDK is installed.
+- Active catalog products have stable IDs, titles, prices, currency, availability, and safe destination URLs.
+- Product view, cart, purchase, recommendation impression, and recommendation click events use the same product IDs.
+- Embeddings are ready for content-based or hybrid behavior. Product updates normally queue refresh work automatically.
+
+## Set up a campaign
+
+1. In **Details**, name the campaign and select its website. After you save, the website is fixed.
+2. In **Products**, choose how to select products. For a manual bundle, add the products and set a price. For a ranked list, adjust **Advanced settings** only if you need to change how products are matched.
+3. In **Audience**, keep **All visitors** or choose **Specific audiences**.
+4. In **Review**, check the offer and store setup. Choose **Save draft** to finish later or **Activate campaign** to make it available to your store.
+
+A draft stays hidden. Activating a campaign makes it available to your app, storefront block or SDK. You control where it appears there.
+
+## Choose an algorithm
+
+| Dashboard option | Use when | Controls |
+|---|---|---|
+| **Store rules** | You need deterministic merchandising logic. | A **Primary rule**: same category, same brand, price range, frequently bought together, recently viewed, or popular products. |
+| **Product similarity** | Product attributes, [product fields](/integrations/product-fields), and embeddings are strong. | **Minimum product match** (0–1). |
+| **Customer behavior** | Interaction volume is sufficient. | **Minimum match confidence** (0–1) and **Show popular products as a backup**. |
+| **Manual bundle** | You want customers to buy a specific set together. | Ordered products, variants, quantities, percentage discount or fixed bundle price. |
+| **Balanced** | You want behavior with a content fallback. | **Customer behavior importance** and **Product similarity importance** (0–1). |
+
+Customer behavior needs enough interaction history before it outperforms simpler options. Start with **Balanced** or **Store rules** on new or low-traffic sites. For visitors with no activity yet, Customer behavior uses product similarity and store rules.
+
+### How the settings change results
+
+**Store rules** show only the products the primary rule matches. If the rule matches only a few products, the block shows fewer.
+
+- **Same category**: products in the product’s category, best sellers first. On a cart page the rule uses the categories of the cart items, and on a category page the category shown.
+- **Same brand**: products of the same brand as the product or the cart items, best sellers first.
+- **Price range**: products within 30% of the product’s price, or of the cart’s average item price, closest first.
+- **Frequently bought together**: the products most often bought by customers who bought the product or the cart items. To protect customers’ privacy, a product shows only when at least 5 customers bought it together with the product, and the product itself needs at least 5 buyers. Otherwise popular products show. Upsurge also stops reading this purchase history on a site once a customer’s data has been erased there.
+- **Recently viewed**: the products a recognized customer viewed recently, from a profile they consented to. This needs **Profile boosts** on.
+- **Popular products**: the most viewed products.
+
+Where a rule has nothing to match, such as your homepage, search results or a product without a brand for **Same brand**, popular products show instead. They also show if a rule can’t run for a moment.
+
+**Minimum product match** leaves out products less similar than the value. Related and popular products fill the rest of the list.
+
+**Minimum match confidence** leaves out recommendations from your site’s customer behavior model that score below the value. A site without a trained model uses shared customer activity, which this setting doesn’t filter.
+
+**Show popular products as a backup** fills open spots with popular products. Turn it off to show only products related to the visitor’s activity or the page, even if that means fewer products or none.
+
+Older campaigns may hold settings the editor no longer shows: rule priority, category importance, match product meaning, recommendation version and backup recommendations. They are kept as saved but don’t change which products show.
+
+### Behavior changes
+
+Campaigns now follow their settings more closely, so existing campaigns may show different products. Preview them on your store:
+
+- **Store rules show only their rule.** A **Same brand** campaign shows products of the same brand and nothing else, so you may see fewer products than before.
+- **Blocks can be shorter.** A store rule that matches few products, or Customer behavior with **Show popular products as a backup** off, shows fewer products instead of filling the block.
+- **Frequently bought together needs at least 5 buyers.** Until enough customers have bought a product together with another, popular products show instead.
+
+## Create a manual bundle
+
+In **Products**, choose **Manual bundle**, then **Add products**. Search your catalog and select 2–20 products from the same storefront and currency. Choose any required variants and set quantities. Drag the rows or use the arrows to arrange them. Choose **Percentage discount** or **Fixed bundle price**. Check the product total, savings and the price the customer pays.
+
+The whole offer stays hidden while any item is unavailable. On Shopify a member only needs to be in stock, and your store's cart decides whether the quantity can be had, because Upsurge knows Shopify availability but not stock counts. Ranking, purchase exclusions and experiments do not apply. Create a separate campaign to change between a dynamic recommendation and a manual bundle.
+
+Storefront blocks and recommendation/quiz overlays show **Add all to cart** with the complete bundle. Shopify requires the paired app update and **Enable bundle discounts** in App Home; one distinct offer can be in the cart at a time, and its discount expires within 15 minutes of adding. It cannot combine with other discounts. WooCommerce requires Upsurge plugin 0.3.0 or newer, recommendations enabled, and recommendation-read permission on its server API key. It rechecks the complete bundle at checkout and cannot combine bundle pricing with coupons.
+
+Bundle prices apply in the catalog currency. Taxes and shipping are calculated by your storefront. For a custom catalog, configure your SDK cart adapter and verify the bundle price on your server.
+
+## Choose where it shows
+
+Select the campaign in the app or block that displays recommendations. For a custom implementation, request its `campaign_id` through the SDK or API. The storefront controls appearance, product count and page location.
+
+### Shopify setup
+
+1. For a manual bundle, choose **Open Upsurge in Shopify** in **Review**. In the Shopify app, choose **Enable bundle discounts** if you haven’t already.
+2. Return to Upsurge and choose **Activate campaign**.
+3. Choose **Configure block in Shopify** to open your theme editor. Open the existing [Upsurge recommendations block](/integrations/shopify#8-add-an-upsurge-recommendations-block) or add one to the template where customers should see it.
+4. Under **Campaign**, select your campaign and save the theme. Preview your store. For bundles, add the full set to the cart and check the price.
+
+If a link is missing, open the Upsurge app or the theme editor from Shopify admin. Upsurge cannot confirm whether you saved the block.
+
+### Existing page defaults
+
+Existing campaigns keep their page defaults when edited. If a block has no campaign selected, it checks active defaults for that page, starting with the oldest. It skips any campaign whose audience excludes the visitor. If none qualify, it shows general recommendations. A popup set to **Site default** uses the homepage defaults. To show a new campaign, select it in the block or request its ID.
+
+## Choose who sees it
+
+In **Audience**, select **Specific audiences** and choose one or more [saved audiences](/customers/audiences). With **Match any audience**, a visitor needs to belong to at least one. With **Match all audiences**, a visitor needs to belong to every selected audience. Choose **All visitors** to remove the restriction.
+
+If you change websites before saving, you keep shared audiences. Review the selection again because audiences limited to the previous site are removed. If an audience is unavailable, you can save a draft. Remove or replace that audience before activating, or try again when it’s ready.
+
+Campaigns can additionally use consented **Profile boosts** and **Intent boosts**. Products a customer recently purchased are left out unless **Replenishment mode** allows them. The **Reach preview** for intent boosts is an inventory estimate, not a guarantee that every request changes.
+
+## Test and activate
+
+1. Confirm that impression and click tracking are installed.
+2. Activate the campaign in **Review**. If you reach your plan limit, save a draft and pause another active campaign or upgrade your plan.
+3. Select the campaign in your storefront block, app or SDK and preview the result.
+4. Verify product URLs, currency, availability, count and fallback behavior.
+5. Check identified and anonymous visitors separately.
+
+For controlled comparisons, select **Create experiment** to compare 2–5 recommendation configurations with exactly one control. See [Experiments](/experiments) for planning, lifecycle, and results. An experiment splits visitors using the visitor's device ID, which Shopify blocks pass along only for visitors who allowed personalization, once the paired Shopify theme update is released. The WooCommerce block can't split traffic yet, so every visitor there sees the original campaign.
+
+## Measure
+
+The SDK and custom surfaces use:
+
+- `recommendation_impression` with `recommendation_id` and `campaign_id`;
+- `recommendation_click` with those IDs plus `product_id`;
+- signed product touchpoints that can later be matched to an authoritative commerce conversion as assistance.
+
+Analytics labels these outcomes as **Upsurge assisted**. An assisted conversion gives the recommendation zero referral credit and does not replace or modify AWIN, CJ, or another acquisition source. Assisted value is kept by currency and is non-additive because more than one Upsurge product may assist the same order.
+
+## Troubleshooting
+
+- **Nothing appears:** confirm that the campaign is active, that your block or SDK requests the right campaign and that the theme is saved. Then check the website, catalog status and audience. An unavailable bundle item hides the entire offer.
+- **Irrelevant results:** confirm product IDs and categories, embeddings, and the method’s settings.
+- **Fewer products than expected:** a store rule shows only the products it matches, and Customer behavior with **Show popular products as a backup** off adds no popular products.
+- **Wrong visitor context:** verify `identify()`, device ID behavior, consent, and activation fields allowed for recommendations.
+- **Quiz result failure:** a quiz request with `require_campaign=true` fails for a missing, cross-site, paused, or archived recommendation campaign instead of silently falling back. `require_campaign=false` means the same as leaving it out.
+
+## Serve recommendations from your server
+
+Custom backends can request recommendations with a secret API key, using their own product IDs, and report clicks and orders so campaigns are credited. See [Server-side Search and Recommendations](/developers/api/server-side-search-and-recommendations).

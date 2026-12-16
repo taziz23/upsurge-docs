@@ -1,0 +1,129 @@
+---
+title: "Smart Search"
+description: "Set up Smart Search with an illustrated guide to catalog readiness, synonyms, draft previews, publishing, and storefront verification."
+keywords: ["Smart Search","product search","synonyms","Shopify","storefront","search configuration"]
+icon: "search-check"
+"og:image": "/images/setting-up-smart-search/block_turn-on.png"
+---
+
+Set up a searchable storefront, add a synonym, and try your draft before making it live. This guide uses a fictional sneaker store; the illustrations are reconstructed from the current Upsurge interface, not live screenshots.
+
+## Before you start
+
+- An active storefront connected to Upsurge, a plan that includes Smart Search, and permission to edit it.
+- A synced product catalog with searchable products. Your storefront must also have the search integration installed.
+- For Shopify theme search, activate the Upsurge storefront app embed. If you add the Upsurge Smart Search section block, set Search surface to Search results; its default is Smart Collection. See the [Shopify setup guide](/integrations/shopify#9-add-and-configure-upsurge-smart-search).
+
+For a custom storefront, follow the [Smart Search SDK installation guide](/developers/sdk/smart-search#install-the-bundle). Select any illustration below to view it at full size.
+
+## Set up Smart Search
+
+### 1. Choose your storefront and check the catalog
+
+Open **Smart Search** from the dashboard and choose your store in **Storefront**. In **Overview**, check **Search catalog** for searchable product counts and the status: **Ready**, **In progress**, or **Needs attention**. Wait for catalog sync and indexing to finish before testing, and resolve missing product titles or prices.
+
+### 2. Turn on Smart Search in your draft
+
+Open **Settings** and switch on **Turn on Smart Search**. Leave **Ignored words** empty for this starter setup. Changes save as a draft; customers get Smart Search only after you publish.
+
+![Smart Search Settings with Turn on Smart Search enabled in an unpublished draft](/images/setting-up-smart-search/block_turn-on.png)
+
+### 3. Add a simple synonym
+
+Open **Rules**, then choose **Add rule** → **Synonym**. Under **Words that mean the same thing**, enter `sneakers` and `trainers`, pressing Enter after each word, then select **Done**. Use words that describe products in your own catalog.
+
+![Synonym editor for sneakers and trainers beside draft search results](/images/setting-up-smart-search/block_add-synonym.png)
+
+### 4. Compare your draft with the live setup
+
+In **Try a search**, choose **Your draft** and enter `trainers` in **Search as a customer would**. Compare with **Live now**: it may differ from your draft, and Smart Search may still be off before your first publish. Also try a product name and a phrase your customers use. The preview searches your selected store’s catalog using the chosen setup without publishing; a synonym only helps when the catalog has matching products.
+
+### 5. Review and publish
+
+Wait for **Draft saved**, then select **Review and publish**. Check the listed changes and select **Publish changes**, or the numbered publish button when there are multiple changes—for example, Publish 2 changes. Publishing makes this setup live for customers.
+
+![Review and publish sheet showing a single activation change and the Publish changes button](/images/setting-up-smart-search/block_publish.png)
+
+This example reviews only turning Smart Search on. Your review also lists any synonym or other draft changes, and its publish button shows the total.
+
+### 6. Check your live storefront
+
+Open your storefront on desktop and mobile and search for the same terms. Confirm that results and product links work, then check the experience with personalization and analytics consent both accepted and declined. Ordinary catalog search remains available without consent; personalized ranking and analytics each require their corresponding consent.
+
+## Build on your starter setup
+
+Smart Collections and AI suggestions are optional. Start with a working search experience, then use them when you need curated collections or help improving searches.
+
+## If something is not working
+
+- Smart Search is unavailable in your plan: ask an account owner to enable it before publishing. You also need permission to edit Smart Search.
+- Products are missing: check Search catalog for pending updates and wait for indexing. If products lack a price or title, use Fix in Products to correct them.
+- A draft will not save: finish highlighted rule fields and check your connection. If someone else changed the draft, use Reload draft and review the latest version before continuing.
+- Publishing is blocked: read Fix these before publishing and follow Open rule to the affected setting or rule. Wait for Draft saved before trying again.
+- The live storefront looks unchanged: confirm the selected Storefront, published setup, and storefront integration. On Shopify, check the app embed and the section block’s Search surface setting.
+- The synonym seems to do nothing: verify that your catalog has relevant products and compare the same query in Your draft and Live now. The terms do not guarantee a different result order.
+
+## Drafts, validation, and publishing
+
+Every change is made to a **draft** for one storefront. Choose the storefront at the top of the page; you cannot switch storefronts while the draft has unsaved changes.
+
+1. Edit settings on any tab.
+2. Wait for **Draft saved** in the draft bar; resolve any validation or save errors.
+3. Select **Review and publish** to review the changes.
+4. Select **Publish changes** (or **Publish N changes**) in the review sheet to make them live.
+
+Edits autosave; shoppers continue to see the published version until you publish. **Discard changes** removes the draft changes. On **Overview**, **Published versions** lists revisions; **Restore** makes a selected version live immediately while keeping the current draft.
+
+## Overview
+
+- Review **Search catalog** to see how much of the eligible catalog is indexed and whether it is **Ready**, **In progress**, or **Needs attention**.
+- Review search performance, suggested improvements, and **Published versions**.
+- Use **Settings → Turn on Smart Search** to enable search in the draft. Metadata controls are also in **Settings**; select **Manage metadata fields and usage** to change the [product fields](/integrations/product-fields) eligible for search.
+
+### Product metadata filters
+
+A product field can become a storefront filter when it is enabled for **Search** and **Expose to shoppers** in Product fields and has **Allow facets** on. Under **Settings → Product metadata in search**, add it to **Shown in search results**, then to **Customers can filter by**. Text fields let shoppers choose values; number fields let them choose a range. Filters appear on the storefront after you publish. When a shopper applies several metadata filters, they must all match the same available variant.
+
+## Preview
+
+Under **Rules → Try a search**, enter a query in **Search as a customer would**. Compare **Your draft** with **Live now** to see results and which rules applied. This runs a search against the selected configuration without publishing changes.
+
+## Merchandising
+
+| Rule | Use |
+|---|---|
+| Synonym groups | Treat words as equivalent, such as `sneakers` and `trainers`. |
+| Ignored words | Words that should not affect matching. |
+| Redirects | Send a query straight to a page. Match **Exact** or **Starts with**. |
+| Pinned products | Fix products at the top for a query. |
+| Hidden products | Remove products from results for a query. |
+| Boosts and demotions | Raise or lower products that match a condition, with a weight. |
+
+Rules can use product conditions, including a **Metadata field** condition, and can be **Always active** or **Scheduled** within a time zone.
+
+Use **Rules → Add rule** for synonyms and merchandising rules. Manage **Ignored words** under **Settings**.
+
+## Collections
+
+**Smart Collections** are rule-based product listings with a URL slug and a default sort (**Relevance**, **Popularity**, **Newest**, **Price: low to high**, or **Price: high to low**). Configure them under **Collections** and render them with the `<upsurge-collection-grid>` element or Shopify's **Upsurge Smart Search** block using the **Smart Collection** surface. **Collection campaigns** apply merchandising to a collection.
+
+## AI Suggestions
+
+On **Overview**, select **Generate suggestions** to get proposed synonyms and rules based on privacy-safe search data. Suggestions only use query groups seen in at least five sessions. Use the proposed action, such as **Add to draft**, **Add a synonym**, **Choose products**, or **Send to a page**, to prepare a change; it is not live until you publish. Wait for draft changes to finish saving before generating suggestions. Suggestions are also refreshed automatically each night.
+
+## Analytics
+
+On **Overview**, choose **Last 7 days**, **Last 30 days**, or **Last 90 days** to review:
+
+- **Searches**, **Searches with a click**, **Searches with no results**, and **Revenue from search**;
+- **Top searches** for the selected date range. The five-session minimum described above applies to AI suggestions, not this analytics table.
+
+Zero-result queries are a good source of synonyms and redirects. The **Recover Zero-Result Searches** [workflow template](/workflows#templates) can react to them automatically.
+
+## Index Health
+
+The **Search catalog** card on **Overview** shows indexed and eligible products, pending updates, and whether the catalog needs attention. Use **Fix in Products** when product information such as a title or price is missing. Pending updates usually clear after a product sync or field change finishes processing.
+
+## Call Smart Search from your server
+
+Server-rendered and headless storefronts can call Smart Search with a secret API key. See [Server-side Search and Recommendations](/developers/api/server-side-search-and-recommendations).

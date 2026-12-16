@@ -1,0 +1,57 @@
+---
+title: "Integrations and product data"
+description: "Connect third-party services and bring product catalogs into Upsurge."
+---
+
+Upsurge can connect to your commerce, advertising, analytics, email, AI, support, CRM, and productivity services. Product data can arrive through a managed commerce sync or a CSV import, and is standardized with product fields.
+
+## Choose a path
+
+| Goal | Start with |
+|---|---|
+| Explore the invited Upsurge ChatGPT pilot | [ChatGPT](/integrations/chatgpt) |
+| Connect a service for workflows, reporting, or event export | [Third-party connections](/integrations/third-party-connections) |
+| Install Shopify and configure its storefront embed and app blocks | [Shopify app setup](/integrations/shopify) |
+| Keep Shopify, WooCommerce, or BigCommerce products in sync | [Product sync](/integrations/product-sync) |
+| Create or update a catalog from a spreadsheet export | [CSV product import](/integrations/csv-import) |
+| Review or edit products and variants | [Products](/integrations/products) |
+| Standardize color, size, material, and custom attributes | [Product fields](/integrations/product-fields) |
+| Offer existing store discount codes in overlays and chatbots | [Store coupons](/integrations/store-coupons) |
+
+## How connections work
+
+1. You select a provider in **Dashboard → Integrations**.
+2. Upsurge collects the provider-specific credentials and settings.
+3. OAuth authorization or credential checks run server-side.
+4. Upsurge stores encrypted credentials and returns only connection status and sanitized metadata.
+5. Syncs and workflow actions run asynchronously with retry and idempotency controls.
+
+Shopify works differently: you install and link the Upsurge Shopify app, and Shopify access stays with that app. Follow the [illustrated Shopify setup guide](/integrations/shopify) for installation, store linking, and storefront configuration.
+
+Connections belong to one Upsurge workspace. Commerce connections also bind catalog data to one selected site.
+
+<Warning>
+
+**Keep secrets out of storefront code**
+
+
+Provider access tokens, API keys, OAuth client secrets, service-account keys, and webhook secrets must be entered in the dashboard or sent from a trusted server. Never embed them alongside the browser SDK.
+
+
+</Warning>
+
+## Product source of truth
+
+Choose one primary ingestion path per site:
+
+- Use **commerce sync** when the provider catalog should remain authoritative.
+- Use **CSV import** for migrations, periodic batch updates, or catalogs without a supported commerce connection.
+- Use manual product editing in [Products](/integrations/products) for small, exceptional corrections. Product field edits are kept as local overrides.
+
+Both sync and CSV import upsert products rather than replacing the entire site catalog. Review SKU and provider identifiers before combining ingestion methods so that you do not create parallel product records.
+
+## Related guides
+
+- [Recommendations](/recommendations) explains how catalog quality affects eligibility and ranking.
+- [Workflows](/workflows) explains how integration actions use a connected provider.
+- [API authentication](/developers/api/authentication) explains merchant ID tokens and server-side access.

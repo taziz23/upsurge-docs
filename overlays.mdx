@@ -1,0 +1,220 @@
+---
+title: "Overlay Campaigns"
+sidebarTitle: "Overlays"
+description: "Create and configure an overlay with an illustrated walkthrough, then preview, activate, target, and measure popup and embedded campaigns."
+keywords: ["overlays","popup","campaign","targeting","embedded overlay","Shopify"]
+icon: "panels-top-left"
+"og:image": "/images/creating-overlays/block_write-message.png"
+---
+
+Overlays render site-targeted popups, slide-ins, banners, fullscreen takeovers, notifications, and embedded placements through the browser SDK. Content is built from blocks such as forms, offers, quizzes, and product recommendations.
+
+Create a welcome popup that introduces your collection and sends visitors to an existing page in your store. This example uses a text block and a button, a short display delay, and conservative frequency limits.
+
+## Before you start
+
+- Have an Upsurge site connected to the storefront you want to use, and permission to create campaigns.
+- Install the [storefront runtime](/getting-started/connect-storefront); for Shopify, finish the [Shopify setup guide](/integrations/shopify) and turn on the Upsurge storefront app embed in the theme you will test.
+- Test with a visitor who has granted both [personalization and marketing consent](/developers/sdk/identity-and-privacy). Installation alone does not make an overlay eligible.
+- Have the full address of a published collection or other destination page ready. Replace the example address with your own.
+
+The illustrations below are source-reconstructed UI examples, not live screenshots. They use fictional store and campaign details and show the current dashboard controls. Select any illustration to view it at full size.
+
+## Create the campaign
+
+### 1. Start a popup campaign
+
+Open **Dashboard → Campaigns**, choose **Create Campaign**, then **Overlay**. In **Choose an overlay type**, select **Popup** and continue; the other choices are **Slide-in**, **Banner**, **Fullscreen**, **Notification**, and **Embedded**. The type is locked after creation, so use a new campaign if you need to change it.
+
+### 2. Choose your site and starting layout
+
+In **Site**, select the storefront under **Website**; a single available site is selected automatically. Continue to **Template** and choose **Start from Scratch** for this example, or pick a template that matches your chosen overlay type. If no site is available, use **Create site** first.
+
+### 3. Add a message and a destination button
+
+In **Design**, use **Add Block** to add **Text** with “Discover your next favorite” and a **Button** labeled “Shop the collection.” Select the button, choose **Open URL** under **Action**, and fill in **URL** with the full address of your existing collection page. This example does not offer a discount or collect an email address.
+
+![Add a message and a destination button](/images/creating-overlays/block_write-message.png)
+
+### 4. Check the design on desktop and mobile
+
+Use **Basic** for the content blocks and **Advanced** for the overlay’s appearance. Switch between **Desktop Preview** and **Mobile**, check line wrapping and button size, and keep the close control easy to reach. If you use a form instead, finish its fields and submission settings and test the thank-you experience before launch.
+
+### 5. Choose when the popup appears
+
+In **Triggers**, add a trigger and choose **Immediate**, then set **Delay (ms, optional)** to 3000 for a three-second delay before display. If you add more triggers, **ANY trigger (OR)** means one may match, while **ALL triggers (AND)** requires every trigger. A blank campaign needs at least one trigger before activation.
+
+### 6. Choose where it appears and limit repeats
+
+In **Targeting**, start with no audience, page, or device rules so every otherwise eligible visitor can qualify; add rules only when you have a specific restriction. Keep **Per session** at 1, **Per day** at 1, **Per lifetime** at 3, and **Cooldown (min)** at 5. Leave **Schedule** dates empty for this example, so the campaign becomes eligible when you activate it.
+
+![Choose where it appears and limit repeats](/images/creating-overlays/block_set-targeting.png)
+
+#### When you need narrower targeting
+
+- Use Page → Add page rule, then Include pages or Exclude pages to control eligible URLs; check both a matching and a nonmatching page.
+- In a page pattern, `*` stands for one part of the path and `**` for any number: `/products/*` covers each product page, and `/**` covers every page. `/*` covers top-level pages only, such as `/cart`, so it leaves out product and collection pages.
+- Use Device → Add device rule to restrict devices, or Add audience rule for a saved audience. An audience rule shows the overlay only to visitors already in that audience: new visitors, and anyone Upsurge has no history for yet, won’t see it (see [Audience rules keep out new visitors](#audience-rules-keep-out-new-visitors)).
+- Visitor must match combines rule groups: All rule groups requires every configured group, while Any rule group accepts a matching group.
+- If you schedule a campaign, the End date must be later than the Start date. The editor shows the time zone the dates use (your browser's), and warns when the End date has already passed, because the campaign then never shows. Frequency limits still apply during the scheduled window.
+- Page rules use paths such as `/products/*`, not full web addresses, and ignore a query string or `#` part. Matching ignores upper and lower case and a trailing slash, and a language prefix such as `/fr/` or `/en-ca/` is optional, so `/products/*` also covers `/fr/products/shirt`. Only a language code counts as a prefix: `/tv/products/shirt` is not covered. The editor flags a pattern that can't match.
+- Frequency limits must be at least 1. To stop a campaign showing, pause it.
+
+### 7. Name the campaign and save a draft
+
+In **Review**, enter “Welcome — explore the collection” under **Campaign Name** and confirm **Website**. Leave **Priority** at 0 for this example. When several overlays are ready at the same time, the higher priority shows first and the others wait until it's closed; an open overlay is never interrupted. The editor also tells you how many other active overlays can show on the same site. Choose **Save Draft** to keep the campaign inactive while you review it; a draft may be incomplete, but it still needs a site.
+
+![Name the campaign and save a draft](/images/creating-overlays/block_review-save.png)
+
+### 8. Activate when the campaign is ready
+
+After saving a draft, reopen it, finish any edits, and choose **Save Changes** before **Activate**; activation stays unavailable while you have unsaved edits. If you are still in the new-campaign **Review** step, use **Save & Activate** instead. Fix validation messages first, and activate only when you intend to launch: without a future start date, the campaign can become eligible immediately.
+
+### 9. Verify the storefront experience
+
+Open an eligible storefront page on desktop and on a real mobile device, grant the required consent, and wait three seconds. Check the message, dismissal control, and destination button on both devices; the editor preview checks the design, while this visit checks live display and navigation. Repeated refreshes may not show the popup again because of the frequency limits.
+
+## For an embedded overlay
+
+Choose **Embedded** at campaign creation when the content should sit inside the page instead of opening over it. It needs a storefront placement as well as an active campaign; trigger rules and frequency caps do not govern embedded rendering, even if frequency fields remain visible in the editor. Audience, page, device, consent, and schedule requirements still determine eligibility.
+
+### Place an embedded overlay on Shopify
+
+Keep the Upsurge storefront app embed turned on, then add the **Upsurge embedded overlay** app block to a compatible section in your theme editor. Enter the ID of an active embedded campaign for the same Upsurge site, save the theme, and visit the page containing the block. The [Shopify setup guide](/integrations/shopify) covers installation and theme setup; the app embed alone does not place embedded content.
+
+To find the campaign ID, open Campaigns, filter Product to Overlay, and copy the raw ID displayed beneath the campaign name.
+
+## If the overlay does not appear
+
+- Confirm the campaign is active, uses the site connected to this storefront, and is within its schedule.
+- Confirm the storefront runtime is installed; on Shopify, check the Upsurge storefront app embed in the theme you are viewing.
+- Check both personalization and marketing consent. A visitor who has not granted them will not see storefront overlays. Consent is required by default in the EU, UK, California, and anywhere a visitor can't be located, so visitors there who decline or ignore the cookie banner won't see overlays. The editor shows this as a note under the audience rules.
+- Check page, audience, and device restrictions and trigger conditions; another overlay with a higher priority may be open first, and the others wait until it's closed.
+- Account for Per session, Per day, Per lifetime, and Cooldown (min) limits. For a fresh test, use a new browser profile and grant consent again; refreshing the same page does not reset the limits.
+- For Embedded, confirm the app block is on the page you are testing and references the correct campaign ID.
+- If activation fails, return to the highlighted block or setting and complete it. A URL button needs a destination; a copy-code action also needs a coupon-code block.
+
+## Overlay types
+
+| Type | Behavior |
+|---|---|
+| Popup, slide-in, banner, fullscreen, notification | Floating surfaces opened by triggers and limited by frequency caps. |
+| Embedded | Rendered inside a storefront element with `mountEmbeddedOverlay()`. Triggers and frequency caps do not apply. |
+
+The overlay type cannot be changed after creation.
+
+## Blocks
+
+| Group | Blocks |
+|---|---|
+| Content | Text, Image, Video, HTML |
+| Commerce | Product, Recommendations, Recent Products, Quiz |
+| Actions | Button, Coupon, Countdown, Form |
+| Layout | Divider, Spacer, Columns |
+
+An overlay holds up to 12 blocks, with up to 6 per column. Buttons can open a URL, close the overlay, or copy a code. The **Form** block starts from a preset (email signup, contact request, event registration, or feedback) or a custom field set. A **Coupon** block can use a manually entered code or an [imported store coupon](/integrations/store-coupons).
+
+Duplicating a campaign creates a new draft. Deleting through the merchant flow archives it.
+
+If your workspace has access to the [Dashboard Assistant](/getting-started/merchant-assistant), you can request a draft or an edit to selected canvas content. Assistant changes stay in the unsaved editor with undo; saving and activation use the existing manual controls.
+
+Video blocks select MP4 or WebM assets from the media library. They always show playback controls and support muted autoplay, looping, contain/cover/fill sizing, a required accessible label, an optional poster image, and optional HTTPS WebVTT captions. Autoplay is muted for browser compatibility and suppressed when the visitor prefers reduced motion. Captioned video and WebVTT origins must allow anonymous cross-origin requests. Verify that your storefront Content Security Policy allows both delivery origins through `media-src`.
+
+## Target the audience
+
+Targeting conditions can match a saved audience (see [Audiences](/customers/audiences)), page/URL, device, and country, region, or city. Choose explicit **ALL** or **ANY** logic. Search for any country, region or city when you add a location rule. Upsurge locates each visitor server-side from their IP address; the SDK does not receive the visitor’s IP or location.
+
+Location targeting is approximate. An IP address places most visitors in the right country, but a city match is less certain, so treat city rules as a best effort. While a visitor’s location is unknown, an include location rule does not match, so those visitors don’t see the overlay, and an exclude location rule does not remove them, so they still see it. The editor says which applies to each rule.
+
+With **Any rule group**, an exclude rule only applies to its own group: visitors who match another group still see the overlay. Choose **All rule groups** to always exclude them; the editor warns when you combine Any with an exclude rule. To require several intent signals, add separate intent rules under **All rule groups**; an intent rule with several selected values matches visitors with any of them.
+
+This product includes GeoLite Data created by MaxMind, available from [https://www.maxmind.com](https://www.maxmind.com). City populations, which rank search results, come from [GeoNames](https://www.geonames.org) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Optional intent targeting can include or exclude category, purchase-stage, brand, price-band, product, and audience-segment traits. Use the reach estimate as directional inventory, then validate on a controlled audience.
+
+The audience segments you can choose are the ones Upsurge builds from your store’s own site activity, plus any audiences you have synced from a connected tool:
+
+| Audience segment | Visitors in it |
+|---|---|
+| **Onsite visitors - 30 days** | Seen on your store in the last 30 days |
+| **Product viewers - 30 days** | Viewed a product in the last 30 days |
+| **Cart intent - 14 days** | Added a product to the cart in the last 14 days |
+| **Checkout starters - 14 days** | Started checkout in the last 14 days |
+| **Purchasers - 180 days** | Completed a purchase in the last 180 days |
+| **Site searchers - 30 days** | Used your store’s search in the last 30 days |
+
+A visitor joins these segments only once they have browsed with personalization consent, so a first page view can come before the visitor is in any of them.
+
+Once the campaign has a site, the segment list says how many of that site’s visitors are in each segment, such as **1,240 visitors**, counted like the reach estimate. To protect visitors’ privacy, a segment with 1 to 19 visitors shows **Fewer than 20 visitors**. A segment no one on the site is in yet shows **No visitors on this site yet**. You can still choose it, but if every segment you choose is empty, no one may see the overlay. When the counts can’t be loaded, the list shows none.
+
+### Audience rules keep out new visitors
+
+An **Include** intent rule, or an **Include** saved-audience rule, matches only visitors Upsurge already has history for. New visitors don’t match it until Upsurge has history for them, so on a store with little activity the overlay can reach no one. **Exclude** rules don’t have this effect: a visitor with no history is never in an excluded audience. With **Any rule group**, another rule, such as a page rule, can still let visitors in.
+
+While such a rule is set, the targeting editor says so and offers **Remove all audience rules**, which removes those rules and keeps the rest. When no one may see the overlay, the editor asks first before you activate it or save it while it’s live, and so does **Activate** in the overlay list:
+
+- **No one may see this overlay yet**: the reach estimate found no visitors in the chosen audiences, or no visitor of the site is in any of the chosen segments yet.
+- **No one will see this overlay**: an audience rule holds only segments Upsurge doesn’t compute.
+
+Choose **Keep editing**, **Remove all audience rules** (or **Remove these audiences**, which removes only the segments Upsurge doesn’t compute), or **Activate anyway** (**Save anyway** when you save a live overlay). From the overlay list, **Edit targeting** opens the overlay instead. While the editor is still checking who can see the overlay, **Activate** and **Save Changes** on a live overlay wait for it. Neither warning blocks a save.
+
+Some older campaigns hold audience segments Upsurge never computed for any store, such as **New visitors**, **Returning customers**, or **In-market sneakers**. The editor marks each one as not computed by Upsurge and offers to remove it; no visitor will match it. To reach first-time visitors, leave out audience rules instead.
+
+Profile variables use `{{profile.field_name}}`, for example `{{profile.first_name}}` or `{{profile.loyalty_tier}}`. Only fields allowed for the overlay surface are rendered; missing values become empty strings.
+
+## Configure triggers and frequency
+
+Available triggers are **Immediate**, **Time on Page**, **Scroll Depth**, **Exit Intent**, **Inactivity**, **Page Count**, and **Element Click** (a CSS selector). Choose **ANY trigger (OR)** or **ALL triggers (AND)**:
+
+- **ANY** launches after the first configured trigger matches.
+- **ALL** waits until every configured trigger rule has fired.
+
+**Exit Intent** needs a mouse, so phone and tablet visitors never trigger it. When it is the only trigger, or is required under ALL, the editor warns that those visitors won't see the overlay unless the device rule excludes them; add another trigger, such as time on page, to reach them.
+
+Every exit-intent template Upsurge provides, and every exit-intent campaign Goal Setup creates, also shows after 45 seconds on the page, so phone and tablet visitors see it too. On desktop the overlay appears on whichever comes first.
+
+**Element Click** takes a CSS selector. Every matching element works, including ones the page adds later. You can't save a selector your browser rejects, such as one with unclosed brackets, jQuery's `:contains` or `:eq`, or an id that starts with a number (`#123`). One saved before this check is skipped, so it can't stop your other overlays from showing.
+
+Frequency caps limit displays **Per session**, **Per day**, and **Per lifetime**, with an optional cooldown in minutes. Configure them deliberately so previews and repeated QA visits do not look like targeting failures. Use **Schedule** (start and end date) to bound a campaign in time. **Priority** decides which overlay shows first when several are ready at the same time; the others wait until it is closed.
+
+Overlays follow visitors who move between pages without a full reload: the storefront runtime notices the page change and re-checks which overlays apply to the new page. An overlay that is open when the page changes closes.
+
+## Preview and activate
+
+1. Preview desktop and mobile layouts.
+2. Exercise every interactive block, close path, form, coupon, countdown, quiz branch, and destination URL.
+3. Confirm the actual target page matches targeting and trigger rules.
+4. Activate the campaign.
+5. Load the storefront in a clean session and verify `/api/v1/overlays/config` returns the campaign.
+6. Confirm `upsurge-overlays.min.js` loads only after a campaign matches.
+
+## Test variants
+
+Use the editor's **A/B test variants** workspace to create up to four versions of an overlay, then run them as an [experiment](/experiments). Variant editing has restrictions while an experiment is running.
+
+## Submissions and measurement
+
+Form blocks submit through `/api/v1/overlay-submissions`. Submissions appear in **Dashboard → Leads**. A form with **Create a lead record** on creates leads, which you can deliver to Mailchimp, Constant Contact, or SendGrid, retry, export, or delete. A form with it off stores **form responses**: they appear in the same list, marked as form responses, and you can view, export, or delete them, but they are never delivered to another service and do not count as leads. See [Leads](/customers/leads). Do not request data you do not need, and handle capture data according to your consent and retention policy.
+
+Overlay analytics distinguish:
+
+- `overlay_shown`
+- `overlay_clicked`
+- `overlay_dismissed`
+- `overlay_suppressed`, the **Didn’t show** count (see below)
+- quiz answers, completion, result impressions, and result clicks
+
+Quiz events use stable IDs and remain separate from ordinary overlay clicks so answer selection does not inflate CTR.
+
+### Didn’t show {#didnt-show}
+
+The Overlays list shows a muted "N didn’t show" line under a campaign's Impressions when, in the last 30 days, the overlay was ready to show but its frequency cap stopped it. Each campaign is counted at most once per visitor session, so the number is the sessions where the cap held the overlay back, not page views. The line is hidden when the count is 0 or analytics can't answer. A quiz overlay's editor shows the same count next to its quiz funnel. Counts begin from the day this was released; earlier sessions aren't included. A high count means the cap is doing its job. If you expected more visitors to see the overlay, raise the limit on the **Targeting** tab.
+
+## Troubleshooting
+
+- **Config is empty:** check the site ID, active status, target URL/device/location, schedule, and campaign archive state.
+- **Config exists but nothing renders:** check the feature bundle request, content validation, trigger state, frequency storage, and browser console.
+- **Coupon overlay never appears:** an imported coupon it uses has become unavailable; the overlay is suppressed until you select an available code.
+- **Personalization is blank:** confirm consent, identified/device context, allowed surface fields, and exact variable names.
+- **Preview differs from live:** reproduce the live viewport, URL, theme CSS, and trigger sequence; preview PNGs are thumbnails, not runtime proof.
+- **Video is unavailable:** confirm the media asset still exists, the browser supports its codec, and the storefront CSP permits its origin in `media-src`.

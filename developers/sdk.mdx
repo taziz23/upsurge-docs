@@ -1,0 +1,61 @@
+---
+title: "Browser SDK"
+description: "Understand the Upsurge browser SDK bundles, runtime lifecycle, and integration surface."
+---
+
+[Choose a storefront integration](/developers/sdk/storefront) to decide between the CDN snippet, a commerce plugin and the private [TypeScript and React preview](/developers/sdk/headless-preview). The lifecycle below describes the CDN snippet.
+
+## Bundles
+
+| Bundle | Responsibility | Loading behavior |
+|---|---|---|
+| `upsurge.min.js` | Initialization, session context, event queue, transport, and public methods | Install on every tracked page. |
+| `upsurge-consent.min.js` | [Storefront Privacy tab](/developers/sdk/identity-and-privacy#storefront-privacy-tab) | SDK 4 loads this when the merchant supplies no consent configuration. |
+| `upsurge-overlays.min.js` | Overlay triggers, frequency caps, rendering, submissions, and lifecycle events | Loaded by the core SDK only when an overlay matches. |
+| `upsurge-chatbot.min.js` | Chatbot widget, session, message transport, and response components | Loaded by the core SDK only when a chatbot matches. |
+| `upsurge-workflow-commands.min.js` | Workflow-triggered browser campaign commands | Loaded by the core SDK when workflow commands are enabled. |
+| `upsurge-search.min.js` | Headless search client, autocomplete, full results, and Smart Collection elements | Loaded explicitly only on pages that render Smart Search. |
+
+## Runtime lifecycle
+
+1. The core script resolves the queued `init` call.
+2. The SDK checks merchant consent or resolves its [regional fallback](/developers/sdk/identity-and-privacy#storefront-privacy-tab). Sessions stay in memory until a processing purpose is enabled.
+3. With analytics enabled, automatic page-view and SPA navigation tracking starts unless disabled.
+4. Events enter a bounded browser queue and flush in batches.
+5. With marketing and personalization enabled, the SDK fetches overlay and chatbot configuration.
+6. Matching feature bundles load and register their triggers.
+
+## Public method groups
+
+| Group | Methods |
+|---|---|
+| Lifecycle | `init`, `ready`, `flush`, `shutdown`, `isInitialized`, `getDiagnostics` |
+| Identity | `identify`, `reset`, `getUserId`, `getSessionId`, `getDeviceId` |
+| Generic events | `track`, `trackCustom` |
+| Commerce | `trackPageView`, `trackProductView`, `trackAddToCart`, `trackRemoveFromCart`, `trackCheckoutStart`, `trackCheckoutComplete`, `trackPurchase`, `trackSearch`, `setCartContext` |
+| Attribution | `getJourneyToken`, `setAttributionConsent`, `setProfileToken`, partner attribution helpers |
+| Recommendations | `getRecommendations`, `trackRecommendationShown`, `trackRecommendationClicked` |
+| Overlays | `trackOverlayShown`, `trackOverlayClicked`, `trackOverlayDismissed`, `refreshOverlays`, `resetOverlays`, `mountEmbeddedOverlay` |
+| Workflow commands | `setWorkflowCommandConsent`, `refreshWorkflowCommands` |
+| Chatbots | `trackChatbotOpened`, `trackChatbotMessage` and runtime lifecycle helpers |
+| Privacy and personalization | `getConsent`, `setConsent`, `isFingerprintingEnabled`, `clearFingerprint`, `updateProfilePersonalization`, `clearProfilePersonalization` |
+
+## Start here
+
+- [Installation](/developers/sdk/installation) — add the script and initialize it against the right origin.
+- [Configuration](/developers/sdk/configuration) — defaults, queue settings, capture, privacy, and callbacks.
+- [Public methods](/developers/sdk/public-methods) — signatures and expected behavior.
+- [Event tracking](/developers/sdk/event-tracking) — event names and commerce payloads.
+- [Conversion tracking](/developers/sdk/conversion-tracking) — mark conversions, carry the journey token, and send authoritative orders from your server.
+- [Identity and privacy](/developers/sdk/identity-and-privacy) — sessions, authenticated users, fingerprinting, DNT, and consent.
+- [Smart Search](/developers/sdk/smart-search) — platform adapters, custom elements, progressive fallback, and the headless search client.
+
+<Note>
+
+**Version**
+
+
+The [CDN installation](/developers/sdk/installation) and private preview packages have separate release versions. Installing a preview package does not update the script on an existing site.
+
+
+</Note>

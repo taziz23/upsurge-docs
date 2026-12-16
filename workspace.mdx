@@ -1,0 +1,58 @@
+---
+title: "Workspace"
+description: "Manage sites, API keys, teammates, roles, notifications, and account settings for an Upsurge workspace."
+---
+
+The **Workspace** section of the dashboard sidebar holds the settings that apply to your whole merchant account.
+
+| Page | Use it to |
+|---|---|
+| [Integrations](/integrations) | Connect stores, ad platforms, email, AI, support, CRM, and productivity services. |
+| [Sites and API keys](/workspace/sites-and-api-keys) | Register storefronts, get site IDs, and create server API keys. |
+| [Team and roles](/workspace/team-and-roles) | Invite teammates, assign roles, and create custom roles. |
+| [Notifications](/workspace/notifications) | Read the notification inbox and choose email or desktop alerts. |
+| Settings | Update your business details, profile, language, notification preferences, roles, and each site's partner attribution. |
+
+## Settings {#settings}
+
+Open **Dashboard → Settings**.
+
+- **Account → Business details** — company name, industry, company size, timezone, and an optional phone number for the whole workspace. Filling them in completes the **Account information** step of the setup checklist. You can change them at any time, including after guided setup.
+- **Account → Profile information** — your own first name, last name, and email. If your role cannot edit settings, both Account forms are read-only.
+- **Access** — create and edit custom roles. Visible when your role can view roles. See [Team and roles](/workspace/team-and-roles#custom-roles).
+- **Partner attribution** — how each site credits orders to affiliate partners. Visible when your role can view sites, and editable when it can edit them. See [Partner attribution settings](#partner-attribution).
+- **Notifications** — delivery preferences. See [Notifications](/workspace/notifications).
+- **Localization** — choose the dashboard language (English, German, Spanish, or French). The change applies immediately.
+
+### Partner attribution settings {#partner-attribution}
+
+Open **Settings → Partner attribution** and choose a **Website**. Each site has its own settings; save or discard your changes before you switch sites. Sites in publisher mode are not listed, because publisher mode is managed through the [API](/developers/api/partner-attribution#publisher-mode).
+
+- **Partner reporting** — **Off**, or **Advertiser** to connect partner clicks with this site's orders. Orders from connected AWIN and CJ accounts are then verified against their reports.
+- **Attribution window** — 1–90 days. The most recent eligible partner click gets credit; voucher mappings are used only when there is no click.
+- **Reporting timezone** — when each reporting day starts and ends in partner results. It does not change the dates your networks report.
+- **Estimate missing product cost** — a margin percentage, used only when an order has neither an exact margin nor complete item costs.
+- **Partner networks** — up to 20 affiliate networks that Upsurge does not connect to, so you can credit orders to them. Orders credited to them are **unverified**. Each network has:
+  - a **Network ID**: 2–32 lowercase letters, digits, or underscores, starting with a letter. `awin`, `cj`, and names Upsurge already uses for traffic channels and campaigns (such as `affiliate`, `email`, `direct`, or `overlay`) are reserved;
+  - a **Display name**, shown in Analytics;
+  - an optional **Click parameter**, the landing-page URL parameter that marks a visit from this network, and an optional **Partner parameter**, the URL parameter that carries the partner ID. The partner parameter needs a click parameter, and neither can be `awc` or `cjevent`.
+
+  A network that a voucher mapping or commission estimate still credits cannot be removed, and its ID cannot change. Change those entries first. Editing a network affects future orders only; past orders keep the network they were credited to.
+- **Voucher-to-partner mapping** — up to 100 voucher codes, each credited to a partner of AWIN, CJ, or one of your networks.
+- **Commission estimates** — up to 100 rates, for one partner or for all of a network's partners. Analytics uses them until the network confirms a commission.
+
+Select **Save attribution setup**. Saving needs a role that can edit sites. AWIN and CJ credentials, test or live mode, and the site each connection reports for are set in [Integrations](/integrations/third-party-connections#ads-and-analytics). Partner results are in [Analytics](/analytics/partner-attribution).
+
+## Dashboard home {#dashboard-home}
+
+**Dashboard** shows the last 30 days for your workspace: tracked events, visitor sessions, and conversion rate, each compared with the previous 30 days, and the number of live campaigns. Below them, **Connection status** shows your site, tracking script, and API keys, and **Account information** shows your company profile and plan; **Edit** opens **Settings → Account**.
+
+Setup progress lives in the **Get started** card at the bottom of the sidebar. Select it to open the checklist (a sheet from the bottom of the screen on phones): account information, connecting a site, installing tracking, launching an overlay, publishing recommendations, and reviewing analytics. The next step links to the page where you complete it and to its guide. **Hide checklist** removes the card for you; to bring it back, open the account menu at the top of the sidebar and select **Show setup checklist**. The card disappears once every step is complete.
+
+## Dashboard search {#dashboard-search}
+
+Select **Search** in the sidebar, or press **⌘K** (**Ctrl+K** on Windows and Linux) anywhere in the dashboard. Before you type, the search window offers quick actions, such as **Create overlay** or **Invite a teammate**, and **Go to** links for every page you can open. As you type, matching pages appear first; from two characters, the search also finds products, campaigns, workflows, integrations, and documentation. Use the arrow keys and **Enter** to open a result, and **Esc** to close.
+
+On pages where the [Dashboard Assistant](/getting-started/merchant-assistant) is available, **Ask Assistant** appears in the search field on wider screens (not on phones): press **Tab** to ask it your query instead.
+
+This is separate from storefront [Smart Search](/smart-search).

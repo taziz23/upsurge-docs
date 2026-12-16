@@ -1,0 +1,239 @@
+---
+title: "Create an AI chatbot and add a persona"
+sidebarTitle: "Chatbots"
+description: "Build an AI chatbot, choose or create a persona, test its voice and check real answers on your storefront."
+keywords: ["AI chat","chatbot","persona","voice","video calls","shopping assistant","targeting"]
+icon: "message-square"
+"og:image": "/images/creating-chat-campaign/block_persona.png"
+---
+
+Build a shopping assistant that helps customers choose a hiking pack and answers questions about returns. In this example, Northline Outdoors gives its assistant a face, name and voice by creating a **persona** called Rowan. Follow along with your own products. You can also skip the persona and use text chat.
+
+## Before you start
+
+- Connect your website to Upsurge and install the [storefront integration](/getting-started/connect-storefront). On Shopify, [turn on the Upsurge app embed](/integrations/shopify) in the theme you’ll test.
+- Check that your catalog and policy pages are up to date. The example uses both to answer shoppers.
+- **Persona** requires an active Scale or Enterprise plan and feature access. If the section is missing or shows a plan message, continue with **Answers**. You can add a persona later.
+
+The illustrations recreate the editor with sample data. Select an image to enlarge it.
+
+## Create the campaign
+
+### 1. Choose your website and create a draft
+
+Open **Chatbot** and select **Create Campaign**. Under **Website**, choose your store. Select **Product concierge** under **Template**, review **Customers will see**, then select **Create chatbot**. The draft opens in **Welcome**.
+
+![The new chatbot screen with Northline Outdoors and Product concierge selected](/images/creating-chat-campaign/block_start.png)
+
+**Product concierge** starts with product search, recommendations, your catalog and site pages. If you choose **Start blank**, you’ll need to set up the same options and launch rule yourself.
+
+### 2. Name your assistant and welcome shoppers
+
+Use the pencil beside the campaign name to rename the draft “Hiking pack finder,” or keep “Product concierge” as shown below. In **Welcome**, write a **Greeting** that invites a specific answer.
+
+> Where are you hiking next? I can help you pick a pack.
+
+Under **Suggested replies**, choose **Only yours**. Select **Add a reply** for each shortcut, such as “Find a daypack” and “What’s your return policy?” Shoppers can tap either one to send it as their first message.
+
+### Add a persona (optional)
+
+Open **Persona** and turn on **Use a persona** if it’s off. The template may already have selected **Maya**. Under **Choose a persona**, select a starter for the fastest setup, reuse one you own, or choose **Describe your own** to make Rowan.
+
+![The Persona section with Use a persona enabled, starter portraits and Describe your own](/images/creating-chat-campaign/block_persona.png)
+
+**To create Rowan**, follow these steps in **New persona**.
+
+![The New persona dialog before generation, with the trail guide description and Generate faces button](/images/creating-chat-campaign/block_custom.png)
+
+1. In **Describe your persona**, enter “A friendly hiking guide in a green fleece who speaks calmly and gives practical advice.”
+2. Select **Generate faces** and choose one of the four portraits. Each generation uses four images from your monthly allowance, including **Try again**.
+3. Set **Name** to “Rowan”, listen to the **Voice** samples and choose one. Under **Personality**, try “Speak like a patient trail guide. Explain unfamiliar gear terms in plain language.”
+4. Select **Save persona**. Upsurge adds Rowan to the picker and selects the new persona for this draft. You can keep setting up text chat while Upsurge prepares the video avatar.
+
+Before editing Rowan, check which chatbots will be affected.
+
+| What you want to change | Where to change it | Who sees the change |
+| --- | --- | --- |
+| Rowan’s name, voice or speaking style | **Name shown to customers**, **Voice** or **How Rowan talks**, then **Save persona** | Every chatbot that uses Rowan. Starter personas are read-only. |
+| How Rowan helps shoppers choose packs | **Instructions for this chatbot** | Only this campaign. Use **Save draft** to keep these instructions and the persona selection. |
+
+For **Instructions for this chatbot**, try “Ask how long the hike is before suggesting a pack. Compare no more than two options and explain why each fits the trip.”
+
+Your written greeting takes priority over the automatic introduction. To introduce Rowan by name, return to **Welcome** and change the greeting to “Hi, I’m Rowan, your AI trail guide. Where are you hiking next?” Update it if you switch personas.
+
+**For calls**, leave **Call button label** blank for “Talk to Rowan” or enter up to 40 characters. **Longest call** accepts 1 to 30 whole minutes and defaults to 15 when blank. Check **Persona minutes** for the monthly allowance. Shoppers can still type when calls are unavailable.
+
+### 3. Give the assistant useful knowledge
+
+In **Answers**, under **What it knows**, check **Your site’s pages** and **Your product catalog**. Use **Choose pages** to limit the pages the chatbot reads. Include your returns policy so the second suggested reply has a reliable answer.
+
+Enter one path per line. Leave **Only read these pages** empty to allow the whole site, then use **Never read these pages** for exclusions. Wait for your sources to finish processing before evaluating answers.
+
+### 4. Keep the answer style simple
+
+In **Answers**, choose **Friendly and concise** for **Tone** and **Balanced** for **Reply length**. In **Extra instructions**, try “Use prices from the catalog. If a size is missing, ask the shopper which size they need.” If you skipped Persona, add “Ask how long the hike is before suggesting a pack. Compare no more than two options.”
+
+Set **When it doesn’t know** to a useful next step, such as “I don’t have that detail. Please contact our team through the store’s contact page.”
+
+### 5. Turn on only the actions you can support
+
+In **Actions**, keep **Find products** and **Recommend products** on. Leave **Look up orders**, **Offer discounts** and **Hand off to your team** off for this example. Order lookup needs personalization, discounts need valid offers and limits, and handoff needs a destination for your team.
+
+### 6. Check customer data and appearance
+
+The pack finder works with **Personalize for identified customers** off in **Customer data**. A persona gives the assistant an identity. Personalization controls which customer details the assistant can use.
+
+In **Appearance**, choose **Button with a label**, enter “Find a pack” in **Label** and choose a **Position** that leaves the cart button clear. With a persona, the desktop launcher shows the portrait, AI badge and label. On a phone, expect just the portrait and AI badge.
+
+### 7. Start with a simple launch rule
+
+In **Triggers & targeting**, keep the template’s **Time on Page** trigger at eight seconds. Leave **Open the chat when it appears** off so shoppers can open it when they’re ready. Check that the page and device you plan to test match your targeting.
+
+If you add more triggers, **ANY trigger (OR)** needs one match. **ALL triggers (AND)** waits for every condition.
+
+### 8. Review the preview and save your draft
+
+In **Appearance**, compare **Closed** and **Open** on **Desktop** and **Phone**. On a narrow screen, select **Preview**. Check the launcher, name, greeting and both shortcuts. In **Welcome**, compare **New visitor**, **Returning customer** and **In cart**. The sample conversation shows the layout. You’ll test real text answers on a connected storefront.
+
+Select **Save draft**. This saves the campaign without publishing it.
+
+**To hear Rowan before publishing**, open **Persona** and select **Test call** when the avatar is ready. Allow microphone access, ask for a daypack and select **End test call** when finished. A test call uses the persona’s saved name, voice and personality, plus the current chatbot settings, including unsaved instructions. Use **Save persona** first if you changed the voice. You get up to 10 test calls per day across your store, without using monthly persona minutes.
+
+**Try a photo during a call.** Save the chatbot with **Look at photos** enabled. Once the call connects, open **Chat** if the video fills the screen. Select **Add a photo**, choose one picture and optionally type a question, then select **Send**. For example, show Rowan a jacket and ask which daypack matches it. Rowan answers aloud. You can remove the picture before sending.
+
+Test call processes the image without saving it to your store. The preview clears when you hang up. In a live storefront chat, the picture stays in the conversation under the usual 30-day photo policy. Neither call turns on a live camera feed.
+
+### 9. Publish, then test real answers
+
+Use a connected test store if you need a private trial. Select **Publish** to make the chatbot available to matching visitors. On desktop, select **Open on your site** or visit the storefront directly. Use a session with both personalization and marketing consent, open a matching product page and wait eight seconds.
+
+| Try this as a shopper | What to check |
+| --- | --- |
+| “I need a pack.” | The assistant asks how long the hike is before suggesting products. |
+| “It’s a day hike. What would you recommend?” | Compare up to two suggestions with your catalog. Check the links, prices and product details. |
+| “What’s your return policy?” | The answer agrees with the published policy, including any exceptions. |
+| “Can you guarantee good weather on Saturday?” | The assistant makes no promises about the weather and offers relevant help. |
+| If calls are available, select **Talk to Rowan**, then end the call. | Check the voice and that you can continue by typing. Storefront calls use persona minutes. |
+
+Repeat the launcher check on a phone and on an excluded page if you set page filters. To update a live chatbot, choose **Save changes**. Use **Pause** to stop it and **Resume** to make it available again.
+
+## Welcome message and suggested replies
+
+The welcome is what a shopper sees when they open the chat. Upsurge writes it from your settings when the chat opens, in the language of your storefront page (English, Spanish, French or German), without calling the AI model.
+
+- **Greeting:** your opening line.
+- **Returning customer greeting** (optional): shown instead of the greeting to customers your store has identified. Leave it empty to greet everyone the same way. Its **Insert first name** button adds `{{ profile.first_name | there }}`: eligible identified customers see their first name, and everyone else sees the word after the bar (`there`), which you can change.
+- **Add a line about what the customer is doing:** a second line that mentions the product on a product page ("Looking at Ethiopia Guji? Ask me anything about it, or about delivery and returns."), the items in the cart on the cart and checkout pages, or the latest order of an identified customer when the chatbot may look up orders.
+- **Suggested replies:** up to four buttons under the welcome. A tapped button is sent as the shopper's message.
+  - **Automatic and yours:** Upsurge picks replies for the page (for example "Tell me about…", "Shipping & returns", "Where's my order?") and adds up to two of yours.
+  - **Only yours:** only your replies.
+  - **Off:** no buttons.
+  - Add up to six replies of your own, each shown on all pages or only on the page types you pick (home, product, collection, cart, search, other).
+  - Replies only offer what the chatbot can do: "Contact the team" appears only when a handoff is set up, offer replies only when discounts are on and you have an offer, and product replies only with product search.
+
+A shopper is greeted by name only when all of these hold:
+- your storefront identifies the signed-in customer with a [profile token](/developers/sdk/identity-and-privacy#signed-in-customers);
+- the customer has given consent;
+- **Personalize for identified customers** and **First name** are on under **Customer data**.
+
+Anyone else sees the fallback word. Storefronts on an older SDK show your greeting with the fallback word and no buttons.
+
+The SDK reads the product on the page from a Shopify or WooCommerce product URL, from `<meta name="upsurge:product">`, or from an element with a `data-product-id` attribute. See [What the chat widget reads from the page](/developers/sdk/configuration#what-the-chat-widget-reads-from-the-page) if your product pages need it.
+
+Product cards can render as a stacked grid or a horizontal carousel. Each card has one button. Under **Appearance**, **Card button** chooses Add to cart or View product for products that can be added to the cart; every other card shows View product. The runtime uses catalog availability metadata, treating `stock` as authoritative when present and `quantity` only as fallback. For Shopify products the chatbot knows only whether a product is in stock, not how many are left, so it never claims a remaining quantity.
+
+## Knowledge and prompts
+
+The current **Answers** editor lets you enable **Your site’s pages** and **Your product catalog**. The knowledge system also supports uploaded documents, but this editor does not expose an upload control. Ingestion is asynchronous. Wait for sources to reach a ready state before evaluating answers. Test retrieval with questions that should cite the source and with near-miss questions that should not invent an answer.
+
+Platform AI defaults can set model, generation attempts, tool-turn limit, retrieval limit, and similarity threshold. Campaign guardrails and knowledge settings take precedence when configured.
+
+Conversation state is persisted per chatbot session. The runtime refreshes the hidden prompt preamble each turn while retaining prior non-preamble history.
+
+## Targeting and launch triggers
+
+Chatbots support the same saved audience, page, device, location, intent, and ALL/ANY targeting model as overlays, including approximate location matching and its attribution (see [Overlays](/overlays)). An **Include** intent or saved-audience rule shows the chatbot only to visitors already in that audience: new visitors don’t see it until Upsurge has history for them. **Triggers & targeting** says so while such a rule is set and offers **Remove all audience rules**. When the reach estimate finds no one in the audiences, or an audience rule holds only segments Upsurge doesn’t compute, the editor asks before you publish, save a live chatbot, or resume it, and so does **Resume** in the chatbot list (see [Audience rules keep out new visitors](/overlays#audience-rules-keep-out-new-visitors)). Geo context is resolved server-side and bound into a short-lived targeting token. The message and session endpoints verify the runtime token, origin, campaign/site scope, targeting token, and geo context.
+
+Launch triggers are the overlay triggers (**Immediate**, **Time on Page**, **Scroll Depth**, **Exit Intent**, **Inactivity**, **Page Count**, **Element Click**) plus **URL Match**, whose path patterns work like page rules (`*` for one part of the path, `**` for any number). Trigger matching can be **ANY** or **ALL**. **Exit Intent** needs a mouse, so phone and tablet visitors never trigger it; the editor warns when it is the only trigger, or required under ALL, without a device rule that excludes both. The **Discount closer** template pairs Exit Intent with a 45 second Time on Page trigger under ANY, so phones see it too. **Element Click** works like it does for overlays: every matching element counts, a selector your browser rejects can't be saved or published, and one saved before this check is skipped. An impossible ALL URL trigger set is rejected during campaign validation.
+
+## Which chatbot shows
+
+Only one chatbot shows per page: the first one whose trigger fires. When more than one active chatbot on the same site is ready at the same time, such as two that show on page load, the one created first shows, and editing a chatbot doesn't change that. The chatbot editor and list say so and name the older chatbot. Pause or archive the one you don't want, or give the two chatbots rules that don't overlap, such as different pages.
+
+## Before visitors can see it
+
+- **Consent.** Only visitors who allowed personalization and marketing cookies see a chatbot. Consent is required by default in the EU, UK, California, and anywhere a visitor can't be located, so visitors there who decline or ignore the cookie banner won't see it. The editor shows this as a note.
+- **Unlocated visitors.** An include location rule hides the chatbot from visitors Upsurge can't locate; an exclude location rule still shows it to them. If such a visitor is later located inside an excluded place, chat messages may be refused.
+- **Page changes.** When a visitor moves between pages without a full reload, the storefront runtime re-checks page rules. A chatbot that is already on screen stays.
+- **Devices.** The device is read when the chatbot is loaded. Chat messages are not re-checked against it.
+
+## Structured responses
+
+The runtime can return deterministic components:
+
+- product recommendations derived from trusted product tool output;
+- focused question forms authored through structured generation;
+- discount offer states derived from actual discount tool results.
+
+## Tools and discounts
+
+Read tools let the assistant look up products, recommendations, campaign context, store policies, the shopper's profile and orders (with consent), and cart state. Action tools include **Create Coupon Code**, **Apply Discount Action**, **Create Support Escalation**, **Emit Workflow Event**, **Send Webhook Handoff**, and **Send Email Handoff**.
+
+Under **Actions → Offer discounts**, offer codes come from two sources:
+
+- **Merchant offer codes** that you enter manually, one per line as `CODE | 15%` or `CODE | 10 USD`;
+- up to 20 [imported store coupons](/integrations/store-coupons), which are re-checked on every message.
+
+Set a maximum percentage or amount and **Require approval above** thresholds to keep offers within policy. Turning on coupons or discounts requires at least one offer.
+
+**Create Coupon Code** always hands out one of these existing codes; Upsurge never creates or changes discounts in your store. **Apply Discount Action** cannot apply a discount automatically on Shopify or WooCommerce sites; the tool reports that the connector is unsupported. On sites installed with a manual tag, it behaves like **Create Coupon Code** and hands out an existing code.
+
+Question answers return through the normal message endpoint. Product and discount components are never accepted directly from model-authored component payloads.
+
+## Personalization and handoff
+
+When **Personalize for identified customers** is on for the campaign and the SDK provides an identified user or device ID, the runtime can read consented fields allowed for the chatbot surface, along with the shopper's interests and, for signed-in customers, their order history. With it off, the assistant uses none of this customer information. Hidden context may support relevant preferences, but is removed before transcript persistence; the customer's name is used only under the rules in [Welcome message and suggested replies](#welcome-message-and-suggested-replies). Public config never exposes profile values. Transcripts always have personal details such as emails, phone numbers and card numbers redacted.
+
+Handoff can go to your [Support inbox](/support-inbox), a **Workflow**, a **Webhook**, or **Email**. A workflow handoff runs a published workflow through its campaign trigger.
+- **Support inbox:** under **Hand off to your team**, select **Your team replies in this chat (Support inbox)** and enter your **Privacy policy URL** (`https://`, required while it is on). Your team answers in the shopper's chat, and the chat links the privacy policy next to its optional email field for replies.
+- **When it goes out:** handoffs are sent after the shopper has their reply, so a slow destination never delays the chat. Each destination gets at most one handoff per conversation in a 10-minute window, however the shopper words the request. A handoff Upsurge sends on its own, for example when a discount request goes over your limits, doesn't use up the shopper's own request to talk to your team.
+- **Webhook URLs:** must be public `https` addresses. Private and local addresses, and redirects, are refused.
+- **Timeouts:** each delivery waits at most 5 seconds and is recorded as sent or failed.
+
+Validate the destination, payload, consent, and failure response on staging before activating the campaign.
+
+## Experiments
+
+Compare complete chatbot campaigns against the current one with [Experiments](/experiments). Each variant is a full chatbot campaign; the control is the source campaign.
+
+## Release checklist
+
+- Ask supported catalog and policy questions.
+- Ask an out-of-scope question and verify the safety response.
+- Test missing knowledge, unavailable products, tool failure, and long conversation history.
+- Verify question forms, product layouts, discount states, and mobile behavior.
+- Check the welcome and suggested replies with **Preview as**, then on a product page, the cart, and as a signed-in customer.
+- Confirm geo/page/device targeting with a clean session.
+- Verify handoff and discount events only fire for real outcomes.
+
+## Measure
+
+The Chatbot list has a **Didn’t show (30 days)** column. It counts the times a chatbot was ready while another chatbot was already showing on the page, at most once per visitor session. It shows 0 when that never happened and a dash when analytics can't answer. Counts begin from the day this was released. A chatbot with a high count keeps losing to another one; pause the other, or make their rules not overlap (see [Which chatbot shows](#which-chatbot-shows)).
+
+Track opens, messages, prompt variants, rendered responses, tool calls/success/failure, handoff requests, goals, and issued discounts. Runtime observability also stores model, prompt ID/variant/version, retrieval count, outcome, and handoff status for governed analysis.
+
+## Troubleshooting
+
+- **Can’t save or publish?** Follow the marked fields. Check the website, campaign name and greeting. Include at least one knowledge source, one action and one trigger. If the selected persona was deleted, choose another or turn off **Use a persona**.
+- **No launcher?** Check campaign status, the storefront installation, both consent categories, targeting and the trigger delay. A draft stays private. An audience rule hides the chatbot from new visitors until Upsurge has history for them, so a fresh session of yours may not see it at first.
+- **Text works but calls don’t?** Check the avatar status and **Persona minutes**. If your own avatar failed, select **Retry**. For a failed starter, choose another persona. Check browser microphone access if a call won’t connect.
+- **Wrong voice or name?** Save the persona, then check the campaign’s selection and written greeting. Save the campaign separately.
+- **Weak answers?** Check that the catalog and policy pages are ready and your page rules allow the relevant source. Repeat the question on the storefront.
+- **Save conflict?** Copy your changes before reloading the latest version, then reapply them.
+
+For developer diagnostics:
+
+- **Widget absent:** inspect `/chatbots/config`, campaign status, targeting token, trigger, and lazy bundle request.
+- **Message rejected:** verify the runtime token, origin, targeting token, session, and campaign/site scope.
+- **Weak answers:** check source readiness, retrieval threshold, prompt scope, citations, and product availability.
+- **No handoff:** confirm the handoff target is configured and, for workflows, that the workflow is published.
