@@ -117,7 +117,12 @@
               "developers/sdk",
               "developers/sdk/storefront",
               "developers/sdk/installation",
-              "developers/sdk/headless-preview"
+              "developers/sdk/headless-preview",
+              "developers/sdk/configuration",
+              "developers/sdk/public-methods",
+              "developers/sdk/event-tracking",
+              "developers/sdk/conversion-tracking",
+              "developers/sdk/identity-and-privacy"
             ]
           },
           {
