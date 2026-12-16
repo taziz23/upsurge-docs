@@ -10,7 +10,7 @@
   },
   "favicon": "/favicon.svg",
   "navigation": {
-    "pages": [
+    "groups": [
       {
         "group": "Get started",
         "pages": [
@@ -19,8 +19,8 @@
           {
             "group": "Getting started",
             "icon": "rocket",
+            "root": "getting-started",
             "pages": [
-              "getting-started",
               "getting-started/account-and-workspace",
               "getting-started/connect-storefront",
               "getting-started/first-event",
@@ -48,8 +48,8 @@
           {
             "group": "Analytics",
             "icon": "chart-column",
+            "root": "analytics",
             "pages": [
-              "analytics",
               "analytics/conversions",
               "analytics/partner-attribution"
             ]
@@ -57,8 +57,8 @@
           {
             "group": "Customers",
             "icon": "contact-round",
+            "root": "customers",
             "pages": [
-              "customers",
               "customers/audiences",
               "customers/leads"
             ]
@@ -72,8 +72,8 @@
           {
             "group": "Products",
             "icon": "package",
+            "root": "integrations/products",
             "pages": [
-              "integrations/products",
               "integrations/product-sync",
               "integrations/csv-import",
               "integrations/product-fields"
@@ -87,8 +87,8 @@
           {
             "group": "Integrations",
             "icon": "zap",
+            "root": "integrations",
             "pages": [
-              "integrations",
               "integrations/third-party-connections",
               "integrations/shopify",
               "integrations/chatgpt",
@@ -98,8 +98,8 @@
           {
             "group": "Workspace",
             "icon": "settings",
+            "root": "workspace",
             "pages": [
-              "workspace",
               "workspace/sites-and-api-keys",
               "workspace/team-and-roles",
               "workspace/notifications"
@@ -113,8 +113,8 @@
           {
             "group": "Browser SDK",
             "icon": "code",
+            "root": "developers/sdk",
             "pages": [
-              "developers/sdk",
               "developers/sdk/storefront",
               "developers/sdk/installation",
               "developers/sdk/headless-preview",
@@ -129,14 +129,18 @@
           {
             "group": "API reference",
             "icon": "code",
+            "root": "developers/api",
             "pages": [
-              "developers/api",
               "developers/api/authentication",
               "developers/api/events",
               "developers/api/server-side-search-and-recommendations",
               "developers/api/partner-attribution",
               "developers/api/endpoints",
-              "developers/api/errors-and-limits"
+              "developers/api/errors-and-limits",
+              {
+                "group": "Server API endpoints",
+                "openapi": "openapi/server-api.yaml"
+              }
             ]
           }
         ]
