@@ -139,7 +139,10 @@
               "developers/api/errors-and-limits",
               {
                 "group": "Server API endpoints",
-                "openapi": "openapi/server-api.yaml"
+                "openapi": {
+                  "source": "openapi/server-api.yaml",
+                  "directory": "developers/api/server"
+                }
               }
             ]
           }
