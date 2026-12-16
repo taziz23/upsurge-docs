@@ -1,0 +1,157 @@
+---
+title: "Smart Search"
+description: "Add autocomplete, full search results, Smart Collections, or a custom headless search renderer to any storefront."
+---
+
+Smart Search is an optional bundle under 18 KB gzip for Shopify, WooCommerce, BigCommerce, generic sites, and headless commerce. It uses your public site ID to obtain an origin-bound runtime token. It never sends Typesense credentials or merchant secrets to the browser.
+
+## Install the bundle
+
+```html
+<script
+  defer
+  src="https://cdn.upsur.ge/sdk/upsurge-search.min.js"
+  data-site-id="site_replace_me"
+  data-locale="en-US"
+></script>
+```
+
+Add the surfaces you need. Keep native markup inside each element so the store remains usable while search loads and when the API is unavailable.
+
+```html
+<upsurge-autocomplete search-path="/search">
+  <form action="/search" method="get" role="search">
+    <label for="native-search">Search products</label>
+    <input id="native-search" type="search" name="q">
+    <button type="submit">Search</button>
+  </form>
+</upsurge-autocomplete>
+
+<upsurge-search-results per-page="12">
+  <p><a href="/collections/all">Browse all products</a></p>
+</upsurge-search-results>
+
+<upsurge-collection-grid slug="trail-favorites" per-page="12">
+  <p><a href="/collections/all">Browse all products</a></p>
+</upsurge-collection-grid>
+```
+
+The results element reads `q` from the page URL unless a `query` attribute is present. It includes brand and category facets, published [product metadata filters](/smart-search#product-metadata-filters), an in-stock filter, sorting, and pagination. `per-page` is capped at 24. Autocomplete starts at two characters, waits 150 ms, cancels superseded requests, and supports Arrow Up, Arrow Down, Enter, and Escape.
+
+Published same-origin keyword redirects are followed automatically. Listen for the cancelable `upsurge:smart-search-redirect` event or set `follow-redirects="false"` when a client-side router owns navigation.
+
+## Search drawer and attached suggestions
+
+If a page already has its own search icon or search box, you can keep it and still show Upsurge results. Both pieces below need the bundle and a site ID, and neither adds a search box to the page.
+
+`<upsurge-search-drawer>` is a side drawer, full width on phones, that your search icon can open:
+
+```html
+<upsurge-search-drawer id="upsurge-drawer" per-page="6"></upsurge-search-drawer>
+<script>
+  document.querySelector('#my-search-icon').addEventListener('click', (event) => {
+    event.preventDefault();
+    document.getElementById('upsurge-drawer').open('', event.currentTarget);
+  });
+</script>
+```
+
+- `open(query?, opener?)` opens it and searches. `close()` closes it, and `isOpen` says whether it is open. Focus returns to `opener` on close.
+- Attributes: `site-id`, `locale`, `per-page`, `layout` (`list` or `grid`), `columns` (1 to 4), `show-images`, `show-prices`, `search-path` and `price-source`. `search-path` must stay on the page's own origin, as the browser parses it; anything else, including a path that parses to `//host` such as `/.//host`, falls back to `/search`.
+- Set `--upsurge-search-drawer-width` (default `420px`) to change its width. It also reads `--upsurge-search-image-size`, `--upsurge-search-image-fit`, `--upsurge-search-gap`, `--upsurge-search-radius`, `--upsurge-search-background`, `--upsurge-search-text` and `--upsurge-search-focus`.
+- It dispatches `upsurge:search-drawer-open` and `upsurge:search-drawer-close`. If the answer is a standing refusal, it closes and dispatches `upsurge:smart-search-inactive` with `detail.status`. The refusals are 403 (Smart Search is off or not allowed for the site), 404 (the API host the bundle came from doesn't serve search here) and 429 (the monthly allowance is spent).
+- A "Search for" link under the products goes to your search page and keeps Shopify's prefix matching. If a search fails, the drawer says so, to screen readers too, and shows the same link until the next keystroke.
+
+`window.UpsurgeSearch.attachAutocomplete(input, options)` shows suggestions under a search box that is already on the page:
+
+```js
+const attached = window.UpsurgeSearch.attachAutocomplete(
+  document.querySelector('header input[name="q"]'),
+  { siteId: 'site_replace_me', perPage: 6 },
+);
+attached.detach(); // gives the box back to the page
+attached.host; // the <upsurge-suggestions> element in <body>
+```
+
+The form keeps its own submit: Enter with no suggestion highlighted submits it as before, and Enter on a highlighted suggestion goes to that product. It returns `{ detach, host }`. Set the drawer's custom properties (`--upsurge-search-image-size`, `--upsurge-search-image-fit`, `--upsurge-search-gap`, `--upsurge-search-radius`, `--upsurge-search-background`, `--upsurge-search-text`, `--upsurge-search-focus`) on `host` to style the popover, and `--upsurge-search-columns` (default `2`) for its grid. Inside an open modal `<dialog>`, the popover moves into the dialog while it shows. If a search fails, the popover shows "Search is unavailable right now." until the next keystroke or successful search, or until it closes. Options are `siteId`, `locale`, `priceSource: 'host'`, `perPage`, `layout`, `showImages`, `showPrices`, `onRefused(status)` and `onUnavailable(query)`. It throws, and leaves nothing on the page, if there is no site ID.
+
+## Headless API
+
+Use the exported client when your storefront owns the renderer:
+
+```js
+const client = new window.UpsurgeSearch.Client({
+  siteId: 'site_replace_me',
+  personalizationConsent: () => consentManager.allowsPersonalization(),
+});
+
+const result = await client.search({
+  q: 'waterproof trail shoes',
+  page: 1,
+  per_page: 12,
+  sort: 'relevance',
+  facets: ['brand', 'categories'],
+  filters: { in_stock: true },
+});
+
+const collection = await client.queryCollection('trail-favorites', {
+  page: 1,
+  per_page: 12,
+});
+
+client.trackResultClick(result, result.products[0], 1);
+```
+
+The client also exposes `getCollection`. Pass `{signal}` as the second argument to cancel a search or collection request.
+
+## Analytics and privacy
+
+If the core SDK is already available as `window.upsurge`, search automatically uses its device, session, and merchant user IDs. Current trackers receive canonical `search`, `search_result_click`, `smart_collection_impression`, and `smart_collection_click` events; older tracker versions use the compatible `trackSearch` and `smart_search_result_click` fallback. A queryless Smart Collection browse emits its collection impression without inventing a blank `search` event. Equivalent `upsurge:smart-search-search`, `upsurge:smart-search-result_click`, and collection-impression DOM events are dispatched for custom analytics listeners.
+
+The SDK retries transient transport and server failures. If the Events API rejects a batch as invalid, the SDK reports the error through `onError` and discards that rejected batch so it cannot block later events.
+
+Personalization context is sent only when `personalizationConsent` returns true. Upsurge redacts queries before analytics persistence and shows aggregate query reporting only after five distinct sessions. Do not add email, secrets, or arbitrary customer traits to search callbacks.
+
+## Platform setup
+
+### Shopify
+
+Add the **Upsurge Smart Search** theme app block and choose Search results or Smart Collection. The app proxy supplies the linked site ID and API origin. Liquid-rendered forms and product links remain as fallbacks.
+
+On a theme without a built-in Upsurge adapter, the app embed can route the theme's search icon and header search box to the drawer and attached suggestions above. Turn on **Use Upsurge search on other themes** in the embed. It is off by default and ignored on Dawn and Horizon themes. Then add the **Upsurge search results** block to the Search page and hide the theme's own "Search results" section in the theme editor.
+
+### WooCommerce
+
+Enable **Smart Search** in the Upsurge plugin, then insert the **Upsurge Smart Search** block or use a shortcode:
+
+```text
+[upsurge_smart_search mode="autocomplete"]
+[upsurge_smart_search mode="results" per_page="12"]
+[upsurge_smart_search mode="collection" slug="trail-favorites"]
+```
+
+### BigCommerce
+
+Load the bundle through Script Manager in the footer and place the elements in Stencil templates. Keep the existing Stencil search form or catalog grid as the element's child fallback.
+
+### Generic, headless, and SSR
+
+Use the script install on any HTTPS merchant site and register every production or preview origin. For SSR, call the storefront endpoints from your server using a site-scoped secret with `search:read`, render a native first response, and use the public browser client for later interactions. Never serialize the server secret into HTML or hydration data.
+
+## Accessibility and customization
+
+The components use Shadow DOM, visible focus rings, 44-pixel primary controls, live loading/error announcements, responsive grids, and reduced-motion safeguards. Built-in labels support English, Spanish, French, and German.
+
+Override visual tokens from merchant CSS:
+
+```css
+upsurge-search-results {
+  --upsurge-search-font: "Inter", sans-serif;
+  --upsurge-search-action: #172033;
+  --upsurge-search-action-text: #fff;
+  --upsurge-search-focus: #2457ff;
+  --upsurge-search-radius: 10px;
+}
+```
+
+The site must return the `search:read` capability and have Smart Search enabled with a healthy index and published configuration before browser requests succeed. Configure, merchandise, and publish search in **Dashboard → Smart Search**; see [Smart Search](/smart-search).

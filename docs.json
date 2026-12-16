@@ -122,13 +122,16 @@
               "developers/sdk/public-methods",
               "developers/sdk/event-tracking",
               "developers/sdk/conversion-tracking",
-              "developers/sdk/identity-and-privacy"
+              "developers/sdk/identity-and-privacy",
+              "developers/sdk/smart-search"
             ]
           },
           {
             "group": "API reference",
             "icon": "code",
-            "pages": []
+            "pages": [
+              "developers/api"
+            ]
           }
         ]
       }

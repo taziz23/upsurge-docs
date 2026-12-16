@@ -1,0 +1,70 @@
+---
+title: "API Reference"
+description: "Authentication, request conventions, endpoint families, errors, and limits for Upsurge HTTP APIs."
+---
+
+Upsurge exposes versioned REST endpoints for storefront runtimes and authenticated merchant operations. Use the browser SDK for ordinary storefront capture; call the HTTP API directly for server, native, or custom runtime integrations.
+
+**Base URL**
+
+```text
+https://api.upsur.ge/api/v1
+```
+
+The `/api/v1` path is the current HTTP contract. Documentation versions preserve guidance when a breaking platform contract requires a frozen snapshot.
+
+## Choose the authentication model
+
+| Integration | Credential | Typical endpoints |
+|---|---|---|
+| Storefront tracking | Public site ID exchanged for a short-lived runtime token | Events, recommendations, public overlay/chatbot configuration, submissions, Smart Search |
+| Trusted server backend | Scoped secret API key | Server events, catalog push, server-side search, profile imports, authoritative commerce, and partner conversions |
+| Merchant dashboard or trusted merchant client | Firebase ID token | Sites, API keys, team, products, campaigns, workflows, analytics, customers, integrations, media |
+| Platform worker or webhook sender | Dedicated secret/signature | Internal job processing and workflow webhook delivery; not a customer API |
+
+Read [Authentication](/developers/api/authentication) before calling an endpoint directly.
+
+## Quick start: track one event
+
+```bash
+curl --request POST \
+  'https://api.upsur.ge/api/v1/events/track' \
+  --header 'Content-Type: application/json' \
+  --header 'X-API-Key: upsurge_sk_test_replace_me' \
+  --data '{
+    "event_type": "product_view",
+    "session_id": "session_01JEXAMPLE",
+    "device_id": "device_01JEXAMPLE",
+    "properties": {
+      "product_id": "SKU-TRAIL-123",
+      "product_name": "Trail Runner",
+      "product_price": 129.0,
+      "currency": "USD"
+    },
+    "context": {
+      "page_url": "https://shop.example.com/products/trail-runner",
+      "user_agent": "custom-storefront/1.0"
+    }
+  }'
+```
+
+A new event returns `201`, an `event_id`, a timestamp, and request metadata. See [Event ingestion](/developers/api/events) for batching and schemas.
+
+## Reference sections
+
+- [Authentication](/developers/api/authentication)
+- [Event ingestion](/developers/api/events)
+- [Server-side Search and Recommendations](/developers/api/server-side-search-and-recommendations)
+- [Partner attribution](/developers/api/partner-attribution)
+- [Endpoint catalog](/developers/api/endpoints)
+- [Errors and rate limits](/developers/api/errors-and-limits)
+
+<Warning>
+
+**Admin and worker routes**
+
+
+`/api/admin/*`, integration job processors, and platform-signed callbacks are operational surfaces, not customer APIs. Do not call them from storefront code or expose their credentials in a browser.
+
+
+</Warning>
