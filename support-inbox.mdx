@@ -1,0 +1,105 @@
+---
+title: "Support inbox"
+description: "Answer visitors who ask your chatbot for a person, right in their chat, and by email when they have left."
+icon: "inbox"
+---
+
+**Dashboard → Support inbox** lists the conversations in which a visitor asked your chatbot to talk to a person. Your team reads the whole exchange, replies, and the reply appears in the visitor's chat on your site.
+
+## Turn it on
+
+The inbox receives tickets from chatbot campaigns that hand off to your team. Turn it on per chatbot:
+
+1. Open the chatbot and go to **Actions**.
+2. Turn on **Hand off to your team**, and under **Send it to** select **Your team replies in this chat (Support inbox)**. It works alongside email and webhook handoffs.
+3. Enter your **Privacy policy URL**, an `https://` address. The chat links to it next to the optional email field where a visitor can leave an address for replies. The chatbot can't be saved without it while this handoff is on.
+
+From then on:
+
+- When a visitor asks for a person, the chatbot opens a ticket and tells them a teammate will reply in the chat.
+- Once the conversation has a ticket, the visitor's messages go to your team instead of the AI, even after you resolve it, and they don't count toward your monthly AI messages. This needs the chat widget from SDK 3.0.6; with an older widget the AI keeps answering.
+- If you turn the handoff off later, the AI answers the conversation again.
+
+## Reply
+
+Select a ticket to read the conversation: the visitor's messages, the AI's answers, and your team's replies, oldest first. Write a reply and select **Send reply**. It appears in the visitor's chat while they have it open.
+
+The inbox refreshes every 15 seconds while it is in view. Use the **Show** and **Website** filters to narrow the list; it shows the 100 most recently updated tickets. A link to a ticket opens it directly.
+
+## Statuses, priority and assignment
+
+| Status | Meaning |
+| --- | --- |
+| **Open** | The visitor is waiting for your team. A new ticket, and any ticket the visitor writes in again, is open. |
+| **Waiting for visitor** | Your team replied last. |
+| **Resolved** | Done. A message from the visitor opens it again. |
+
+Set **Priority** (low, normal, high or urgent) to flag what needs attention first; high and urgent tickets show it in the list. **Assign to me** marks the ticket as yours, and **Unassign** releases it. The ticket shows who it is assigned to.
+
+## Email to visitors who have left
+
+In the chat, a visitor can leave an email address for replies. When a reply goes unseen, because they closed the chat or left your site, Upsurge emails it to them:
+
+- 60 seconds after each reply they haven't seen in the chat, or as soon as they leave.
+- When they leave, every reply they haven't seen goes out in one email. A reply they already saw, or were already emailed, is never emailed again.
+- The email comes from "*Your site* via Upsurge" and asks them to answer in the chat. Replies to the email aren't read.
+- If the address bounces, replies stay in the chat until the visitor gives another address. The one that bounced isn't taken again on that ticket, and after three addresses have bounced, none is.
+- A visitor can remove their address at any time, also after you resolve the ticket.
+
+A ticket with an address shows **Replies are also emailed to the visitor if they don't see them in the chat**. Team members with access to the Support inbox can see the reply address on the ticket.
+
+## Answer in Zendesk or Intercom instead
+
+If your team already works in Zendesk or Intercom, chats can go there instead of the Support inbox. The visitor stays in your site's chat and notices no difference. Your team answers in the helpdesk, and its replies appear in the chat.
+
+1. Connect Zendesk or Intercom under **Integrations** ([Third-party connections](/integrations/third-party-connections)).
+2. Open the chatbot, go to **Actions**, and turn on **Hand off to your team** with **Your team replies in this chat**.
+3. Under **Where your team replies**, choose your Zendesk or Intercom account instead of **Support inbox**, and save. Every Zendesk and Intercom connection is listed; one that needs reconnecting is greyed out until you reconnect it under **Integrations**. If you have none, the editor links to **Integrations**. If **Where your team replies** isn't shown, the helpdesk handoff isn't available on your account yet, and chats go to the Support inbox.
+
+The privacy policy URL is still required. Changing the choice applies to new chats; a chat that is already in a helpdesk stays there for as long as the conversation is kept, resolved or not.
+
+What your team sees:
+
+- **Zendesk:** a ticket tagged `upsurge` and `upsurge_chat`, requested by "Chat visitor" plus four characters. The conversation so far is a private note. The visitor's messages are public comments by that requester, and your agents' public comments go to the chat. Private notes stay private.
+- **Intercom:** a conversation from a lead named "Chat visitor" plus four characters. It starts with the visitor's message, and an admin note holds the conversation so far. The visitor's messages are replies from the lead, and your admins' replies go to the chat. Notes, bot replies and operator replies don't.
+- A reply with only an attachment shows the visitor a note that your team sent something that can't be shown, so ask your agents to describe it in text. Replies longer than 4,000 characters are cut.
+- Solving the Zendesk ticket or closing the Intercom conversation marks the chat resolved. If the visitor writes again, it reopens in the helpdesk. In Zendesk, a closed ticket takes no comments, so the visitor's message opens a follow-up ticket instead.
+- With a working webhook, replies usually reach an open chat within about 20 seconds. If the webhook stops sending updates, replies can take a few minutes.
+- If an agent merges the ticket into another Zendesk ticket of the same visitor, the chat follows it. When the other ticket belongs to the visitor's other open chat, that chat keeps the conversation and this one is marked resolved. If the visitor writes here again, reply in the Support inbox. The merge does not trigger a connection failure notice.
+
+The visitor's email address, if they leave one for replies, stays with Upsurge and is never sent to your helpdesk. That keeps your helpdesk from emailing them as well: Upsurge emails the replies they miss, as described above, and your helpdesk's own notifications have no address to send to.
+
+In the Support inbox, these chats stay listed with **Answered in Zendesk** or **Answered in Intercom** and a link to the helpdesk. They are read-only there, so only one place answers. Your team isn't sent Upsurge notices for them, because your helpdesk notifies its own agents.
+
+<span id="intercom-webhook" />
+
+### Set up the Intercom webhook
+
+Intercom only tells Upsurge about a reply right away if your Intercom app sends it a webhook. Zendesk needs nothing: Upsurge sets it up itself.
+
+1. In Intercom, open the app you connected under **Developer Hub**, then **Webhooks**.
+2. Set the endpoint URL to the **Webhook URL** shown on your Intercom connection under **Integrations** (use **Copy URL**).
+3. Subscribe to these topics: `conversation.user.created`, `conversation.user.replied`, `conversation.admin.replied`, `conversation.admin.closed`, `conversation.admin.opened`, `contact.user.created` and `contact.user.updated`.
+4. Connections made with a private access token also need the app's client secret in the connection, so Upsurge can check each webhook is really Intercom's.
+5. If you connected before `conversation.admin.closed` and `conversation.admin.opened` were added, add those two topics too, or closing and reopening a conversation takes a few minutes to reach the chat.
+
+The editor warns under an Intercom account until Upsurge has received a webhook from it in the last 30 days. Send a test reply in a chat to clear it. Until then the chat still works, just slower.
+
+### If the helpdesk can't be reached {#if-the-helpdesk-cant-be-reached}
+
+The visitor is never left waiting. If Upsurge can't create the ticket or conversation, can't send a message for 10 minutes, finds the ticket or conversation deleted, or your connection is disconnected or rejected, the chat moves to the Support inbox as an ordinary ticket. You get a **Helpdesk handoff failed** notice (at most one per connection per day), your team gets the usual new-ticket notice, and the inbox shows why above the conversation. When the cause was that the helpdesk couldn't be reached for 10 minutes, Upsurge also tries to leave a private note there that the chat moved. The move is one way: the chat doesn't go back to the helpdesk, and the visitor's next conversation links normally once you reconnect. Reconnect under **Integrations**.
+
+### Privacy and erasure
+
+Everything the helpdesk receives is redacted the same way as your Support inbox and is sent to your own Zendesk or Intercom account on your instruction. The visitor appears there only as "Chat visitor" with an opaque id, with no name or email.
+
+When a customer is erased in Upsurge, their conversation and its link to the helpdesk are deleted here. The ticket or conversation already in your helpdesk is yours: delete it there. The same is true of chats sent to you by email or webhook.
+
+## Permissions
+
+| Permission | Allows |
+| --- | --- |
+| **Support inbox** | Seeing tickets and conversations |
+| **Reply to support** | Replying, and changing status, priority and assignment |
+
+Owners and admins have both. Give a custom role **Support inbox** alone for someone who should only follow conversations. See [Team and roles](/workspace/team-and-roles).

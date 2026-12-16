@@ -62,7 +62,8 @@
               "customers/audiences",
               "customers/leads"
             ]
-          }
+          },
+          "support-inbox"
         ]
       },
       {
@@ -71,7 +72,12 @@
           {
             "group": "Products",
             "icon": "package",
-            "pages": []
+            "pages": [
+              "integrations/products",
+              "integrations/product-sync",
+              "integrations/csv-import",
+              "integrations/product-fields"
+            ]
           }
         ]
       },
@@ -81,7 +87,9 @@
           {
             "group": "Integrations",
             "icon": "zap",
-            "pages": []
+            "pages": [
+              "integrations"
+            ]
           },
           {
             "group": "Workspace",
