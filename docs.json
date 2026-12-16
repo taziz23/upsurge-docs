@@ -91,7 +91,6 @@
             "pages": [
               "integrations/third-party-connections",
               "integrations/shopify",
-              "integrations/chatgpt",
               "integrations/store-coupons"
             ]
           },
