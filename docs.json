@@ -326,6 +326,21 @@
       "source": "/2026.07/:slug*",
       "destination": "/:slug*",
       "permanent": false
+    },
+    {
+      "source": "/de/:slug*",
+      "destination": "/:slug*",
+      "permanent": false
+    },
+    {
+      "source": "/es/:slug*",
+      "destination": "/:slug*",
+      "permanent": false
+    },
+    {
+      "source": "/fr/:slug*",
+      "destination": "/:slug*",
+      "permanent": false
     }
   ]
 }
