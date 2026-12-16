@@ -158,7 +158,11 @@ Launch triggers are the overlay triggers (**Immediate**, **Time on Page**, **Scr
 
 ## Which chatbot shows
 
-Only one chatbot shows per page: the first one whose trigger fires. When more than one active chatbot on the same site is ready at the same time, such as two that show on page load, the one created first shows, and editing a chatbot doesn't change that. The chatbot editor and list say so and name the older chatbot. Pause or archive the one you don't want, or give the two chatbots rules that don't overlap, such as different pages.
+Only one chatbot shows per page. The first chatbot to trigger stays on the page, even if another one triggers later.
+
+If several chatbots are ready at once, the one with the highest **Priority** shows. Set a whole number from 0 to 1,000 under **Triggers & targeting**. For example, give your checkout helper 20 and your general assistant 10 so the helper appears when both match on page load.
+
+Priority defaults to 0, including for existing campaigns. If priorities match, the lowest campaign ID wins. The editor shows which chatbot would win if all were ready together. Sort the **Priority** column on the Chatbot page to compare campaigns.
 
 ## Before visitors can see it
 
