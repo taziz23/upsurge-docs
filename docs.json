@@ -88,13 +88,20 @@
             "group": "Integrations",
             "icon": "zap",
             "pages": [
-              "integrations"
+              "integrations",
+              "integrations/third-party-connections",
+              "integrations/shopify",
+              "integrations/chatgpt",
+              "integrations/store-coupons"
             ]
           },
           {
             "group": "Workspace",
             "icon": "settings",
-            "pages": []
+            "pages": [
+              "workspace",
+              "workspace/sites-and-api-keys"
+            ]
           }
         ]
       },
