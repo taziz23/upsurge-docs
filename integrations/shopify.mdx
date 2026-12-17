@@ -34,7 +34,11 @@ Sign in to Upsurge if prompted. Under **Upsurge site**, choose a site you own or
 
 ## 4. Sync your store data
 
-Back on App Home, select **Start full sync** to import your catalog. Select **Start profile sync** only if you want to import the minimized customer-profile fields used for personalization; this is separate from Shopify's storefront consent controls.
+On App Home, select **Start full sync** to import your catalog. To sync customers, select **Start profile sync** separately.
+
+Open **Dashboard → Customers → All customers** in Upsurge. The default **Active + imported** view includes eligible Shopify customers even before they sign in. Choose **Status → Imported** to see shoppers who have no matching profile. A shopper with a profile appears once under that profile’s status.
+
+The [Shopify summary](/customers#shopify-imports) shows order counts and value ranges. A sync does not record a visit, grant consent, or start tracking. The storefront uses Shopify’s privacy controls to determine when tracking and personalization are allowed.
 
 ![Sync your store data](/images/shopify-app/block_sync-store-data.png)
 
@@ -156,6 +160,7 @@ Return to Upsurge App Home and confirm linking, the data syncs you selected, the
 - Install option is unavailable: if the dialog shows **Install URL unavailable** or **Shopify setup is temporarily unavailable. Try again later.**, wait and retry or contact Upsurge support.
 - Link expired: return to App Home and select **Link Upsurge** again. Each link can be used once and expires after ten minutes.
 - Sync stays pending or fails: refresh its status, then retry **Start full sync** or **Start profile sync** for the data type that needs attention.
+- A synced customer is missing from **Imported**. Check the linked website, choose **Everyone**, clear list and search filters, and turn off **Anonymous visitors only**. Try **All statuses** to find a matching profile. Withdrawn or erased customers cannot reappear as imports after another sync.
 - Theme bootstrap is not observed: confirm you edited the intended theme, turned on **Upsurge storefront**, selected **Save**, and previewed that same theme.
 
 ### Missing blocks, picker entries, or content

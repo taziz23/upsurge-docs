@@ -3,47 +3,47 @@ title: "Customers"
 description: "Browse customer profiles, value predictions, lists, and consent in the Upsurge customer workspace."
 ---
 
-**Dashboard → Customers** is the customer workspace. It combines customer records from your store, merchant API imports, and site activity into one profile per shopper.
+Open **Dashboard → Customers** to find a shopper, check their activity, or see what Shopify imported.
 
-Related pages:
+You can also open these related pages.
 
 - [Audiences](/customers/audiences) group consented shoppers for targeting and reporting.
 - [Leads](/customers/leads) lists overlay form submissions and their delivery.
 
 ## Directory
 
-The **Directory** tab lists profiles, 100 at a time (select **Load more** for more).
+The **All customers** tab opens with **Everyone** and **Status → Active + imported** selected. You can see eligible [Shopify imports](/integrations/shopify#4-sync-your-store-data) before shoppers visit or sign in.
 
-- Summary cards show **Profiles loaded**, **At-risk customers** (churn risk of 70% or more), **Predictions ready**, and **Currencies represented**. Values in different currencies are not converted.
-- Search by name, email, phone, or customer ID.
-- Filter by status (**Active**, **Suppressed**, **Consent revoked**, or all), site, and list. Turn on **Anonymous** to show visitors who have not been identified.
-- Columns show the customer, lifecycle stage, **Confirmed value**, **Churn risk**, **Next purchase**, and last seen.
+- Search profiles by name, email, phone, or profile ID. To find an import, paste its full **Import reference**.
+- Filter by website or status. Choose **All statuses** to include **Suppressed** and **Consent revoked** profiles. **Anonymous visitors only** shows unidentified visitors.
+- Select **Show more** to load up to 50 more customers. If a page has no matches, you can keep looking while **Show more** is available.
 
-Email addresses and phone numbers are masked unless your role includes **View customer identity**. Each reveal is recorded in the audit log.
+The **Everyone** card counts active profiles across your store. The number beside the directory heading counts the rows loaded for your filters, including imports. Lists and the **New**, **Loyal**, **At risk**, and **Lapsed** groups only show profiles.
+
+## Shopify imports
+
+Choose **Everyone**, set **List** to **Any**, and select **Status → Imported**. Open a row to see the Shopify order count, lifetime and average order value ranges, customer stage, and **Updated in Shopify** time. Select **Copy reference** to find the same customer later.
+
+A sync records no visit and gives no permission to track the shopper. Tracking requires consent. A dash means a figure is unavailable. An order count of zero means Shopify reported no orders. Imported orders do not increase confirmed revenue.
+
+Imported records are read-only. You cannot add them to lists, target them, or export them. When Upsurge matches a shopper to an active profile, that profile replaces the import. A saved reference opens the matching profile while you still have access. Suppressed or consent-revoked profiles stay under their own status.
 
 ## Customer profile
 
-Select a customer to open the profile:
-
-| Tab | Contents |
-|---|---|
-| Overview | Email, phone, customer ID, lifecycle stage, consent, and sources (Shopify, WooCommerce, commerce import, merchant API, site activity, location enrichment) |
-| Value | 90-day churn risk, next purchase, 12-month customer value, and **Confirmed revenue** |
-| Audiences | Audiences and lists the customer belongs to |
-| Activity | Recent storefront activity |
+Select a profile to review tracked orders, predictions, activity, consent, and list or audience membership. Directory contact details are masked. You need **View customer identity** to see full contact details on the profile. Upsurge records each reveal in the audit log.
 
 **Confirmed revenue** counts authoritative orders only. Purchases seen only in the browser remain in activity.
 
 ## Manage a profile
 
-Actions depend on your role:
+Your role determines which actions are available.
 
 - **Edit profile** updates editable details.
-- **Suppress** changes the profile's status to **Suppressed**; **Restore** returns it to **Active**.
+- **Suppress** changes the profile's status to **Suppressed**. **Restore** is available when the customer has granted consent.
 - **Merge** combines another profile into this one. Merging cannot be undone.
 - **Delete** removes identity details immediately. Activity and derived data are removed according to their retention periods.
 
-Customer profiles cannot be exported from the dashboard.
+Use **Export** to download a CSV of the loaded profiles with masked contact details. When the results include imports, the button reads **Export profiles**. You can also select individual active profiles and export the selection.
 
 ## Lists
 
