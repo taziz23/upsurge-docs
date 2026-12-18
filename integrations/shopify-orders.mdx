@@ -1,8 +1,8 @@
 ---
 title: "Connect Shopify orders without the app"
 sidebarTitle: "Shopify orders without the app"
-description: "Send paid orders, refunds, and cancellations to Upsurge from your own Shopify webhooks, and read what your campaigns sold."
-keywords: ["Shopify","Shopify Manual Tag","webhooks","orders","refunds","signing secret","discount codes"]
+description: "Send paid orders, refunds, and cancellations to Upsurge from your own Shopify webhooks, so that they count in your analytics."
+keywords: ["Shopify","Shopify Manual Tag","webhooks","orders","refunds","signing secret","revenue","conversions"]
 ---
 
 If you connect Shopify with **Shopify Manual Tag**, Shopify itself tells Upsurge about your orders. You add three webhooks in your Shopify admin and paste one signing secret into Upsurge. No app is needed.
@@ -19,7 +19,7 @@ If you use the Upsurge app, skip this page. The app sends your orders. See [Shop
 
 <Steps>
   <Step title="Create the address">
-    In Upsurge, open **Dashboard → Sites** and find **Connect your orders** under your Shopify site. Select **Create address**, then **Copy address**. Keep this address private. It belongs to this site only.
+    In Upsurge, open **Dashboard → Sites** and find **Connect your orders** under your Shopify site. With several sites, it's called **Connect orders from** and the site's name. Select **Create address**, then **Copy address**. Keep this address private. It belongs to this site only.
   </Step>
   <Step title="Add three webhooks in Shopify">
     In Shopify, open **Settings > Notifications > Webhooks**. Add one webhook for each event, all with the address you copied:
@@ -42,6 +42,10 @@ If you use the Upsurge app, skip this page. The app sends your orders. See [Shop
 
 Orders count from the moment you finish. Earlier orders aren't imported.
 
+<Note>
+Do you already send purchases to Upsurge yourself, with the SDK or from your own server? Stop sending them when you connect your orders. Otherwise each order counts twice in **Revenue**.
+</Note>
+
 ## What counts as a sale
 
 - An order counts when it's paid, once, however often Shopify sends it.
@@ -49,27 +53,16 @@ Orders count from the moment you finish. Earlier orders aren't imported.
 - If a customer paid in another currency, amounts are shown in your store's currency, at the rate of that order.
 - Changes to an order after it's paid aren't followed, except refunds and cancellation.
 
-## Read your Shopify sales
+## Where you see your orders
 
-Open **Dashboard → Analytics** and choose your site. The **Shopify sales** card shows three numbers for the selected dates:
+- **Dashboard → Analytics:** paid orders count in **Revenue**, **Conversions**, and **Conversion rate**, and in the charts.
+- **Dashboard → Conversions:** lists each order with its value and the campaigns that helped. The number shown is Shopify's internal order ID, not the short number such as #1001.
 
-| Number | What it includes |
-| --- | --- |
-| **Direct sales** | Items customers added with an Upsurge button, in orders linked to a visit. |
-| **Assisted sales** | The whole value of every order linked to a visit. |
-| **Sales using your codes** | The whole value of every order that used a discount code from your campaigns. |
+**Revenue** shows what orders were worth when they were paid. It doesn't go down after a refund or a cancellation.
 
-**Don't add these numbers together.** One order can be in all three.
+Sales in your physical shop with Shopify POS don't count here, because these numbers are about your website.
 
-### Needs the Upsurge tag
-
-Direct and assisted sales need orders that are linked to a visit. Until the first one arrives, the card says **Needs the Upsurge tag**. Orders are linked only for visitors who agreed to analytics.
-
-### Sales using your codes
-
-An order counts here when it used a code that one of your popups or chatbots showed in the 30 days before. This includes everyone who used the code, also if they found it elsewhere. Use a code only in Upsurge to keep this number clean.
-
-Only orders from your own webhooks are compared with your codes. Orders that the Upsurge app sends aren't.
+Orders don't say who the customer was. When you filter by country, device, or traffic source, they're left out.
 
 ## When something is wrong
 
@@ -79,7 +72,8 @@ Only orders from your own webhooks are compared with your codes. Orders that the
 | --- | --- |
 | The signing secret doesn't match | Copy the secret from Shopify again and select **Replace secret**. Shopify makes a new one when someone selects **Create new secret** there. |
 | Shopify sends this as XML | Change that webhook's format to **JSON**. |
-| Another store is sending messages to this address | Delete the webhooks in that store. Each site has its own address. |
+| Messages come from another store | If you moved to that store, save its signing secret here again. Each store has its own. |
+| Orders aren't being counted | Revenue attribution is off for this site. Turn it on in **Edit site**. Orders that arrive while it's off aren't counted later. |
 | No orders since a certain date | If you had orders since then, check that all three webhooks are still in Shopify, with the right address, and send a test for each. |
 
 <Warning>
@@ -90,8 +84,18 @@ How long we wait before we tell you depends on your store: three times the longe
 
 ## What we don't keep
 
-Shopify's messages contain details about your customers. We drop names, email addresses, phone numbers, addresses, customer IDs, notes, and IP addresses before anything is saved. Discount codes are compared and then removed. We keep the order number, amounts, times, and the visit and campaigns an order belongs to.
+Shopify's messages contain details about your customers. We drop names, email addresses, phone numbers, addresses, customer IDs, notes, and IP addresses before anything is saved. Discount codes are compared and then removed. We keep the order number, your store's address, amounts, times, the items customers added with an Upsurge button, and the visit and campaigns an order belongs to.
 
 ## Move to the Upsurge app
 
-You can install the app at any time. Once it's linked to the site, the app sends your orders, and you can delete the three webhooks in Shopify. Leaving them does no harm: an order that arrives both ways counts once. Sales from before the move stay in your totals.
+You can switch from your own webhooks to the Upsurge app later. The app can be linked when both are true:
+
+- Your Upsurge plan isn't paid by card directly with Upsurge. Plans for the app are billed through Shopify.
+- Your Upsurge account has only this one site.
+
+After you link the app:
+
+1. Remove the Upsurge code from your theme. The app adds its own, and with both, page views count twice.
+2. Delete the three webhooks in Shopify. The app sends your orders now. Leaving the webhooks does no harm: an order that arrives both ways counts once.
+
+Orders from before the move stay in your analytics.
