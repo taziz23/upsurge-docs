@@ -77,7 +77,7 @@ Orders don't say who the customer was. When you filter by country, device, or tr
 | No orders since a certain date | If you had orders since then, check that all three webhooks are still in Shopify, with the right address, and send a test for each. |
 
 <Warning>
-Shopify tries to deliver each message for about four hours and then gives up, without a warning in your admin. Upsurge can't ask for those orders later. If you hear from us that orders stopped, check your webhooks soon.
+Shopify tries to deliver each message for about four hours and then gives up, without a warning in your admin. If deliveries keep failing, Shopify can also delete the webhook. Upsurge can't ask for those orders later. If you hear from us that orders stopped, check your webhooks soon.
 </Warning>
 
 How long we wait before we tell you depends on your store: three times the longest gap between your recent orders, and at least two days. For a new store it's at least two weeks.
