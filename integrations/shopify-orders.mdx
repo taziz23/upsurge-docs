@@ -1,0 +1,97 @@
+---
+title: "Connect Shopify orders without the app"
+sidebarTitle: "Shopify orders without the app"
+description: "Send paid orders, refunds, and cancellations to Upsurge from your own Shopify webhooks, and read what your campaigns sold."
+keywords: ["Shopify","Shopify Manual Tag","webhooks","orders","refunds","signing secret","discount codes"]
+---
+
+If you connect Shopify with **Shopify Manual Tag**, Shopify itself tells Upsurge about your orders. You add three webhooks in your Shopify admin and paste one signing secret into Upsurge. No app is needed.
+
+If you use the Upsurge app, skip this page. The app sends your orders. See [Shopify](/integrations/shopify).
+
+## Before you start
+
+- Your site in Upsurge uses **Shopify Manual Tag**. To check, open **Dashboard → Sites**, edit the site, and look at **How Shopify connects**.
+- The Upsurge code is in your theme. On the Sites page, **Add the code to your theme** shows the code and where it goes.
+- You can open **Settings** in your Shopify admin.
+
+## Connect your orders
+
+<Steps>
+  <Step title="Create the address">
+    In Upsurge, open **Dashboard → Sites** and find **Connect your orders** under your Shopify site. Select **Create address**, then **Copy address**. Keep this address private. It belongs to this site only.
+  </Step>
+  <Step title="Add three webhooks in Shopify">
+    In Shopify, open **Settings > Notifications > Webhooks**. Add one webhook for each event, all with the address you copied:
+
+    | Event | What it tells Upsurge |
+    | --- | --- |
+    | **Order payment** | An order was paid. |
+    | **Refund create** | Some or all of an order was refunded. |
+    | **Order cancellation** | An order was cancelled. |
+
+    For each one, set the format to **JSON** and the version to **2026-10**. New webhooks start on another version, so change it every time.
+  </Step>
+  <Step title="Paste the signing secret">
+    Copy the signing secret from the same page in Shopify. In Upsurge, paste it under **Connect your orders** and select **Save secret**. We store it encrypted and never show it again. Saving it also turns on revenue attribution for the site.
+  </Step>
+  <Step title="Send a test">
+    In Shopify, open the menu of each webhook and select **Send test**. The list in Upsurge shows when it arrives. Tests never count as sales.
+  </Step>
+</Steps>
+
+Orders count from the moment you finish. Earlier orders aren't imported.
+
+## What counts as a sale
+
+- An order counts when it's paid, once, however often Shopify sends it.
+- Refunds and cancellations are taken off, also when they arrive out of order.
+- If a customer paid in another currency, amounts are shown in your store's currency, at the rate of that order.
+- Changes to an order after it's paid aren't followed, except refunds and cancellation.
+
+## Read your Shopify sales
+
+Open **Dashboard → Analytics** and choose your site. The **Shopify sales** card shows three numbers for the selected dates:
+
+| Number | What it includes |
+| --- | --- |
+| **Direct sales** | Items customers added with an Upsurge button, in orders linked to a visit. |
+| **Assisted sales** | The whole value of every order linked to a visit. |
+| **Sales using your codes** | The whole value of every order that used a discount code from your campaigns. |
+
+**Don't add these numbers together.** One order can be in all three.
+
+### Needs the Upsurge tag
+
+Direct and assisted sales need orders that are linked to a visit. Until the first one arrives, the card says **Needs the Upsurge tag**. Orders are linked only for visitors who agreed to analytics.
+
+### Sales using your codes
+
+An order counts here when it used a code that one of your popups or chatbots showed in the 30 days before. This includes everyone who used the code, also if they found it elsewhere. Use a code only in Upsurge to keep this number clean.
+
+Only orders from your own webhooks are compared with your codes. Orders that the Upsurge app sends aren't.
+
+## When something is wrong
+
+**Connect your orders** on the Sites page says what it sees. We also [notify you](/workspace/notifications) when the signing secret doesn't match and when orders stop arriving.
+
+| Message | What to do |
+| --- | --- |
+| The signing secret doesn't match | Copy the secret from Shopify again and select **Replace secret**. Shopify makes a new one when someone selects **Create new secret** there. |
+| Shopify sends this as XML | Change that webhook's format to **JSON**. |
+| Another store is sending messages to this address | Delete the webhooks in that store. Each site has its own address. |
+| No orders since a certain date | If you had orders since then, check that all three webhooks are still in Shopify, with the right address, and send a test for each. |
+
+<Warning>
+Shopify tries to deliver each message for about four hours and then gives up, without a warning in your admin. Upsurge can't ask for those orders later. If you hear from us that orders stopped, check your webhooks soon.
+</Warning>
+
+How long we wait before we tell you depends on your store: three times the longest gap between your recent orders, and at least two days. For a new store it's at least two weeks.
+
+## What we don't keep
+
+Shopify's messages contain details about your customers. We drop names, email addresses, phone numbers, addresses, customer IDs, notes, and IP addresses before anything is saved. Discount codes are compared and then removed. We keep the order number, amounts, times, and the visit and campaigns an order belongs to.
+
+## Move to the Upsurge app
+
+You can install the app at any time. Once it's linked to the site, the app sends your orders, and you can delete the three webhooks in Shopify. Leaving them does no harm: an order that arrives both ways counts once. Sales from before the move stay in your totals.
