@@ -256,6 +256,10 @@
           {
             "label": "Platform",
             "href": "https://dashboard.upsur.ge/dashboard"
+          },
+          {
+            "label": "Cookie settings",
+            "href": "/?cookie-settings"
           }
         ]
       }
@@ -342,5 +346,11 @@
       "destination": "/:slug*",
       "permanent": false
     }
-  ]
+  ],
+  "integrations": {
+    "cookies": {
+      "key": "upsurge_docs_analytics",
+      "value": "granted"
+    }
+  }
 }
