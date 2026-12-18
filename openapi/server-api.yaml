@@ -4,7 +4,7 @@ info:
   version: '1.0.0'
   description: |
     Call Smart Search and Recommendations from your own server with a secret API key, and report
-    the clicks, touches and orders that credit them. Read the guide at /docs/api/server-side-search-and-recommendations.
+    the clicks, touches and orders that credit them. Read the guide at https://support.upsur.ge/developers/api/server-side-search-and-recommendations.
 
     Search and recommendations calls need a merchant that Upsurge has enabled for server access.
     A refusal carries one of the reason codes listed in `x-reason-codes`.
@@ -208,6 +208,10 @@ paths:
         - name: campaign_id
           in: query
           schema: { type: string }
+        - name: require_campaign
+          in: query
+          description: With `campaign_id`, send the literal `true` to refuse a fallback if that campaign is ineligible.
+          schema: { type: string, enum: ['true', 'false'] }
         - name: device_id
           in: query
           schema: { type: string }
@@ -686,6 +690,10 @@ components:
       additionalProperties: true
     TrackEvent:
       type: object
+      description: |
+        The server SDK emits search_result_click, recommendation_click, checkout_complete and purchase.
+        Use the original serve identifiers for clicks. A purchase uses transaction_id and total_amount
+        in major currency units. Report the authoritative order separately with recordConversion.
       required: [event_type, session_id, context]
       properties:
         event_type:
@@ -719,11 +727,35 @@ components:
             analytics_consent:
               type: boolean
               description: Send `true`; send events only for shoppers who allowed analytics.
+            personalization_consent:
+              type: boolean
+              description: Whether the shopper allows personalization for this event.
           additionalProperties: true
     TouchpointInput:
       type: object
       additionalProperties: false
       required: [schema_version, touchpoint_id, session_id, occurred_at, kind, state, channel]
+      allOf:
+        - if: { properties: { kind: { const: product } } }
+          then: { required: [campaign_id, campaign_type, product_interaction] }
+          else:
+            not:
+              anyOf:
+                - required: [campaign_id]
+                - required: [campaign_type]
+                - required: [product_interaction]
+        - if: { properties: { kind: { const: partner } } }
+          then: { required: [partner_provider, partner_touch_id] }
+          else:
+            not:
+              anyOf:
+                - required: [partner_provider]
+                - required: [partner_touch_id]
+        - if:
+            required: [product_interaction]
+            properties: { product_interaction: { const: cart_add_withdrawn } }
+          then: { required: [withdraws_touchpoint_id] }
+          else: { not: { required: [withdraws_touchpoint_id] } }
       properties:
         schema_version: { type: integer, const: 1 }
         touchpoint_id: { type: string, minLength: 8, maxLength: 128 }
@@ -734,9 +766,27 @@ components:
           description: One stable ID per shopper visit, 8-128 characters.
         occurred_at: { type: string, format: date-time }
         kind: { type: string, enum: [acquisition, product, partner] }
-        state: { type: string, maxLength: 80 }
-        channel: { type: string, maxLength: 80 }
-        campaign_id: { type: string, maxLength: 200 }
+        state: { type: string, maxLength: 80, pattern: '^[a-zA-Z0-9][a-zA-Z0-9:_-]*$' }
+        channel: { type: string, maxLength: 80, pattern: '^[a-zA-Z0-9][a-zA-Z0-9:_-]*$' }
+        source: { type: string, minLength: 1, maxLength: 100 }
+        medium: { type: string, minLength: 1, maxLength: 100 }
+        landing_path: { type: string, maxLength: 1024, pattern: '^/[^?#]*$' }
+        referrer_host:
+          type: string
+          maxLength: 253
+          pattern: '^(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)*[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?$'
+        partner_provider:
+          type: string
+          pattern: '^[a-z][a-z0-9_]{1,31}$'
+          not:
+            enum: [direct, organic_search, paid_search, organic_social, paid_social, email, affiliate, referral, display, organic_video, paid_video, ai_assistant, other, unknown, product, overlay, recommendation, chatbot, unattributed]
+          description: Required only for partner touches. Use awin, cj or a registered network ID.
+        partner_touch_id:
+          type: string
+          minLength: 1
+          maxLength: 128
+          description: Required only for partner touches.
+        campaign_id: { type: string, minLength: 1, maxLength: 200 }
         campaign_type: { type: string, enum: [overlay, recommendation, chatbot] }
         product_interaction: { type: string, enum: [overlay_clicked, recommendation_click, chatbot_message, cart_add, cart_add_withdrawn] }
         withdraws_touchpoint_id:
