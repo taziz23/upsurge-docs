@@ -1,0 +1,152 @@
+---
+title: "Bring in Shopify products without the app"
+sidebarTitle: "Shopify products without the app"
+description: "Upload Shopify's product export, and let your own Shopify webhooks keep your products in Upsurge up to date."
+keywords: ["Shopify","Shopify Manual Tag","products","product export","CSV","webhooks","stock","currency"]
+---
+
+If you connect Shopify with **Shopify Manual Tag**, you bring in your products yourself. Shopify's product export brings in what you have now. After that, Shopify tells Upsurge when a product changes. No app is needed, and Upsurge changes nothing in your store.
+
+Recommendations, Smart Search, overlays, and chatbots use the products on your [Products page](/integrations/products).
+
+If you use the Upsurge app, skip this page. The app sends your products. See [Shopify](/integrations/shopify).
+
+## Before you start
+
+- Your site in Upsurge uses **Shopify Manual Tag**. To check, open **Dashboard → Sites**, edit the site, and look at **How Shopify connects**.
+- You have [connected your orders](/integrations/shopify-orders), at least up to the signing secret. Your products use the same address and the same secret.
+- You can open **Settings** and export products in your Shopify admin.
+
+## Bring in your products
+
+In Upsurge, open **Dashboard → Sites** and find **Bring in your products** under **Connect your orders**. With several sites, it's called **Bring in products from** and the site's name.
+
+<Steps>
+  <Step title="Add three webhooks in Shopify">
+    In Shopify, open **Settings > Notifications > Webhooks**. Add one webhook for each event, all with the same address as for your orders. **Copy address** on the card copies it.
+
+    | Event | What it tells Upsurge |
+    | --- | --- |
+    | **Product creation** | You added a product. |
+    | **Product update** | A product changed, such as its price, photos, or stock. |
+    | **Product deletion** | You deleted a product. |
+
+    For each one, set the format to **JSON** and the version to **2026-10**. New webhooks start on another version, so change it every time. Then open the menu of each webhook and select **Send test**. The list on the card shows when it arrives. The test product isn't saved.
+
+    Do this before you export. Then nothing is lost that you change between the export and the upload.
+  </Step>
+  <Step title="Export your products">
+    In Shopify, open **Products > Export** and export **All products**. You get the file as a download or by email. Leave the file as it is: don't sort it, and don't save it again in Excel or Numbers.
+  </Step>
+  <Step title="Upload the file the same day">
+    On the card, select **Upload export** and choose the file. Upsurge shows you the first products in it. Check the currency under **Prices are in**, then select **Upload and import**.
+
+    Keep the tab open until the upload finishes. After that you can leave the page. The card shows how far the import is and what became of it, and you get a [notification](/workspace/notifications).
+  </Step>
+  <Step title="Optional: have Shopify confirm all products">
+    In Shopify, open **Products**, select all products in the list, and add one tag to them, for example **upsurge**. Shopify then sends every product to Upsurge. The tag can stay.
+
+    Without this step, Shopify confirms your products one by one, as they change or sell. The card shows the step after your first successful upload, for as long as some products aren't confirmed.
+  </Step>
+</Steps>
+
+Products that are drafts, archived, or not published in your online store come along too, but visitors don't see them.
+
+<Check>
+You can also upload the file on the [Products page](/integrations/products) with **Import CSV**. It works the same way.
+</Check>
+
+## What the file doesn't say
+
+| Not in the file | What that means |
+| --- | --- |
+| Stock, if your store has several locations | Upsurge offers these products even if they're sold out, until Shopify sends their first update. Chatbots don't say that they're in stock. |
+| The currency | You confirm it when you upload. It then applies to all Shopify products on the site. If a fixed-price bundle is in another currency, it stops showing. The upload names these bundles first. |
+| Shopify's IDs for your products | You can't use a product in a bundle until Shopify sends its first update. |
+| When you exported it | Upload the file on the day you export. An older file brings back old prices for products that changed in the meantime. |
+
+To get the stock and the IDs for all products at once, use the optional step above.
+
+## Products that aren't in your file
+
+Your file may hold only some of your products. So Upsurge hides nothing by itself. After an upload, the card says how many of your products aren't in the file, and you choose:
+
+- **Hide them:** visitors don't see these products any more. Choose this if you exported all products. They stay on your Products page as **Inactive**. A hidden product gets its status from Shopify back when Shopify sends an update about it, or when a newer file has it.
+- **Keep them:** nothing changes. Choose this if you exported only some of your products.
+
+You answer once for each upload. After you upload a newer file, the question about the older one is closed. Products that Shopify sent an update about since the day before you saved the file aren't counted.
+
+Do you already have products from [Upsurge's own CSV format](/integrations/csv-import)? Upsurge can't match them with the ones from Shopify, so some can be there twice. The card asks about them separately. If you hide them, they stay hidden until you change their status in Upsurge. In campaigns that use them, pick the new products instead.
+
+## Change your products in Shopify
+
+Change your products in Shopify, not in Upsurge. With each update, Shopify sends the whole product: its name, description, tags, prices, photos, variants, and status. These replace what you edited in Upsurge. A new upload does the same. Shopify also sends an update when a product is ordered, so an edit in Upsurge may not last long.
+
+- **To hide a product,** set it to draft or unpublish it in Shopify. If you only hide it in Upsurge, the next update shows it again.
+- **Categories and product fields** that you set in Upsurge stay.
+- **New products** come in by themselves.
+- **Deleted products** are hidden in Upsurge. If Shopify never sent an update about the product before, it can stay until your next upload. Then choose **Hide them**.
+
+## When to upload a fresh export
+
+- **You turned stock tracking on or off in Shopify.** Shopify's updates don't say whether it tracks a product's stock. Until you upload a fresh export, the stock in Upsurge can be wrong. For example, a product that you no longer track can look sold out.
+- **Updates didn't arrive for a while.** Shopify tries to deliver each one for about four hours and then gives up, and Upsurge can't ask for it later. A fresh export brings in what was missed.
+- **The currency was wrong.** Upload the export again and choose the right one.
+
+If Shopify sent an update about a product in the day before you saved the file, or later, that update counts and not the file. If a product still looks wrong after the upload, change anything on it in Shopify and save. A file that is older than the last one you uploaded doesn't change the products that were in that one.
+
+## What the card tells you
+
+| State | What it says | What to do |
+| --- | --- | --- |
+| **Waiting** | There are no products yet | Follow the steps above. If an upload didn't succeed, upload your export again. |
+| **Waiting** | No product update has arrived since you saved the signing secret | Check that the webhook for **Product update** is there, then select **Send test** for it. |
+| **In progress** | Your products are being added | Nothing. If the file is still uploading but the upload was interrupted, cancel it on the Products page and upload your export again. |
+| **Working** | How many products you have, and when one last changed | Nothing. |
+| **Needs attention** | Changes don't show until an upload succeeds | Upload your export again. Some products are there, but the import didn't finish. |
+| **Needs attention** | The signing secret doesn't match | Select **Replace secret** under **Connect your orders**, then upload a fresh export. |
+| **Needs attention** | The messages are from another store | See [Connect your orders](/integrations/shopify-orders#when-something-is-wrong). |
+| **Needs attention** | Shopify sends product updates as XML | Change that webhook's format to **JSON**, then upload a fresh export. |
+| **Needs attention** | Your orders arrive, but product updates don't | Check that all three product webhooks are still there, send a test for **Product update**, then upload a fresh export. |
+
+If your last paid order was in another currency than your products, the card says that too. Upload your export again and choose the currency of your orders.
+
+We also [notify you](/workspace/notifications) when the signing secret doesn't match and when your orders arrive without product updates. For the second, we wait for two orders on different days, because a single update can get lost.
+
+## When an upload is refused or stops
+
+| Message | What to do |
+| --- | --- |
+| The file was saved with semicolons or tabs | Excel or Numbers saved it. Upload the export as Shopify sent it. |
+| The file was sorted | The rows of a product have to stay together. Upload the export as Shopify sent it. |
+| The file has no products | Export **All products** and upload the new file. |
+| The file can't be read | Upload the export as Shopify sent it, or export your products again. |
+| Another import is still running for this site | Wait until it's done, or cancel it on the Products page. |
+| The site is linked to the Upsurge Shopify app | You don't need to upload anything. The app sends your products. |
+| Only sites on **Shopify Manual Tag** can take the export | Open **Edit site** and choose it under **How Shopify connects**. |
+| You can't import products for this site | Ask an account owner or admin for access. |
+| Some products couldn't be added completely | Select **Download error report**, correct these products in Shopify, and upload a new export. |
+
+If the dialog shows **CSV preview** instead of your products, it doesn't recognize the file as Shopify's export. Check that you chose the right one.
+
+If an import fails or you cancel it, the products read before that stay in Upsurge. Until your first successful upload, changes in Shopify don't show.
+
+## What this way doesn't do
+
+- Collections, prices for single markets, and metafields aren't brought in.
+- Upsurge knows whether a product is available, not how many you have.
+- Upsurge can't tell that a product is sold only by subscription.
+- A file can have up to 50,000 products, and a product up to 1,000 variants. The error report says what was left out.
+- If you change both the name and the handle of a product, the last part of its address, before Shopify sent its first update, the product can be there twice. Upload a fresh export of all products and choose **Hide them**. The optional step prevents this.
+
+## Move to the Upsurge app
+
+You can switch to the Upsurge app later, [under the same conditions as for your orders](/integrations/shopify-orders#move-to-the-upsurge-app). The app takes over the products you have, so campaigns, bundles, and pinned products keep working.
+
+After you link the app:
+
+1. Select **Start full sync** in the app. Products that it doesn't find in Shopify are hidden when the sync completes. Products from Upsurge's own CSV format stay.
+2. Delete the three product webhooks in Shopify. Leaving them does no harm: Upsurge ignores them.
+3. Remove the Upsurge code from your theme and the webhooks for your orders, as [the orders page](/integrations/shopify-orders#move-to-the-upsurge-app) says.
+
+From then on, you can't upload an export for this site. The app sends your products.

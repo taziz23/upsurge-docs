@@ -42,6 +42,8 @@ If you use the Upsurge app, skip this page. The app sends your orders. See [Shop
 
 Orders count from the moment you finish. Earlier orders aren't imported.
 
+Next, [bring in your products](/integrations/shopify-products). They use the same address and signing secret.
+
 <Note>
 Do you already send purchases to Upsurge yourself, with the SDK or from your own server? Stop sending them when you connect your orders. Otherwise each order counts twice in **Revenue**.
 </Note>
@@ -97,5 +99,7 @@ After you link the app:
 
 1. Remove the Upsurge code from your theme. The app adds its own, and with both, page views count twice.
 2. Delete the three webhooks in Shopify. The app sends your orders now. Leaving the webhooks does no harm: an order that arrives both ways counts once.
+
+If you also brought in your products this way, see [what happens to them](/integrations/shopify-products#move-to-the-upsurge-app).
 
 Orders from before the move stay in your analytics.

@@ -92,6 +92,7 @@
               "integrations/third-party-connections",
               "integrations/shopify",
               "integrations/shopify-orders",
+              "integrations/shopify-products",
               "integrations/store-coupons"
             ]
           },
