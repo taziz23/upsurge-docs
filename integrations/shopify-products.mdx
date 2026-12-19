@@ -36,7 +36,7 @@ In Upsurge, open **Dashboard → Sites** and find **Bring in your products** und
     Do this before you export. Then nothing is lost that you change between the export and the upload.
   </Step>
   <Step title="Export your products">
-    In Shopify, open **Products > Export** and export **All products**. You get the file as a download or by email. Leave the file as it is: don't sort it, and don't save it again in Excel or Numbers.
+    In Shopify, open **Products > Export**. Choose **All products** and, for the kind of file, **Plain CSV file**. You get the file as a download, or by email if the export is large. Leave the file as it is: don't sort it, and don't save it again in Excel or Numbers.
   </Step>
   <Step title="Upload the file the same day">
     On the card, select **Upload export** and choose the file. Upsurge shows you the first products in it. Check the currency under **Prices are in**, then select **Upload and import**.
@@ -50,7 +50,7 @@ In Upsurge, open **Dashboard → Sites** and find **Bring in your products** und
   </Step>
 </Steps>
 
-Products that are drafts, archived, or not published in your online store come along too, but visitors don't see them.
+Products that are drafts, archived, unlisted, or not published in your online store come along too, but visitors don't see them.
 
 <Check>
 You can also upload the file on the [Products page](/integrations/products) with **Import CSV**. It works the same way.
@@ -61,7 +61,7 @@ You can also upload the file on the [Products page](/integrations/products) with
 | Not in the file | What that means |
 | --- | --- |
 | Stock, if your store has several locations | Upsurge offers these products even if they're sold out, until Shopify sends their first update. Chatbots don't say that they're in stock. |
-| The currency | You confirm it when you upload. It then applies to all Shopify products on the site. If a fixed-price bundle is in another currency, it stops showing. The upload names these bundles first. |
+| The currency | You confirm it when you upload. It becomes the site's currency in Upsurge and applies to all Shopify products on the site. If a fixed-price bundle is in another currency, it stops showing. The upload names these bundles first. |
 | Shopify's IDs for your products | You can't use a product in a bundle until Shopify sends its first update. |
 | When you exported it | Upload the file on the day you export. An older file brings back old prices for products that changed in the meantime. |
 
@@ -71,8 +71,8 @@ To get the stock and the IDs for all products at once, use the optional step abo
 
 Your file may hold only some of your products. So Upsurge hides nothing by itself. After an upload, the card says how many of your products aren't in the file, and you choose:
 
-- **Hide them:** visitors don't see these products any more. Choose this if you exported all products. They stay on your Products page as **Inactive**. A hidden product gets its status from Shopify back when Shopify sends an update about it, or when a newer file has it.
-- **Keep them:** nothing changes. Choose this if you exported only some of your products.
+- **Hide them:** visitors don't see these products any more. Choose this only if this one file has all your products. They stay on your Products page as **Inactive**. A hidden product gets its status from Shopify back when Shopify sends an update about it, or when a newer file has it.
+- **Keep them:** nothing changes. Choose this if you exported only some of your products. If you exported a large catalog in several files, upload them one after another and choose this after each.
 
 You answer once for each upload. After you upload a newer file, the question about the older one is closed. Products that Shopify sent an update about since the day before you saved the file aren't counted.
 
@@ -82,10 +82,12 @@ Do you already have products from [Upsurge's own CSV format](/integrations/csv-i
 
 Change your products in Shopify, not in Upsurge. With each update, Shopify sends the whole product: its name, description, tags, prices, photos, variants, and status. These replace what you edited in Upsurge. A new upload does the same. Shopify also sends an update when a product is ordered, so an edit in Upsurge may not last long.
 
+Shopify usually sends an update within seconds, and Upsurge applies it as it arrives. If that doesn't work at once, Upsurge tries again a few minutes later. When thousands of products change at once, it can take longer.
+
 - **To hide a product,** set it to draft or unpublish it in Shopify. If you only hide it in Upsurge, the next update shows it again.
-- **Categories and product fields** that you set in Upsurge stay.
+- **Categories and product fields** that you set in Upsurge stay. A product also keeps its category when you change its type in Shopify.
 - **New products** come in by themselves.
-- **Deleted products** are hidden in Upsurge. If Shopify never sent an update about the product before, it can stay until your next upload. Then choose **Hide them**.
+- **Deleted products** are hidden in Upsurge. If Shopify never sent an update about the product before, it can stay until your next upload. Then choose **Hide them**, if that file has all your products.
 
 ## When to upload a fresh export
 
@@ -137,7 +139,7 @@ If an import fails or you cancel it, the products read before that stay in Upsur
 - Upsurge knows whether a product is available, not how many you have.
 - Upsurge can't tell that a product is sold only by subscription.
 - A file can have up to 50,000 products, and a product up to 1,000 variants. The error report says what was left out.
-- If you change both the name and the handle of a product, the last part of its address, before Shopify sent its first update, the product can be there twice. Upload a fresh export of all products and choose **Hide them**. The optional step prevents this.
+- If you change both the name and the handle of a product, the last part of its address, before Shopify sent its first update, the product can be there twice. Upload a fresh export that has all your products in one file, and choose **Hide them**. The optional step prevents this.
 
 ## Move to the Upsurge app
 
