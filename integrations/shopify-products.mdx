@@ -46,7 +46,7 @@ In Upsurge, open **Dashboard → Sites** and find **Bring in your products** und
   <Step title="Optional: have Shopify confirm all products">
     In Shopify, open **Products**, select all products in the list, and add one tag to them, for example **upsurge**. Shopify then sends every product to Upsurge. The tag can stay.
 
-    Without this step, Shopify confirms your products one by one, as they change or sell. The card shows the step after your first successful upload, for as long as some products aren't confirmed.
+    Without this step, Shopify confirms your products one by one, as they change or sell. The card shows the step once an upload has succeeded and a product update from Shopify has arrived. The one from **Send test** is enough. The step goes when all products are confirmed, and it's hidden while updates have stopped or can't be read.
   </Step>
 </Steps>
 
@@ -92,7 +92,8 @@ Shopify usually sends an update within seconds, and Upsurge applies it as it arr
 ## When to upload a fresh export
 
 - **You turned stock tracking on or off in Shopify.** Shopify's updates don't say whether it tracks a product's stock. Until you upload a fresh export, the stock in Upsurge can be wrong. For example, a product that you no longer track can look sold out.
-- **Updates didn't arrive for a while.** Shopify tries to deliver each one for about four hours and then gives up, and Upsurge can't ask for it later. A fresh export brings in what was missed.
+- **Updates didn't arrive for a while.** Shopify tries to deliver each one for about four hours and then gives up, and Upsurge can't ask for it later. A fresh export brings in what was missed. Check your webhooks first, then export and upload, and select **Send test** for **Product update** last.
+- **You added the webhooks after your upload,** or the first signing secret you saved was wrong. What changed in between is missing, and the card can't tell.
 - **The currency was wrong.** Upload the export again and choose the right one.
 
 If Shopify sent an update about a product in the day before you saved the file, or later, that update counts and not the file. If a product still looks wrong after the upload, change anything on it in Shopify and save. A file that is older than the last one you uploaded doesn't change the products that were in that one.
@@ -104,14 +105,18 @@ If Shopify sent an update about a product in the day before you saved the file, 
 | **Waiting** | There are no products yet | Follow the steps above. If an upload didn't succeed, upload your export again. |
 | **Waiting** | No product update has arrived since you saved the signing secret | Check that the webhook for **Product update** is there, then select **Send test** for it. |
 | **In progress** | Your products are being added | Nothing. If the file is still uploading but the upload was interrupted, cancel it on the Products page and upload your export again. |
-| **Working** | How many products you have, and when one last changed | Nothing. |
+| **Working** | How many products you have, and when one last changed | Nothing, unless the card also asks for a fresh export. |
 | **Needs attention** | Changes don't show until an upload succeeds | Upload your export again. Some products are there, but the import didn't finish. |
 | **Needs attention** | The signing secret doesn't match | Select **Replace secret** under **Connect your orders**, then upload a fresh export. |
 | **Needs attention** | The messages are from another store | See [Connect your orders](/integrations/shopify-orders#when-something-is-wrong). |
-| **Needs attention** | Shopify sends product updates as XML | Change that webhook's format to **JSON**, then upload a fresh export. |
-| **Needs attention** | Your orders arrive, but product updates don't | Check that all three product webhooks are still there, send a test for **Product update**, then upload a fresh export. |
+| **Needs attention** | Shopify sends product updates as XML | Change that webhook's format to **JSON**, upload a fresh export, then select **Send test** for **Product update**. |
+| **Needs attention** | Your orders arrive, but product updates don't | Check that all three product webhooks are still there, upload a fresh export, then select **Send test** for **Product update**. |
 
-If your last paid order was in another currency than your products, the card says that too. Upload your export again and choose the currency of your orders.
+Beside the state, the card can say one of these:
+
+- **Product updates were missed for a while.** Updates had stopped or came as XML, or you replaced the signing secret. Shopify doesn't send those changes again. Export all products again and upload the file. The card asks for this until a newer file was read, also while it says **Working**. A file whose import failed or was cancelled doesn't count.
+- **Your orders are in another currency than your products.** Upload your export again and choose the currency of your orders.
+- **An earlier upload still has a question.** It's about products that weren't in its file. Answer it on the [Products page](/integrations/products).
 
 We also [notify you](/workspace/notifications) when the signing secret doesn't match and when your orders arrive without product updates. For the second, we wait for two orders on different days, because a single update can get lost.
 

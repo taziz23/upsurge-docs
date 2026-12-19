@@ -76,7 +76,7 @@ Orders don't say who the customer was. When you filter by country, device, or tr
 | Shopify sends this as XML | Change that webhook's format to **JSON**. |
 | Messages come from another store | If you moved to that store, save its signing secret here again. Each store has its own. |
 | Orders aren't being counted | Revenue attribution is off for this site. Turn it on in **Edit site**. Orders that arrive while it's off aren't counted later. |
-| No orders since a certain date | If you had orders since then, check that all three webhooks are still in Shopify, with the right address, and send a test for each. |
+| No orders since a certain date | If you had orders since then, check that all three order webhooks are still in Shopify, with the right address, and send a test for each. |
 
 <Warning>
 Shopify tries to deliver each message for about four hours and then gives up, without a warning in your admin. If deliveries keep failing, Shopify can also delete the webhook. Upsurge can't ask for those orders later. If you hear from us that orders stopped, check your webhooks soon.
