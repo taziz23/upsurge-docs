@@ -36,7 +36,7 @@ In Upsurge, open **Dashboard → Sites** and find **Bring in your products** und
     Do this before you export. Then nothing is lost that you change between the export and the upload.
   </Step>
   <Step title="Export your products">
-    In Shopify, open **Products > Export**. Choose **All products** and, for the kind of file, **Plain CSV file**. You get the file as a download, or by email if the export is large. Leave the file as it is: don't sort it, and don't save it again in Excel or Numbers.
+    In Shopify, open **Products > Export**. Choose **All products** and, for the kind of file, **Plain CSV file**. Shopify usually emails you the file, and a copy goes to the store owner. Download it the same day. Leave the file as it is: don't sort it, and don't save it again in Excel or Numbers.
   </Step>
   <Step title="Upload the file the same day">
     On the card, select **Upload export** and choose the file. Upsurge shows you the first products in it. Check the currency under **Prices are in**, then select **Upload and import**.
@@ -46,7 +46,7 @@ In Upsurge, open **Dashboard → Sites** and find **Bring in your products** und
   <Step title="Optional: have Shopify confirm all products">
     In Shopify, open **Products**, select all products in the list, and add one tag to them, for example **upsurge**. Shopify then sends every product to Upsurge. The tag can stay.
 
-    Without this step, Shopify confirms your products one by one, as they change or sell. The card shows the step once an upload has succeeded and a product update from Shopify has arrived. The one from **Send test** is enough. The step goes when all products are confirmed, and it's hidden while updates have stopped or can't be read.
+    Without this step, Shopify confirms your products one by one, as they change or sell. The card shows the step once an upload has succeeded and a product update from Shopify has arrived. The one from **Send test** is enough. The step goes when all products are confirmed. It's hidden while an export is being read, and while updates have stopped or can't be read.
   </Step>
 </Steps>
 
@@ -82,7 +82,9 @@ Do you already have products from [Upsurge's own CSV format](/integrations/csv-i
 
 Change your products in Shopify, not in Upsurge. With each update, Shopify sends the whole product: its name, description, tags, prices, photos, variants, and status. These replace what you edited in Upsurge. A new upload does the same. Shopify also sends an update when a product is ordered, so an edit in Upsurge may not last long.
 
-Shopify usually sends an update within seconds, and Upsurge applies it as it arrives. If that doesn't work at once, Upsurge tries again a few minutes later. When thousands of products change at once, it can take longer.
+Shopify usually sends an update within seconds, and Upsurge applies it as it arrives. If that doesn't work at once, Upsurge tries again a few minutes later. When thousands of products change at once, it can take an hour or more, above all in Smart Search.
+
+Updates that arrive before your first upload wait for it. Upsurge then applies them bit by bit, and until its turn a product shows what the file says. That takes about an hour for 5,000 changed products, and more than eight hours for 50,000.
 
 - **To hide a product,** set it to draft or unpublish it in Shopify. If you only hide it in Upsurge, the next update shows it again.
 - **Categories and product fields** that you set in Upsurge stay. A product also keeps its category when you change its type in Shopify.
@@ -92,31 +94,31 @@ Shopify usually sends an update within seconds, and Upsurge applies it as it arr
 ## When to upload a fresh export
 
 - **You turned stock tracking on or off in Shopify.** Shopify's updates don't say whether it tracks a product's stock. Until you upload a fresh export, the stock in Upsurge can be wrong. For example, a product that you no longer track can look sold out.
-- **Updates didn't arrive for a while.** Shopify tries to deliver each one for about four hours and then gives up, and Upsurge can't ask for it later. A fresh export brings in what was missed. Check your webhooks first, then export and upload, and select **Send test** for **Product update** last.
-- **You added the webhooks after your upload,** or the first signing secret you saved was wrong. What changed in between is missing, and the card can't tell.
+- **Updates didn't arrive for a while.** Shopify tries to deliver each one for about four hours and then gives up, and Upsurge can't ask for it later. A fresh export brings in what was missed. Check your webhooks first, then export and upload, then select **Send test** for **Product update** right away, within four hours of the export.
+- **You added the webhooks after your upload.** What changed in between is missing, and Upsurge can't know what it was. Upload a fresh export, then select **Send test** for **Product update**.
 - **The currency was wrong.** Upload the export again and choose the right one.
 
-If Shopify sent an update about a product in the day before you saved the file, or later, that update counts and not the file. If a product still looks wrong after the upload, change anything on it in Shopify and save. A file that is older than the last one you uploaded doesn't change the products that were in that one.
+If Shopify sent an update about a product in the day before you saved the file, or later, that update counts and not the file. If a product still looks wrong after the upload, change anything on it in Shopify and save. A file that is older than the last one that worked changes none of the products you have. It only adds ones you don't have.
 
 ## What the card tells you
 
 | State | What it says | What to do |
 | --- | --- | --- |
 | **Waiting** | There are no products yet | Follow the steps above. If an upload didn't succeed, upload your export again. |
-| **Waiting** | No product update has arrived since you saved the signing secret | Check that the webhook for **Product update** is there, then select **Send test** for it. |
+| **Waiting** | No product update has arrived since you saved the signing secret | Check that the webhook for **Product update** is there, then select **Send test** for it. If you add it only now, upload a fresh export before the test. |
 | **In progress** | Your products are being added | Nothing. If the file is still uploading but the upload was interrupted, cancel it on the Products page and upload your export again. |
 | **Working** | How many products you have, and when one last changed | Nothing, unless the card also asks for a fresh export. |
 | **Needs attention** | Changes don't show until an upload succeeds | Upload your export again. Some products are there, but the import didn't finish. |
 | **Needs attention** | The signing secret doesn't match | Select **Replace secret** under **Connect your orders**, then upload a fresh export. |
 | **Needs attention** | The messages are from another store | See [Connect your orders](/integrations/shopify-orders#when-something-is-wrong). |
-| **Needs attention** | Shopify sends product updates as XML | Change that webhook's format to **JSON**, upload a fresh export, then select **Send test** for **Product update**. |
-| **Needs attention** | Your orders arrive, but product updates don't | Check that all three product webhooks are still there, upload a fresh export, then select **Send test** for **Product update**. |
+| **Needs attention** | Shopify sends product updates as XML | Change that webhook's format to **JSON**, upload a fresh export, then select **Send test** for **Product update** right away, within four hours of the export. |
+| **Needs attention** | Your orders arrive, but product updates don't | Check that all three product webhooks are still there, upload a fresh export, then select **Send test** for **Product update** right away, within four hours of the export. |
 
 Beside the state, the card can say one of these:
 
-- **Product updates were missed for a while.** Updates had stopped or came as XML, or you replaced the signing secret. Shopify doesn't send those changes again. Export all products again and upload the file. The card asks for this until a newer file was read, also while it says **Working**. A file whose import failed or was cancelled doesn't count.
+- **Product updates were missed for a while.** Updates had stopped or came as XML, or the signing secret was wrong or was replaced. Shopify doesn't send those changes again. Export all products again and upload the file. The card asks for this until a newer file was read, also while it says **Working**. A file whose import failed or was cancelled, or that had no product Upsurge could use, doesn't count.
 - **Your orders are in another currency than your products.** Upload your export again and choose the currency of your orders.
-- **An earlier upload still has a question.** It's about products that weren't in its file. Answer it on the [Products page](/integrations/products).
+- **One question about an earlier upload is still open.** Your newest upload stopped before any product was read, so Upsurge still asks about products that weren't in the file of the one before. Answer on the [Products page](/integrations/products).
 
 We also [notify you](/workspace/notifications) when the signing secret doesn't match and when your orders arrive without product updates. For the second, we wait for two orders on different days, because a single update can get lost.
 
@@ -126,6 +128,7 @@ We also [notify you](/workspace/notifications) when the signing secret doesn't m
 | --- | --- |
 | The file was saved with semicolons or tabs | Excel or Numbers saved it. Upload the export as Shopify sent it. |
 | The file was sorted | The rows of a product have to stay together. Upload the export as Shopify sent it. |
+| This isn't Shopify's product export | Check that you chose the right file. It has to be the one from **Products > Export**, as it is. |
 | The file has no products | Export **All products** and upload the new file. |
 | The file can't be read | Upload the export as Shopify sent it, or export your products again. |
 | Another import is still running for this site | Wait until it's done, or cancel it on the Products page. |
@@ -134,7 +137,7 @@ We also [notify you](/workspace/notifications) when the signing secret doesn't m
 | You can't import products for this site | Ask an account owner or admin for access. |
 | Some products couldn't be added completely | Select **Download error report**, correct these products in Shopify, and upload a new export. |
 
-If the dialog shows **CSV preview** instead of your products, it doesn't recognize the file as Shopify's export. Check that you chose the right one.
+If the dialog shows **CSV preview** instead of your products, the file is in [Upsurge's own CSV format](/integrations/csv-import).
 
 If an import fails or you cancel it, the products read before that stay in Upsurge. Until your first successful upload, changes in Shopify don't show.
 
