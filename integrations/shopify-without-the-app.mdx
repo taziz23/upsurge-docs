@@ -22,8 +22,8 @@ You can use Upsurge on a Shopify store without installing an app. You add a shor
 | Customers who are signed in to your store | Recognized | Not recognized |
 | Billing | Through Shopify | Directly with Upsurge |
 
-- **Choose the app** if you want bundle discounts or Shopify's customer data in Upsurge. Check first [what it needs](/integrations/shopify#before-you-start).
-- **Choose the code** if you don't want to install an app, or if your Upsurge account can't use it. An account that pays Upsurge directly or has several sites can't link the app.
+- **Choose the app** if you want bundle discounts or Shopify's customer data in Upsurge.
+- **Choose the code** if you don't want to install an app, or if your Upsurge account can't use it. An account that pays Upsurge directly or has several sites [can't link the app](/integrations/shopify-orders#move-to-the-upsurge-app).
 
 You can [move to the app later](#move-to-the-upsurge-app). Upsurge doesn't offer **Shopify Manual Tag** if your account is linked to the app, or if you signed up from the app.
 
@@ -31,12 +31,16 @@ You can [move to the app later](#move-to-the-upsurge-app). Upsurge doesn't offer
 
 <Steps>
   <Step title="Choose Shopify Manual Tag">
-    In Upsurge, open **Dashboard → Sites** and select **Add site**. Under **Website URL**, enter the address where customers visit your store. Under **Integration platform**, choose **Shopify Manual Tag**. If you're setting up a new account, you make the same choice in the last step of the setup.
+    In Upsurge, open **Dashboard → Sites** and select **Add site**. Under **Website URL**, enter the address where customers visit your store, as the browser shows it. Under **Integration platform**, choose **Shopify Manual Tag**. If you're setting up a new account, you make the same choice in the last step of the setup.
 
     Is your store already in Upsurge as a Shopify site? Open **Edit Site** from its menu, choose **Shopify Manual Tag** under **How Shopify connects**, and select **Save changes**.
+
+    `yourstore.com` also covers addresses such as `www.yourstore.com` and `de.yourstore.com`, but `www.yourstore.com` covers only itself. Another domain, such as `yourstore.de`, isn't covered.
   </Step>
   <Step title="Copy the code">
-    On the Sites page, find the card **Add the code to your theme**. With several sites, it's called **Add the code to the theme of** and the site's name. Select **Copy code**.
+    Upsurge shows the code as soon as you've added the site or finished the setup. Select **Copy code**.
+
+    Later you find it on the Sites page, on the card **Add the code to your theme**. With several sites, it's called **Add the code to the theme of** and the site's name. Once Upsurge has seen the code, the card is closed. Open it to copy the code again.
   </Step>
   <Step title="Paste it into your theme">
     In Shopify, open **Online Store > Themes**. Open the menu of the theme your store uses now, select **Edit code**, and open the file **theme.liquid**. Paste the code just before `</body>`, near the end of the file, and save.
@@ -67,7 +71,7 @@ Add the code in one place only, in your theme or in a tag manager. If it's in bo
 ## See that it works
 
 1. Open your store at its own address, not in a theme preview.
-2. Accept the cookie banner, if there is one. Before that, the code doesn't report anything.
+2. Accept all choices in the cookie banner, if there is one. Before that, the code doesn't report anything.
 3. Go back to the Sites page and reload it.
 
 | The card says | What it means |
@@ -81,9 +85,10 @@ The card names the day, not the time. Upsurge notes a visit about once a day, so
 If the code isn't seen, check these:
 
 - **The theme:** the code is in the theme your store uses now, not in a draft or a copy, and you saved the file.
-- **The address:** **Website URL** in **Edit Site** is the address where customers visit your store.
+- **The address:** **Website URL** in **Edit Site** [covers the address](#add-the-code) where customers visit your store.
 - **The code itself:** it's complete, it was copied from this site's card, and it contains `platform: 'shopify'`.
-- **The cookie banner:** you accepted it. If the banner comes from another app, it has to [pass the choice on to Shopify](#privacy).
+- **The cookie banner:** you accepted all choices. If the banner comes from another app, it has to [pass them on to Shopify](#privacy).
+- **No cookie banner:** if Shopify is set to ask for consent in your region but no banner shows, nobody can agree, and the code is never seen. In Shopify, turn the banner on under **Settings > Customer privacy > Cookie banner**. You need a published privacy policy for it.
 - **Google Tag Manager:** you published the container, and it isn't in a custom pixel.
 
 ### Theme previews
@@ -106,10 +111,10 @@ Before a visitor agrees, the code stores nothing in their browser. Apart from lo
 | The visitor allows | What starts |
 | --- | --- |
 | Analytics | Page views, product views, and changes to the cart are recorded. Orders can be linked to the visit. |
-| Personalization | [Recommendations in your pages](#where-recommendations-show) |
+| Personalization, which Shopify also calls preferences | [Recommendations in your pages](#where-recommendations-show) |
 | Personalization and marketing | Popups and chatbots |
 
-To link an order to a visit, the code puts a short note in the cart, called `__upsurge_journey__`. Products that Upsurge adds to the cart carry the note `_upsurge`. Neither says who the customer is.
+To link an order to a visit, the code puts a short note in the cart, called `__upsurge_journey__`. Products that Upsurge adds to the cart carry the note `_upsurge`. Neither says who the customer is. Orders are linked only while **Revenue attribution** is on in **Edit Site**. Saving the [signing secret](/integrations/shopify-orders) turns it on.
 
 **When visitors change their mind,** the code follows at once:
 
@@ -127,19 +132,19 @@ With **Let Upsurge add products to the cart**, customers can add products from r
 When it's on:
 
 - Product cards show **Add to cart** instead of **View product**. For a product with options, such as size, the customer chooses first.
-- After adding, the card shows **Added** with **Undo** and **View cart**. **Undo** takes out only what the Upsurge button put in.
+- After adding, the card shows **Added** with **Undo** and **View cart** for a few seconds. **Undo** takes out only what the Upsurge button put in.
 - Bundles show **Add all to cart**.
 - The chatbot can add a product when a customer asks for it.
 
 In popups and chatbots, you can keep **View product** on the cards with **Card button**.
 
-The button uses your store's own cart, so your store's rules decide. If a product is sold out or over a limit, Shopify refuses it, and the card shows Shopify's reason. If the product can't be added at all, the card links to its page. A bundle goes in whole or not at all. Gift cards and products with more than 100 variants always link to their page.
+The button uses your store's own cart, so your store's rules decide. If a product is sold out or over a limit, Shopify refuses it, and the card shows Shopify's reason. If the product can't be added at all, the card links to its page. A bundle goes in whole or not at all. Products that Shopify marks as gift cards, and products with more than 100 variants, link to their page instead.
 
-If the switch says **On, but no cart connection found on your site yet**, open your store, accept the cookie banner, and reload the Sites page.
+Right after you turn it on, the switch can say **On, but no cart connection found on your site yet**. Open your store, accept all choices in the cookie banner, and reload the Sites page. The message comes back if Upsurge hears nothing from your store's cart for seven days.
 
 ## Where recommendations show
 
-Popups and chatbots need no place in your theme. A recommendation campaign does. Open the campaign under **Dashboard → Recommendations**, and in **Details**, find **Where it shows** and choose a **Page** and a **Spot**:
+Popups and chatbots need no place in your theme. A recommendation campaign does. Open the campaign under **Dashboard → Recommendations**. In **Details**, choose the **Website** first, because **Where it shows** is only there for a site with **Shopify Manual Tag**. Then choose a **Page** and a **Spot**:
 
 | Page | Ready-made spots |
 | --- | --- |
@@ -147,7 +152,9 @@ Popups and chatbots need no place in your theme. A recommendation campaign does.
 | **Product pages** | **Below the product details**, **Above the footer** |
 | **Cart page** | **Below the cart items**, **Above the footer** |
 
-We checked the ready-made spots with Shopify's themes Dawn and Horizon. Other themes can be built differently, so look at what Upsurge says about the spot after you activate the campaign.
+**Below the cart items** is between the items and the total in Shopify's theme Dawn, and below the whole cart in Horizon.
+
+We checked the spots in the code of these two themes, and on one test store with a theme built on Dawn. In any other theme, or one you changed, look at what Upsurge says about the spot after you activate the campaign.
 
 **A place of your own:** choose **Somewhere else on the page** and enter a **CSS selector**. That is a short text that names one part of your page, such as `#reviews`. Under **Place it**, choose whether the recommendations go before that part, after it, or inside it. If you don't have a selector, ask whoever looks after your theme.
 
@@ -157,19 +164,20 @@ We checked the ready-made spots with Shopify's themes Dawn and Horizon. Other th
 
 ### What Upsurge says about a spot
 
-Upsurge looks for the spot when a visitor who accepts the cookie banner opens the page. To check it yourself, use the link below the message. For the cart page, put a product in the cart first.
+Upsurge looks for the spot when a visitor who allows personalization opens the page. To check it yourself, use the link below the message and accept all choices in the cookie banner. For the cart page, put a product in the cart first.
 
 | Message | What it means |
 | --- | --- |
 | **We look for this spot once the campaign is active.** | Activate the campaign first. |
-| **Not seen yet.** | Nobody who accepted the cookie banner has opened this page since you activated the campaign. Open it yourself, then come back. |
+| **This takes effect when you save your changes.** | You chose another page or spot and haven't saved yet. |
+| **Not seen yet.** | Nobody who allows personalization has opened this page since you activated the campaign or changed its spot. Open it yourself, then come back. |
 | **Showing on your store.** | Your theme has the spot. |
 | **No spot found on your theme.** | The campaign isn't showing there. Choose another spot. |
 | **No news for 14 days.** | Open the page to check that the campaign is still showing. |
 
 ### What customers see
 
-Recommendations use your theme's font and text color, under the heading "You may also like". Prices show only if the customer pays in the currency of your products.
+Recommendations use your theme's font and text color, under the heading "You may also like" in the language of the page: English, Spanish, French, or German. If the campaign has a heading of its own, that one shows. Prices show only if the customer pays in the currency of your products.
 
 Nothing appears, and the page stays as it was, if:
 
@@ -200,7 +208,7 @@ The pages about [orders](/integrations/shopify-orders) and [products](/integrati
 
 You can link the app to the same site later, [under these conditions](/integrations/shopify-orders#move-to-the-upsurge-app). Your campaigns stay. After you link it:
 
-1. Remove the code from your theme or tag manager. If it stays, nothing counts twice: it notices the app and leaves the counting to it. But it has no use any more.
+1. Remove the code from your theme or tag manager. It has no use beside the app. If it stays, it leaves the counting to the app.
 2. Turn on **Upsurge storefront** under **App embeds** in your theme. [Popups and chatbots need it](/integrations/shopify#7-turn-on-and-configure-upsurge-storefront).
 3. Add an [Upsurge recommendations block](/integrations/shopify#8-add-an-upsurge-recommendations-block) for each campaign that had a spot. With the app, spots have no effect.
 4. Follow the steps for your [orders](/integrations/shopify-orders#move-to-the-upsurge-app) and [products](/integrations/shopify-products#move-to-the-upsurge-app).
@@ -210,7 +218,7 @@ You can link the app to the same site later, [under these conditions](/integrati
 1. In Shopify, open **theme.liquid** again, delete the code, and save. If you used Google Tag Manager, delete the tag and publish your container.
 2. Delete the webhooks you added for orders and products. Until then, Shopify keeps sending them to Upsurge.
 
-Popups, chatbots, and recommendations are gone from the next page a visitor opens, and no more visits are recorded. The code made no other changes to your theme. Your reports stay in Upsurge.
+Popups, chatbots, and recommendations are gone from the next page a visitor opens, and no more visits are recorded. The code made no other changes to your theme. Your reports stay in Upsurge. After 14 days, the card on the Sites page says that it hasn't seen your code. That is right then.
 
 ## Questions
 
@@ -228,4 +236,4 @@ No. Each site in Upsurge has its own code, and it works only on the addresses of
 
 ### Can I go back from the app to the code?
 
-Yes, after you uninstall the app. The site doesn't switch by itself: choose **Shopify Manual Tag** under **How Shopify connects** again. The app's products are deleted when you uninstall it. So upload a fresh export, and pick the products in your campaigns again.
+Yes, after you uninstall the app. You need a plan that you pay Upsurge for directly. The site doesn't switch by itself: choose **Shopify Manual Tag** under **How Shopify connects** again. The app's products are deleted when you uninstall it. So upload a fresh export, and pick the products in your campaigns again.
