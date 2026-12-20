@@ -91,6 +91,7 @@
             "pages": [
               "integrations/third-party-connections",
               "integrations/shopify",
+              "integrations/shopify-without-the-app",
               "integrations/shopify-orders",
               "integrations/shopify-products",
               "integrations/store-coupons"
