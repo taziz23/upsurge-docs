@@ -119,7 +119,7 @@ To link an order to a visit, the code puts a short note in the cart, called `__u
 **When visitors change their mind,** the code follows at once:
 
 - If they agree later, it starts then.
-- If they withdraw their consent, it stops what they no longer allow and takes it off the page. It also deletes what it had stored in their browser and, without analytics, removes the note from the cart. What was recorded before stays in Upsurge.
+- If they withdraw their consent, it stops what they no longer allow and takes it off the page. It also deletes what it had stored in their browser and, without analytics, removes the note from the cart. It tells Upsurge once that they withdrew, so an order they place later isn't linked to that visit. What was counted before stays in your numbers.
 
 <Note>
 If you use a cookie banner from another app, it has to pass the visitor's choice on to Shopify. The code doesn't read other banners.
