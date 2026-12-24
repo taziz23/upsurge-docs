@@ -52,9 +52,9 @@ In Upsurge, open **Dashboard → Sites** and find **Bring in your products** und
 
 Products that are drafts, archived, unlisted, or not published in your online store come along too, but visitors don't see them.
 
-<Check>
+<Note>
 You can also upload the file on the [Products page](/integrations/products) with **Import CSV**. It works the same way.
-</Check>
+</Note>
 
 ## What the file doesn't say
 
@@ -102,17 +102,17 @@ If Shopify sent an update about a product in the day before you saved the file, 
 
 ## What the card tells you
 
-| State | What it says | What to do |
-| --- | --- | --- |
-| **Waiting** | There are no products yet | Follow the steps above. If an upload didn't succeed, upload your export again. |
-| **Waiting** | No product update has arrived since you saved the signing secret | Check that the webhook for **Product update** is there, then select **Send test** for it. If you add it only now, upload a fresh export before the test. |
-| **In progress** | Your products are being added | Nothing. If the file is still uploading but the upload was interrupted, cancel it on the Products page and upload your export again. |
-| **Working** | How many products you have, and when one last changed | Nothing, unless the card also asks for a fresh export. |
-| **Needs attention** | Changes don't show until an upload succeeds | Upload your export again. Some products are there, but the import didn't finish. |
-| **Needs attention** | The signing secret doesn't match | Select **Replace secret** under **Connect your orders**, then upload a fresh export. |
-| **Needs attention** | The messages are from another store | See [Connect your orders](/integrations/shopify-orders#when-something-is-wrong). |
-| **Needs attention** | Shopify sends product updates as XML | Change that webhook's format to **JSON**, upload a fresh export, then select **Send test** for **Product update** right away, within four hours of the export. |
-| **Needs attention** | Your orders arrive, but product updates don't | Check that all three product webhooks are still there, upload a fresh export, then select **Send test** for **Product update** right away, within four hours of the export. |
+| The card says | What to do |
+| --- | --- |
+| **Waiting:** there are no products yet | Follow the steps above. If an upload didn't succeed, upload your export again. |
+| **Waiting:** no product update has arrived since you saved the signing secret | Check that the webhook for **Product update** is there, then select **Send test** for it. If you add it only now, upload a fresh export before the test. |
+| **In progress:** your products are being added | Nothing. If the file is still uploading but the upload was interrupted, cancel it on the Products page and upload your export again. |
+| **Working:** how many products you have, and when one last changed | Nothing, unless the card also asks for a fresh export. |
+| **Needs attention:** changes don't show until an upload succeeds | Upload your export again. Some products are there, but the import didn't finish. |
+| **Needs attention:** the signing secret doesn't match | Select **Replace secret** under **Connect your orders**, then upload a fresh export. |
+| **Needs attention:** the messages are from another store | See [Connect your orders](/integrations/shopify-orders#when-something-is-wrong). |
+| **Needs attention:** Shopify sends product updates as XML | Change that webhook's format to **JSON**, upload a fresh export, then select **Send test** for **Product update** right away, within four hours of the export. |
+| **Needs attention:** your orders arrive, but product updates don't | Check that all three product webhooks are still there, upload a fresh export, then select **Send test** for **Product update** right away, within four hours of the export. |
 
 Beside the state, the card can say one of these:
 
