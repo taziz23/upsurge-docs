@@ -85,7 +85,7 @@ The card names the day, not the time. Upsurge notes a visit about once a day, so
 If the code isn't seen, check these:
 
 - **The theme:** the code is in the theme your store uses now, not in a draft or a copy, and you saved the file.
-- **The address:** **Website URL** in **Edit Site** [covers the address](#add-the-code) where customers visit your store.
+- **The address:** **Website URL** in **Edit site** [covers the address](#add-the-code) where customers visit your store.
 - **The code itself:** it's complete, it was copied from this site's card, and it contains `platform: 'shopify'`.
 - **The cookie banner:** you accepted all choices. If the banner comes from another app, it has to [pass them on to Shopify](#privacy).
 - **No cookie banner:** if Shopify is set to ask for consent in your region but no banner shows, nobody can agree, and the code is never seen. In Shopify, turn the banner on under **Settings > Customer privacy > Cookie banner**. You need a published privacy policy for it.
@@ -114,12 +114,14 @@ Before a visitor agrees, the code stores nothing in their browser. Apart from lo
 | Personalization, which Shopify also calls preferences | [Recommendations in your pages](#where-recommendations-show) |
 | Personalization and marketing | Popups and chatbots |
 
-To link an order to a visit, the code puts a short note in the cart, called `__upsurge_journey__`. Products that Upsurge adds to the cart carry the note `_upsurge`. Neither says who the customer is. Orders are linked only while **Revenue attribution** is on in **Edit Site**. Saving the [signing secret](/integrations/shopify-orders) turns it on.
+To link an order to a visit, the code puts a short note in the cart, called `__upsurge_journey__`. Products that Upsurge adds to the cart carry the note `_upsurge`. Neither says who the customer is. Orders are linked only while **Revenue attribution** is on in **Edit site**. Saving the [signing secret](/integrations/shopify-orders) turns it on.
 
 **When visitors change their mind,** the code follows at once:
 
 - If they agree later, it starts then.
 - If they withdraw their consent, it stops what they no longer allow and takes it off the page. It also deletes what it had stored in their browser and, without analytics, removes the note from the cart. It tells Upsurge once that they withdrew, so an order they place later isn't linked to that visit. What was counted before stays in your numbers.
+
+If your store is open in several tabs, a withdrawal in one tab counts in the others too. If visitors agree in one tab, the others start with the next page they open.
 
 <Note>
 If you use a cookie banner from another app, it has to pass the visitor's choice on to Shopify. The code doesn't read other banners.
@@ -127,7 +129,7 @@ If you use a cookie banner from another app, it has to pass the visitor's choice
 
 ## Add to cart
 
-With **Let Upsurge add products to the cart**, customers can add products from recommendations, popups, and the chatbot without opening the product page. The switch is off at first. You find it on the card with the code, where it saves at once, and in **Edit Site**. Pages that are already open follow when they're loaded again.
+With **Let Upsurge add products to the cart**, customers can add products from recommendations, popups, and the chatbot without opening the product page. The switch is off at first. You find it on the card with the code, where it saves at once, and in **Edit site**. Pages that are already open follow when they're loaded again.
 
 When it's on:
 
