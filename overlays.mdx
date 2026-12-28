@@ -14,7 +14,7 @@ Create a welcome popup that introduces your collection and sends visitors to an 
 ## Before you start
 
 - Have an Upsurge site connected to the storefront you want to use, and permission to create campaigns.
-- Install the [storefront runtime](/getting-started/connect-storefront); for Shopify, finish the [Shopify setup guide](/integrations/shopify) and turn on the Upsurge storefront app embed in the theme you will test.
+- Install the [storefront runtime](/getting-started/connect-storefront); for Shopify, finish the [Shopify setup guide](/integrations/shopify) and turn on the Upsurge storefront app embed in the theme you will test, or [add the code](/integrations/shopify-without-the-app) if you don’t use the app.
 - Test with a visitor who has granted both [personalization and marketing consent](/developers/sdk/identity-and-privacy). Installation alone does not make an overlay eligible.
 - Have the full address of a published collection or other destination page ready. Replace the example address with your own.
 
@@ -87,7 +87,7 @@ To find the campaign ID, open Campaigns, filter Product to Overlay, and copy the
 ## If the overlay does not appear
 
 - Confirm the campaign is active, uses the site connected to this storefront, and is within its schedule.
-- Confirm the storefront runtime is installed; on Shopify, check the Upsurge storefront app embed in the theme you are viewing.
+- Confirm the storefront runtime is installed; on Shopify, check the Upsurge storefront app embed in the theme you are viewing, or [the code](/integrations/shopify-without-the-app#see-that-it-works) if you don’t use the app.
 - Check both personalization and marketing consent. A visitor who has not granted them will not see storefront overlays. Consent is required by default in the EU, UK, California, and anywhere a visitor can't be located, so visitors there who decline or ignore the cookie banner won't see overlays. The editor shows this as a note under the audience rules.
 - Check page, audience, and device restrictions and trigger conditions; another overlay with a higher priority may be open first, and the others wait until it's closed.
 - Account for Per session, Per day, Per lifetime, and Cooldown (min) limits. For a fresh test, use a new browser profile and grant consent again; refreshing the same page does not reset the limits.
