@@ -59,7 +59,7 @@ Before editing Rowan, check which chatbots will be affected.
 
 For **Instructions for this chatbot**, try “Ask how long the hike is before suggesting a pack. Compare no more than two options and explain why each fits the trip.”
 
-Your written greeting takes priority over the automatic introduction. To introduce Rowan by name, return to **Welcome** and change the greeting to “Hi, I’m Rowan, your AI trail guide. Where are you hiking next?” Update it if you switch personas.
+Your written greeting takes priority over the automatic introduction. On a product page, in the cart or after a recent order, shoppers see a greeting about that instead of either. To always use yours, turn off **Greet customers by what they are doing** in **Welcome**. To introduce Rowan by name, return to **Welcome** and change the greeting to “Hi, I’m Rowan, your AI trail guide. Where are you hiking next?” Update it if you switch personas.
 
 **For calls**, leave **Call button label** blank for “Talk to Rowan” or enter up to 40 characters. **Longest call** accepts 1 to 30 whole minutes and defaults to 15 when blank. Check **Persona minutes** for the monthly allowance. Shoppers can still type when calls are unavailable.
 
@@ -123,7 +123,7 @@ The welcome is what a shopper sees when they open the chat. Upsurge writes it fr
 
 - **Greeting:** your opening line.
 - **Returning customer greeting** (optional): shown instead of the greeting to customers your store has identified. Leave it empty to greet everyone the same way. Its **Insert first name** button adds `{{ profile.first_name | there }}`: eligible identified customers see their first name, and everyone else sees the word after the bar (`there`), which you can change.
-- **Add a line about what the customer is doing:** a second line that mentions the product on a product page ("Looking at Ethiopia Guji? Ask me anything about it, or about delivery and returns."), the items in the cart on the cart and checkout pages, or the latest order of an identified customer when the chatbot may look up orders.
+- **Greet customers by what they are doing:** a greeting that takes the place of the two above, so customers always see just one. It's about the product on a product page ("Hi! Looking at Ethiopia Guji? Ask me anything about it, or about delivery and returns."), the items in the cart on the cart and checkout pages, or a recent order of an identified customer when the chatbot may look up orders. Turn it off to always use your own greeting.
 - **Suggested replies:** up to four buttons under the welcome. A tapped button is sent as the shopper's message.
   - **Automatic and yours:** Upsurge picks replies for the page (for example "Tell me about…", "Shipping & returns", "Where's my order?") and adds up to two of yours.
   - **Only yours:** only your replies.
