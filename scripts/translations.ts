@@ -65,8 +65,10 @@ function localRedirects(language: Language, moved: Redirect[]): Redirect[] {
   const mixed = new Set(pages.filter(translated).map(folder));
   const untranslated = pages.filter((page) => !translated(page));
   const rules = new Set(untranslated.map((page) => mixed.has(folder(page)) ? `/${page}` : `/${folder(page)}/:slug*`));
+  // Mintlify ignores a rule that leads back into its own prefix (/de/2026.07/:slug* to /de/:slug*), so that one goes to the English page.
+  const target = (destination: string) => destination === '/:slug*' ? destination : destination.includes(':') ? `/${language}${destination}` : localPath(language, destination);
   return [
-    ...moved.map(({ source, destination }) => ({ source: `/${language}${source}`, destination: destination.includes(':') ? `/${language}${destination}` : localPath(language, destination), permanent: false })),
+    ...moved.map(({ source, destination }) => ({ source: `/${language}${source}`, destination: target(destination), permanent: false })),
     ...[...rules].map((rule) => ({ source: `/${language}${rule}`, destination: rule, permanent: false })),
   ];
 }
