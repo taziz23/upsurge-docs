@@ -847,7 +847,7 @@
     },
     {
       "source": "/de/2026.07/:slug*",
-      "destination": "/de/:slug*",
+      "destination": "/:slug*",
       "permanent": false
     },
     {
@@ -982,7 +982,7 @@
     },
     {
       "source": "/es/2026.07/:slug*",
-      "destination": "/es/:slug*",
+      "destination": "/:slug*",
       "permanent": false
     },
     {
@@ -1117,7 +1117,7 @@
     },
     {
       "source": "/fr/2026.07/:slug*",
-      "destination": "/fr/:slug*",
+      "destination": "/:slug*",
       "permanent": false
     },
     {
