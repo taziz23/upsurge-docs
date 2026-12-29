@@ -24,9 +24,11 @@ Dans Upsurge, ouvrez **Tableau de bord → Intégrations**, choisissez **Shopify
 
 ## 2. Ouvrir la page d’association d’Upsurge {#2-open-the-upsurge-link-flow}
 
-Ouvrez Upsurge depuis votre interface administrateur Shopify, puis cliquez sur **Link Upsurge** sur la page d’accueil de l’application. Shopify vous dirige vers la page d’association sécurisée d’Upsurge.
+Ouvrez Upsurge depuis votre interface administrateur Shopify. Le **Setup guide**, le guide de configuration de l’application, commence par **Connect your store**. S’il vous demande d’abord de choisir un forfait, cliquez sur **Choose a plan**, choisissez-en un dans Shopify, puis revenez. Cliquez ensuite sur **Connect Upsurge**. Shopify vous dirige vers la page d’association sécurisée d’Upsurge.
 
-![Ouvrir la page d’association d’Upsurge](/images/shopify-app/block_open-link-flow.png)
+Si vous avez fermé le guide, ouvrez **Settings** dans l’application et cliquez sur **Connect store**.
+
+![La première étape du Setup guide, avec le bouton Connect Upsurge](/images/shopify-app/connect-your-store.png)
 
 ## 3. Choisir un site Upsurge {#3-choose-an-upsurge-site}
 
@@ -36,17 +38,17 @@ Connectez-vous à Upsurge si vous y êtes invité. Sous **Upsurge site**, choisi
 
 ## 4. Synchroniser les données de votre boutique {#4-sync-your-store-data}
 
-Sur la page d’accueil de l’application, cliquez sur **Start full sync** pour importer votre catalogue. Pour synchroniser les clients, cliquez séparément sur **Start profile sync**.
+Dans l’application, ouvrez **Data sync** et cliquez sur **Import products** pour importer votre catalogue. Pour importer les clients, cliquez sur **Import profiles**. Le **Setup guide** propose les deux mêmes importations, les produits d’abord. Après la première fois, les boutons indiquent **Import again**.
 
 Dans Upsurge, ouvrez **Tableau de bord → Clients → Tous les clients**. La vue par défaut, **Actifs + importés**, inclut les clients Shopify éligibles avant même qu’ils se connectent. Choisissez **Statut → Importé** pour voir les clients qui n’ont pas de profil correspondant. Un client qui a un profil n’apparaît qu’une fois, sous le statut de ce profil.
 
 Le [résumé Shopify](/customers#shopify-imports) indique le nombre de commandes et des fourchettes de valeur. Une synchronisation n’enregistre aucune visite, ne vaut pas consentement et ne déclenche aucun suivi. La boutique s’appuie sur les paramètres de confidentialité de Shopify pour déterminer quand le suivi et la personnalisation sont autorisés.
 
-![Synchroniser les données de votre boutique](/images/shopify-app/block_sync-store-data.png)
+![La page Data sync, avec Import products et Import profiles](/images/shopify-app/data-sync.png)
 
 ## 5. Activer la mesure d’audience soumise au consentement {#5-turn-on-consent-aware-analytics}
 
-Cliquez sur **Activate Web Pixel** sur la page d’accueil de l’application. Le pixel n’envoie les données de comportement de la boutique qu’une fois que le consentement géré par Shopify le permet. Si le pixel est déjà actif et que vous devez actualiser son enregistrement, utilisez plutôt **Update Web Pixel**.
+Dans le **Setup guide**, sous **Turn on storefront analytics**, cliquez sur **Activate web pixel**. Le même bouton se trouve dans l’application, sous **Settings**. Le pixel n’envoie les données de comportement de la boutique qu’une fois que le consentement géré par Shopify le permet. Si le pixel est déjà actif et que vous devez actualiser son enregistrement, cliquez à cet endroit sur **Update web pixel**.
 
 ## Choisir les fonctionnalités utiles à votre boutique {#choose-the-storefront-features-you-need}
 
@@ -106,7 +108,7 @@ N’utilisez **Campaign ID (advanced)** que si vous ne pouvez pas vous servir du
 
 Si vous ne choisissez ni campagne ni ID, le bloc passe en revue les campagnes par défaut actives de la page, dans l’ordre de leur création. Il utilise la plus ancienne qui correspond à l’audience du visiteur. Si aucune ne convient, il affiche des recommandations générales.
 
-Dans Upsurge, **Vérifier** mène à l’éditeur de thème. Ouvrez le bloc existant ou ajoutez-en un, choisissez votre campagne et enregistrez le thème. Pour les lots manuels, activez les remises sur les lots dans l’application Upsurge pour Shopify avant d’activer la campagne. Consultez [Configuration pour Shopify](/recommendations#shopify-setup).
+Dans Upsurge, **Vérifier** mène à l’éditeur de thème. Ouvrez le bloc existant ou ajoutez-en un, choisissez votre campagne et enregistrez le thème. Pour les lots manuels, cliquez sur **Enable bundle discounts** sous **Discounts** dans l’application Upsurge pour Shopify avant d’activer la campagne. Consultez [Configuration pour Shopify](/recommendations#shopify-setup).
 
 ## 9. Ajouter et configurer Upsurge Smart Search {#9-add-and-configure-upsurge-smart-search}
 
@@ -152,7 +154,7 @@ Vérifiez les fonctionnalités que vous avez activées :
 - **Recommandations et Smart Collections :** vérifiez la campagne ou la collection choisie, les liens vers les produits, le tri et, le cas échéant, les filtres de recherche. Faites-le sur une page qui utilise le modèle que vous avez modifié.
 - **Superposition intégrée :** vérifiez la campagne sur le bon site, avec les conditions d’éligibilité remplies et le consentement requis donné. Elle n’apparaît pas avant le consentement, c’est normal.
 
-Revenez à la page d’accueil de l’application Upsurge. Vérifiez que l’association, les synchronisations choisies, le Web Pixel et l’intégration au thème affichent l’état attendu. La synchronisation des profils et les blocs de recommandations sont facultatifs : vous n’avez pas à les terminer si vous ne les utilisez pas.
+Revenez à l’application dans votre interface administrateur Shopify. Le **Setup guide** indique ce qui est fait : la connexion, les importations, la mesure d’audience de la boutique, l’intégration de l’application et les recommandations. Si vous avez fermé le guide, la page d’accueil de l’application affiche les importations, la mesure d’audience et l’intégration de l’application sous **Store data**. Vous pouvez ignorer les profils des clients et les blocs de recommandations si vous ne les utilisez pas. Leurs étapes restent alors ouvertes dans le guide.
 
 ## Résolution des problèmes {#troubleshooting}
 
@@ -160,10 +162,10 @@ Revenez à la page d’accueil de l’application Upsurge. Vérifiez que l’ass
 
 - La boutique n’est pas admise dans le programme pilote : demandez à l’équipe Upsurge d’ajouter le domaine `myshopify.com` exact de la boutique à la liste.
 - L’option d’installation n’est pas disponible : si la fenêtre affiche **URL d'installation indisponible** ou **La configuration de Shopify est temporairement indisponible. Réessayez plus tard.**, attendez et réessayez, ou contactez l’assistance Upsurge.
-- Le lien a expiré : revenez à la page d’accueil de l’application et cliquez de nouveau sur **Link Upsurge**. Chaque lien ne sert qu’une fois et expire au bout de dix minutes.
-- La synchronisation reste en attente ou échoue : actualisez son état, puis relancez **Start full sync** ou **Start profile sync** selon les données concernées.
+- Le lien a expiré : revenez à l’application et cliquez de nouveau sur **Connect Upsurge**. Chaque lien ne sert qu’une fois et expire au bout de dix minutes.
+- Une importation ne se termine pas : ouvrez **Data sync** et cliquez sur **Refresh status**. Si l’importation s’est arrêtée, cliquez sur **Retry import**. Si l’application indique que Shopify n’a pas confirmé le démarrage, contactez le support Upsurge.
 - Un client synchronisé n’apparaît pas sous **Importé** : vérifiez le site associé, choisissez **Tout le monde**, effacez les filtres de liste et de recherche, et désactivez **Visiteurs anonymes uniquement**. Essayez **Tous les statuts** pour trouver un profil correspondant. Les clients qui ont retiré leur consentement ou dont les données ont été effacées ne peuvent pas réapparaître comme importés après une nouvelle synchronisation.
-- L’intégration au thème n’est pas détectée : vérifiez que vous avez modifié le bon thème, activé **Upsurge storefront**, cliqué sur **Enregistrer** et ouvert l’aperçu de ce même thème.
+- **App embed** indique **Not detected** : vérifiez que vous avez modifié le bon thème, activé **Upsurge storefront** et cliqué sur **Enregistrer**. Consultez ensuite votre boutique, pour qu’Upsurge puisse détecter l’intégration.
 
 ### Blocs, entrées de sélecteur ou contenus manquants {#missing-blocks-picker-entries-or-content}
 
@@ -176,4 +178,4 @@ Revenez à la page d’accueil de l’application Upsurge. Vérifiez que l’ass
 - Si **Applications** n’apparaît pas sous **Ajouter un bloc**, essayez une section compatible avec les applications ou **Ajouter une section → Applications**. Certains thèmes et certaines sections n’acceptent pas les blocs d’application.
 - Si une superposition n’apparaît toujours pas, vérifiez, en plus de l’intégration d’application, que la campagne est active et de type **Intégré**, ainsi que son site, son ID, son ciblage et le consentement du visiteur.
 
-Les autorisations concernant les réductions et la modification des produits restent facultatives. Ne les activez que si votre utilisation d’Upsurge l’exige.
+L’accès aux réductions et à la modification des produits est facultatif. Ne l’activez que si vous en avez besoin : **Enable coupon import** et **Enable bundle discounts** sous **Discounts**, et **Allow product updates** sous **Settings**.
