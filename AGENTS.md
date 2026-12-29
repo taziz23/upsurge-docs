@@ -33,6 +33,25 @@ The platform tests [the server API contract](https://github.com/taziz23/upsurge/
 
 After changing page paths, explicit anchor IDs or the examples in `developers/sdk/headless-preview.mdx`, refresh the [platform fixtures](https://github.com/taziz23/upsurge/blob/main/docs/setup/help-center.md#updating-the-contracts) from this checkout.
 
+## Translations
+
+The essential guides also exist in German, Spanish and French under `de/`, `es/` and `fr/`. The other guides are in English only, and their links and addresses in those languages lead to the English page.
+
+When you change an English page that has a translation (`de/<page>.mdx` exists), make the same change in all three languages in the same pull request. Then run, with Node 22.18 or later:
+
+```bash
+node scripts/translations.ts accept <page>
+node scripts/translations.ts check
+```
+
+`accept` compares headings, code, links, components and tables with the English page, records the English text that the translations match, and rebuilds the language menus and redirects in `docs.json`. `check` lists every page whose English text has changed since. Run `accept` for any translated page after you change the navigation, navbar, footer or redirects. Never edit the `de`, `es` or `fr` parts of `docs.json` by hand.
+
+To translate another page, add it in all three languages, add any new menu label to `translations.json`, and run `accept`. Links in other translated pages that led to the English page then have to point to the translation; `check` lists them.
+
+- Keep the English heading IDs: `## Konto erstellen {#create-the-account}`.
+- Address the reader formally: German "Sie", Spanish "usted", French "vous".
+- Use the dashboard's own words for buttons and fields in that language. The Shopify app and its theme blocks are in English only, so keep their names in English.
+
 ## Terminology
 
 {/* Add product-specific terms and preferred usage */}

@@ -1,0 +1,62 @@
+---
+title: "Erste Schritte"
+description: "Erstellen Sie einen Upsurge-Arbeitsbereich, verbinden Sie einen Shop und prüfen Sie das erste Ereignis."
+---
+
+Diese Anleitung führt neue Händler vom Anlegen des Kontos bis zum geprüften Ereignis aus dem Shop. Am Ende hat Ihr Arbeitsbereich eine aktive Website, eine öffentliche Site-ID, das Browser-SDK und sichtbare Daten in den Analysen.
+
+<Check>
+  **Daran erkennen Sie, dass es funktioniert**
+
+  Ihr Browser sendet erfolgreich eine Anfrage `POST /api/v1/events/batch` an Ihren Upsurge-Ursprung (Origin), und die Seite „Analysen“ zeigt Aktivität für die verbundene Website.
+</Check>
+
+## Bevor Sie beginnen {#before-you-begin}
+
+Sie brauchen:
+
+- die Berechtigung, einen Upsurge-Arbeitsbereich zu erstellen, oder Zugriff auf einen vorhandenen;
+- eine Shop-Domain, einschließlich der genauen Staging-Domain, falls Sie dort testen;
+- die Berechtigung, ein Skript in den Shop einzufügen;
+- die Site-ID, die auf der Seite „Websites“ steht.
+
+Für die Installation des Browser-Skripts brauchen Sie keinen Paketmanager.
+
+## Der Weg durch die Einrichtung {#the-setup-path}
+
+| Schritt | Aufgabe | Ergebnis |
+| --- | --- | --- |
+| 1 | [Konto und Arbeitsbereich erstellen](/de/getting-started/account-and-workspace) | Sie können das Händler-Dashboard öffnen. |
+| 2 | [Den Shop verbinden](/de/getting-started/connect-storefront) | Die Site-ID und der erlaubte Ursprung des Shops sind konfiguriert. |
+| 3 | Das Browser-SDK installieren und initialisieren | Upsurge erfasst den ersten Seitenaufruf automatisch. |
+| 4 | [Das erste Ereignis senden und prüfen](/de/getting-started/first-event) | Das Tracking ist von Anfang bis Ende bestätigt. |
+| 5 | Ein Upsurge-Produkt zum Aktivieren auswählen | Sie können eine Kampagne oder einen Workflow erstellen. |
+
+Die meisten Teams schließen die Schritte 1–4 in etwa 10 Minuten ab, sobald sie den Shop bearbeiten können.
+
+## Die drei Bezeichnungen verstehen {#understand-the-three-identifiers}
+
+**Arbeitsbereich**: Das Händlerkonto, zu dem Websites, Benutzer, Kampagnen, Workflows, Integrationen und Analysen gehören.
+
+**Website**: Ein registrierter Shop mit seiner Domain. Kampagnen und Analysen lassen sich auf eine Website eingrenzen.
+
+**Site-ID**: Die öffentliche Kennung, die das Browser-SDK einer Website zuordnet. Das SDK tauscht sie gegen ein kurzlebiges Runtime-Token ein, das an den registrierten Ursprung des Shops gebunden ist.
+
+<Warning>
+  **Geheime API-Schlüssel gehören auf den Server**
+
+  Geheime API-Schlüssel werden separat für REST-Integrationen erstellt. Fügen Sie einen solchen Schlüssel niemals in HTML, JavaScript, einen Tag-Manager, ein mobiles App-Bundle oder eine Browseranfrage ein.
+</Warning>
+
+## Wenn das Tracking funktioniert {#after-tracking-works}
+
+Wählen Sie die nächste Anleitung danach aus, was Sie veröffentlichen möchten:
+
+- [Ereignis-Tracking](/developers/sdk/event-tracking) für alle Handelsereignisse.
+- [Overlays](/de/overlays) für Nachrichten auf der Website, Formulare, Angebote und Empfehlungen.
+- [Chatbots](/de/chatbots) für einen KI-Einkaufsassistenten.
+- [Kampagnen](/campaigns), um aus einem Ziel mehrere Kampagnen zu planen.
+- [Team und Rollen](/workspace/team-and-roles), um Teammitglieder einzuladen.
+- [API-Referenz](/developers/api) für Integrationen auf dem Server oder ohne Browser.
+
+Wenn die Installation nicht wie erwartet funktioniert, hilft Ihnen die [Fehlerbehebung](/de/getting-started/troubleshooting).

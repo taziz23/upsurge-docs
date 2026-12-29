@@ -1,0 +1,162 @@
+---
+title: "Shopify-Produkte ohne die App übernehmen"
+sidebarTitle: "Shopify-Produkte ohne die App"
+description: "Laden Sie den Produktexport von Shopify hoch und halten Sie Ihre Produkte in Upsurge mit Ihren eigenen Shopify-Webhooks aktuell."
+keywords: ["Shopify","Shopify Manual Tag","Produkte","Produktexport","CSV","Webhooks","Bestand","Währung"]
+---
+
+Wenn Sie Shopify über [**Shopify Manual Tag**](/de/integrations/shopify-without-the-app) verbinden, übernehmen Sie Ihre Produkte selbst. Mit dem Produktexport von Shopify übernehmen Sie, was Sie jetzt haben. Danach meldet Shopify Upsurge, wenn sich ein Produkt ändert. Sie brauchen keine App, und Upsurge ändert nichts in Ihrem Shop.
+
+Empfehlungen, Smart Search, Overlays und Chatbots verwenden die Produkte auf Ihrer [Seite „Produkte“](/integrations/products).
+
+Wenn Sie die Upsurge App nutzen, überspringen Sie diese Seite. Die App sendet Ihre Produkte. Siehe [Shopify](/de/integrations/shopify).
+
+## Bevor Sie beginnen {#before-you-start}
+
+- Ihre Website in Upsurge verwendet **Shopify Manual Tag**. Um das zu prüfen, öffnen Sie **Dashboard → Websites**, bearbeiten Sie die Website und sehen Sie unter **Verbindung mit Shopify** nach.
+- Sie haben [Ihre Bestellungen verbunden](/de/integrations/shopify-orders), mindestens bis zum Signaturgeheimnis. Ihre Produkte verwenden dieselbe Adresse und dasselbe Geheimnis.
+- Sie können im Shopify-Adminbereich die **Einstellungen** (Settings) öffnen und Produkte exportieren.
+
+## Produkte übernehmen {#bring-in-your-products}
+
+Öffnen Sie in Upsurge **Dashboard → Websites**. Unter **Bestellungen verbinden** finden Sie **Produkte übernehmen**. Bei mehreren Websites steht auch der Name der Website im Titel: **Produkte von … übernehmen**.
+
+<Steps>
+  <Step title="Drei Webhooks in Shopify anlegen">
+    Öffnen Sie in Shopify **Einstellungen > Benachrichtigungen > Webhooks** (Settings > Notifications > Webhooks). Legen Sie für jedes Ereignis einen Webhook an, alle mit derselben Adresse wie für Ihre Bestellungen. Mit **Adresse kopieren** in der Karte kopieren Sie sie.
+
+    | Ereignis | Was es Upsurge meldet |
+    | --- | --- |
+    | **Product creation** | Sie haben ein Produkt hinzugefügt. |
+    | **Product update** | Ein Produkt hat sich geändert, zum Beispiel sein Preis, seine Fotos oder sein Bestand. |
+    | **Product deletion** | Sie haben ein Produkt gelöscht. |
+
+    Wählen Sie jeweils das Format **JSON** und die Version **2026-10**. Neue Webhooks beginnen mit einer anderen Version, ändern Sie sie also jedes Mal. Öffnen Sie dann das Menü jedes Webhooks und wählen Sie **Send test**. Die Liste in der Karte zeigt, wann der Test ankommt. Das Testprodukt wird nicht gespeichert.
+
+    Tun Sie das vor dem Export. Dann geht nichts verloren, was Sie zwischen Export und Upload ändern.
+  </Step>
+  <Step title="Produkte exportieren">
+    Öffnen Sie in Shopify **Produkte > Exportieren** (Products > Export). Wählen Sie **Alle Produkte** (All products). Beide Arten von CSV-Dateien funktionieren. Meist schickt Shopify Ihnen die Datei per E-Mail, und eine Kopie geht an den Shop-Inhaber. Laden Sie die Datei am selben Tag herunter. Lassen Sie sie, wie sie ist: Sortieren Sie sie nicht und speichern Sie sie nicht noch einmal in Excel oder Numbers.
+  </Step>
+  <Step title="Datei am selben Tag hochladen">
+    Klicken Sie in der Karte auf **Export hochladen** und wählen Sie die Datei aus. Upsurge zeigt Ihnen die ersten Produkte darin. Prüfen Sie die Währung unter **Die Preise sind in** und klicken Sie dann auf **Hochladen und importieren**.
+
+    Lassen Sie den Tab geöffnet, bis der Upload abgeschlossen ist. Danach können Sie die Seite verlassen. Die Karte zeigt, wie weit der Import ist und was daraus geworden ist. Außerdem erhalten Sie eine [Benachrichtigung](/workspace/notifications).
+  </Step>
+  <Step title="Optional: Alle Produkte von Shopify bestätigen lassen">
+    Öffnen Sie in Shopify **Produkte**, wählen Sie in der Liste alle Produkte aus und fügen Sie ihnen ein Tag hinzu, zum Beispiel **upsurge**. Shopify sendet dann jedes Produkt an Upsurge. Das Tag kann bleiben.
+
+    Ohne diesen Schritt bestätigt Shopify Ihre Produkte einzeln, wenn sie sich ändern oder verkauft werden. Die Karte zeigt den Schritt, sobald ein Upload erfolgreich war und eine Produktaktualisierung von Shopify angekommen ist. Die von **Send test** genügt. Der Schritt verschwindet, wenn alle Produkte bestätigt sind. Er ist ausgeblendet, während ein Export gelesen wird und solange Aktualisierungen ausbleiben oder nicht gelesen werden können.
+  </Step>
+</Steps>
+
+Produkte, die Entwürfe, archiviert, nicht gelistet oder nicht in Ihrem Onlineshop veröffentlicht sind, werden mit übernommen. Besucher sehen sie aber nicht.
+
+<Note>
+Sie können die Datei auch auf der [Seite „Produkte“](/integrations/products) mit **CSV importieren** hochladen. Das funktioniert genauso.
+</Note>
+
+## Was nicht in der Datei steht {#what-the-file-doesnt-say}
+
+| Nicht in der Datei | Was das bedeutet |
+| --- | --- |
+| Der Bestand, wenn Ihr Shop mehrere Standorte hat | Upsurge bietet diese Produkte auch dann an, wenn sie ausverkauft sind, bis Shopify die erste Aktualisierung dazu sendet. Chatbots sagen nicht, dass sie vorrätig sind. |
+| Die Währung | Sie bestätigen sie beim Hochladen. Sie wird zur Währung der Website in Upsurge und gilt für alle Shopify-Produkte dieser Website. Ist ein Paket mit festem Preis in einer anderen Währung, wird es nicht mehr angezeigt. Der Upload nennt diese Pakete vorher. |
+| Die IDs, die Shopify Ihren Produkten gibt | Sie können ein Produkt erst in einem Paket verwenden, wenn Shopify die erste Aktualisierung dazu gesendet hat. |
+| Wann Sie exportiert haben | Laden Sie die Datei am Tag des Exports hoch. Eine ältere Datei bringt alte Preise zurück, wenn sich Produkte inzwischen geändert haben. |
+
+Um Bestand und IDs für alle Produkte auf einmal zu erhalten, nutzen Sie den optionalen Schritt oben.
+
+## Produkte, die nicht in Ihrer Datei sind {#products-that-arent-in-your-file}
+
+Vielleicht enthält Ihre Datei nur einen Teil Ihrer Produkte. Deshalb blendet Upsurge nichts von selbst aus. Nach einem Upload steht in der Karte, wie viele Ihrer Produkte nicht in der Datei sind, und Sie entscheiden:
+
+- **Alle ausblenden:** Besucher sehen diese Produkte nicht mehr. Wählen Sie das nur, wenn diese eine Datei alle Ihre Produkte enthält. Sie bleiben als **Inaktiv** auf der Seite „Produkte“. Ein ausgeblendetes Produkt erhält seinen Status aus Shopify zurück, wenn Shopify eine Aktualisierung dazu sendet oder wenn es in einer neueren Datei steht.
+- **Alle behalten:** Nichts ändert sich. Wählen Sie das, wenn Sie nur einen Teil Ihrer Produkte exportiert haben. Haben Sie einen großen Katalog in mehreren Dateien exportiert, laden Sie sie nacheinander hoch und wählen Sie das nach jeder Datei.
+
+Sie antworten einmal pro Upload. Sobald Sie eine neuere Datei hochladen, ist die Frage zur älteren erledigt. Produkte, zu denen Shopify seit dem Tag vor dem Speichern der Datei eine Aktualisierung gesendet hat, werden nicht mitgezählt.
+
+Haben Sie schon Produkte aus dem [CSV-Format von Upsurge](/integrations/csv-import)? Upsurge kann sie nicht mit denen aus Shopify abgleichen, deshalb können einige doppelt vorhanden sein. Die Karte fragt getrennt nach ihnen. Wenn Sie sie ausblenden, bleiben sie ausgeblendet, bis Sie ihren Status in Upsurge ändern. Wählen Sie in Kampagnen, die sie verwenden, stattdessen die neuen Produkte aus.
+
+## Produkte in Shopify ändern {#change-your-products-in-shopify}
+
+Ändern Sie Ihre Produkte in Shopify, nicht in Upsurge. Mit jeder Aktualisierung sendet Shopify das ganze Produkt: Name, Beschreibung, Tags, Preise, Fotos, Varianten und Status. Diese Angaben ersetzen, was Sie in Upsurge bearbeitet haben. Ein neuer Upload tut dasselbe. Shopify sendet auch eine Aktualisierung, wenn ein Produkt bestellt wird. Eine Änderung in Upsurge hält also vielleicht nicht lange.
+
+Shopify sendet eine Aktualisierung meist innerhalb von Sekunden, und Upsurge übernimmt sie, sobald sie ankommt. Klappt das nicht sofort, versucht Upsurge es einige Minuten später erneut. Ändern sich Tausende Produkte auf einmal, kann es eine Stunde oder länger dauern, vor allem in Smart Search.
+
+Aktualisierungen, die vor Ihrem ersten Upload ankommen, warten auf ihn. Danach übernimmt Upsurge sie nach und nach. Bis ein Produkt an der Reihe ist, zeigt es, was in der Datei steht. Bei 5.000 geänderten Produkten dauert das etwa eine Stunde, bei 50.000 mehr als acht Stunden.
+
+- **Um ein Produkt auszublenden,** setzen Sie es in Shopify auf Entwurf oder heben Sie die Veröffentlichung auf. Wenn Sie es nur in Upsurge ausblenden, zeigt die nächste Aktualisierung es wieder an.
+- **Kategorien und Produktfelder,** die Sie in Upsurge festlegen, bleiben erhalten. Ein Produkt behält seine Kategorie auch, wenn Sie in Shopify seinen Typ ändern.
+- **Neue Produkte** kommen von selbst dazu.
+- **Gelöschte Produkte** werden in Upsurge ausgeblendet. Hat Shopify zu dem Produkt vorher nie eine Aktualisierung gesendet, kann es bis zu Ihrem nächsten Upload bleiben. Wählen Sie dann **Alle ausblenden**, wenn diese Datei alle Ihre Produkte enthält.
+
+## Wann Sie einen neuen Export hochladen sollten {#when-to-upload-a-fresh-export}
+
+- **Sie haben in Shopify die Bestandsverfolgung ein- oder ausgeschaltet.** Die Aktualisierungen von Shopify sagen nicht, ob Shopify den Bestand eines Produkts verfolgt. Bis Sie einen neuen Export hochladen, kann der Bestand in Upsurge falsch sein. Zum Beispiel kann ein Produkt, dessen Bestand Sie nicht mehr verfolgen, ausverkauft wirken.
+- **Eine Zeit lang kamen keine Aktualisierungen an.** Shopify versucht etwa vier Stunden lang, jede zuzustellen, und gibt dann auf. Upsurge kann sie später nicht anfordern. Mit einem neuen Export holen Sie nach, was fehlt. Prüfen Sie zuerst Ihre Webhooks, dann exportieren Sie und laden die Datei hoch. Wählen Sie danach sofort **Send test** für **Product update**, innerhalb von vier Stunden nach dem Export.
+- **Sie haben die Webhooks erst nach dem Upload angelegt.** Was sich dazwischen geändert hat, fehlt, und Upsurge kann nicht wissen, was es war. Laden Sie einen neuen Export hoch und wählen Sie dann **Send test** für **Product update**.
+- **Die Währung war falsch.** Laden Sie den Export noch einmal hoch und wählen Sie die richtige.
+
+Hat Shopify innerhalb eines Tages vor dem Speichern der Datei oder später eine Aktualisierung zu einem Produkt gesendet, gilt diese Aktualisierung und nicht die Datei. Sieht ein Produkt nach dem Upload immer noch falsch aus, ändern Sie in Shopify etwas daran und speichern Sie. Eine Datei, die älter ist als die letzte erfolgreiche, ändert keines der Produkte, die Sie haben. Sie fügt nur solche hinzu, die Sie noch nicht haben.
+
+## Was die Karte Ihnen sagt {#what-the-card-tells-you}
+
+| Das steht in der Karte | Das ist zu tun |
+| --- | --- |
+| **Warten:** Es gibt noch keine Produkte | Folgen Sie den Schritten oben. War ein Upload nicht erfolgreich, laden Sie Ihren Export noch einmal hoch. |
+| **Warten:** Seit Sie das Signaturgeheimnis gespeichert haben, ist keine Produktaktualisierung angekommen | Prüfen Sie, ob es den Webhook für **Product update** gibt, und wählen Sie dann **Send test** dafür. Wenn Sie ihn erst jetzt anlegen, laden Sie vor dem Test einen neuen Export hoch. |
+| **Im Gange:** Ihre Produkte werden hinzugefügt | Nichts. Wird die Datei noch hochgeladen, obwohl der Upload unterbrochen wurde, brechen Sie ihn auf der Seite „Produkte“ ab und laden Sie Ihren Export noch einmal hoch. |
+| **Funktioniert:** Wie viele Produkte Sie haben und wann sich zuletzt eines geändert hat | Nichts, es sei denn, die Karte bittet auch um einen neuen Export. |
+| **Braucht Aufmerksamkeit:** Änderungen erscheinen erst, wenn ein Upload erfolgreich war | Laden Sie Ihren Export noch einmal hoch. Einige Produkte sind da, aber der Import wurde nicht abgeschlossen. |
+| **Braucht Aufmerksamkeit:** Das Signaturgeheimnis passt nicht | Klicken Sie unter **Bestellungen verbinden** auf **Geheimnis ersetzen** und laden Sie dann einen neuen Export hoch. |
+| **Braucht Aufmerksamkeit:** Die Nachrichten kommen von einem anderen Shop | Siehe [Bestellungen verbinden](/de/integrations/shopify-orders#when-something-is-wrong). |
+| **Braucht Aufmerksamkeit:** Shopify sendet Produktaktualisierungen als XML | Ändern Sie das Format dieses Webhooks in **JSON** und laden Sie einen neuen Export hoch. Wählen Sie danach sofort **Send test** für **Product update**, innerhalb von vier Stunden nach dem Export. |
+| **Braucht Aufmerksamkeit:** Ihre Bestellungen kommen an, Produktaktualisierungen aber nicht | Prüfen Sie, ob alle drei Produkt-Webhooks noch da sind, und laden Sie einen neuen Export hoch. Wählen Sie danach sofort **Send test** für **Product update**, innerhalb von vier Stunden nach dem Export. |
+
+Neben dem Status kann in der Karte einer dieser Hinweise stehen:
+
+- **Eine Zeit lang sind Produktaktualisierungen verloren gegangen.** Aktualisierungen blieben aus oder kamen als XML, oder das Signaturgeheimnis war falsch oder wurde ersetzt. Shopify sendet diese Änderungen nicht noch einmal. Exportieren Sie alle Produkte noch einmal und laden Sie die Datei hoch. Die Karte bittet darum, bis eine neuere Datei gelesen wurde, auch wenn dort **Funktioniert** steht. Eine Datei zählt nicht, wenn ihr Import fehlgeschlagen ist oder abgebrochen wurde oder wenn sie kein Produkt enthielt, das Upsurge verwenden konnte.
+- **Ihre Bestellungen sind in einer anderen Währung als Ihre Produkte.** Laden Sie Ihren Export noch einmal hoch und wählen Sie die Währung Ihrer Bestellungen.
+- **Zu einem früheren Upload ist noch eine Frage offen.** Ihr neuester Upload brach ab, bevor ein Produkt gelesen wurde. Deshalb fragt Upsurge weiterhin nach Produkten, die nicht in der Datei davor waren. Antworten Sie auf der [Seite „Produkte“](/integrations/products).
+
+Wir [benachrichtigen Sie](/workspace/notifications) auch, wenn das Signaturgeheimnis nicht passt und wenn Ihre Bestellungen ohne Produktaktualisierungen ankommen. Im zweiten Fall warten wir auf zwei Bestellungen an verschiedenen Tagen, denn eine einzelne Aktualisierung kann verloren gehen.
+
+## Wenn ein Upload abgelehnt wird oder abbricht {#when-an-upload-is-refused-or-stops}
+
+| Meldung | Das ist zu tun |
+| --- | --- |
+| Die Datei wurde mit Semikolons oder Tabulatoren gespeichert | Excel oder Numbers hat sie gespeichert. Laden Sie den Export so hoch, wie Shopify ihn geschickt hat. |
+| Die Datei wurde sortiert | Die Zeilen eines Produkts müssen zusammenbleiben. Laden Sie den Export so hoch, wie Shopify ihn geschickt hat. |
+| Das ist nicht der Produktexport von Shopify | Prüfen Sie, ob Sie die richtige Datei ausgewählt haben. Es muss die aus **Produkte > Exportieren** sein, unverändert. |
+| Die Datei enthält keine Produkte | Exportieren Sie **Alle Produkte** und laden Sie die neue Datei hoch. |
+| Die Datei lässt sich nicht lesen | Laden Sie den Export so hoch, wie Shopify ihn geschickt hat, oder exportieren Sie Ihre Produkte noch einmal. |
+| Für diese Website läuft noch ein anderer Import | Warten Sie, bis er fertig ist, oder brechen Sie ihn auf der Seite „Produkte“ ab. |
+| Die Website ist mit der Upsurge App für Shopify verknüpft | Sie brauchen nichts hochzuladen. Die App sendet Ihre Produkte. |
+| Nur Websites mit **Shopify Manual Tag** können den Export übernehmen | Öffnen Sie **Website bearbeiten** und wählen Sie es unter **Verbindung mit Shopify** aus. |
+| Sie können für diese Website keine Produkte importieren | Bitten Sie einen Inhaber oder Administrator des Kontos um Zugriff. |
+| Einige Produkte konnten nicht vollständig hinzugefügt werden | Klicken Sie auf **Fehlerbericht herunterladen**, korrigieren Sie diese Produkte in Shopify und laden Sie einen neuen Export hoch. |
+
+Zeigt der Dialog **CSV-Vorschau** statt Ihrer Produkte, ist die Datei im [CSV-Format von Upsurge](/integrations/csv-import).
+
+Schlägt ein Import fehl oder brechen Sie ihn ab, bleiben die Produkte, die bis dahin gelesen wurden, in Upsurge. Bis zu Ihrem ersten erfolgreichen Upload erscheinen Änderungen aus Shopify nicht.
+
+## Was dieser Weg nicht kann {#what-this-way-doesnt-do}
+
+- Kollektionen, Preise für einzelne Märkte und Metafelder werden nicht übernommen.
+- Upsurge weiß, ob ein Produkt verfügbar ist, aber nicht, wie viele Sie davon haben.
+- Upsurge kann nicht erkennen, dass ein Produkt nur im Abo verkauft wird.
+- Eine Datei kann bis zu 50.000 Produkte enthalten, ein Produkt bis zu 1.000 Varianten. Der Fehlerbericht nennt, was ausgelassen wurde.
+- Ändern Sie sowohl den Namen als auch den Handle eines Produkts, also den letzten Teil seiner Adresse, bevor Shopify die erste Aktualisierung dazu gesendet hat, kann das Produkt doppelt vorhanden sein. Laden Sie dann einen neuen Export hoch, der alle Ihre Produkte in einer Datei enthält, und wählen Sie **Alle ausblenden**. Der optionale Schritt verhindert das.
+
+## Zur Upsurge App wechseln {#move-to-the-upsurge-app}
+
+Sie können später zur Upsurge App wechseln, [unter denselben Bedingungen wie bei Ihren Bestellungen](/de/integrations/shopify-orders#move-to-the-upsurge-app). Die App übernimmt die Produkte, die Sie haben. Kampagnen, Pakete und angepinnte Produkte funktionieren deshalb weiter.
+
+Nachdem Sie die App verknüpft haben:
+
+1. Öffnen Sie in der App **Data sync** und klicken Sie auf **Import products** oder auf **Import again**, wenn Sie die Produkte schon einmal importiert haben. Produkte, die die App in Shopify nicht findet, werden nach Abschluss des Imports ausgeblendet. Produkte aus dem CSV-Format von Upsurge bleiben.
+2. Löschen Sie die drei Produkt-Webhooks in Shopify. Es schadet nicht, wenn Sie sie stehen lassen: Upsurge ignoriert sie.
+3. Entfernen Sie den Upsurge-Code aus Ihrem Theme und die Webhooks für Ihre Bestellungen, wie es auf der [Seite zu den Bestellungen](/de/integrations/shopify-orders#move-to-the-upsurge-app) steht.
+
+Ab dann können Sie für diese Website keinen Export mehr hochladen. Die App sendet Ihre Produkte.

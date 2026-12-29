@@ -1,0 +1,62 @@
+---
+title: "Primeros pasos"
+description: "Cree un espacio de trabajo de Upsurge, conecte una tienda y verifique el primer evento."
+---
+
+Este recorrido lleva a un comercio nuevo desde la creación de la cuenta hasta un evento verificado de la tienda. Al terminar, su espacio de trabajo tendrá un sitio activo, un ID del sitio público, el SDK para navegador y datos visibles en Analítica.
+
+<Check>
+  **Cómo se ve un buen resultado**
+
+  Su navegador envía con éxito una solicitud `POST /api/v1/events/batch` a su origen de Upsurge, y la página Analítica muestra actividad del sitio conectado.
+</Check>
+
+## Antes de empezar {#before-you-begin}
+
+Necesita:
+
+- permiso para crear un espacio de trabajo de Upsurge o acceso a uno existente;
+- el dominio de una tienda, incluido el dominio exacto de pruebas si va a hacer pruebas allí;
+- permiso para añadir un script a la tienda;
+- el ID del sitio que aparece en la página Sitios.
+
+La instalación mediante script para navegador no requiere ningún gestor de paquetes.
+
+## El recorrido de configuración {#the-setup-path}
+
+| Paso | Tarea | Resultado |
+| --- | --- | --- |
+| 1 | [Crear la cuenta y el espacio de trabajo](/es/getting-started/account-and-workspace) | Puede abrir el panel del comercio. |
+| 2 | [Conectar la tienda](/es/getting-started/connect-storefront) | El ID del sitio y el origen permitido de la tienda están configurados. |
+| 3 | Instalar e inicializar el SDK para navegador | Upsurge registra automáticamente la primera vista de página. |
+| 4 | [Enviar y verificar el primer evento](/es/getting-started/first-event) | El seguimiento está confirmado de principio a fin. |
+| 5 | Elegir un producto que activar | Todo está listo para crear una campaña o un flujo de trabajo. |
+
+La mayoría de los equipos completa los pasos 1 a 4 en unos 10 minutos una vez que puede editar la tienda.
+
+## Conozca los tres identificadores {#understand-the-three-identifiers}
+
+**Espacio de trabajo**: la cuenta del comercio a la que pertenecen los sitios, los usuarios, las campañas, los flujos de trabajo, las integraciones y la analítica.
+
+**Sitio**: una tienda registrada con su dominio. Las campañas y la analítica se pueden limitar a un sitio.
+
+**ID del sitio**: el identificador público que asocia el SDK para navegador con un sitio. El SDK lo intercambia por un token de ejecución de corta duración, vinculado al origen registrado de la tienda.
+
+<Warning>
+  **Guarde las claves API secretas en el servidor**
+
+  Las claves API secretas se crean aparte, para las integraciones REST. Nunca incluya una en HTML, JavaScript, un gestor de etiquetas, el paquete de una app móvil o una solicitud del navegador.
+</Warning>
+
+## Cuando el seguimiento funcione {#after-tracking-works}
+
+Elija la siguiente guía según la experiencia que quiera ofrecer:
+
+- [Seguimiento de eventos](/developers/sdk/event-tracking) para el conjunto completo de eventos de comercio.
+- [Superposiciones](/es/overlays) para mensajes en el sitio, formularios de captación, ofertas y recomendaciones.
+- [Chatbots](/es/chatbots) para un asistente de compras con IA.
+- [Campañas](/campaigns) para planificar varias campañas a partir de un objetivo.
+- [Equipo y roles](/workspace/team-and-roles) para invitar a su equipo.
+- [Referencia de la API](/developers/api) para integraciones de servidor o sin navegador.
+
+Si la instalación no se comporta como espera, consulte [Solución de problemas](/es/getting-started/troubleshooting).

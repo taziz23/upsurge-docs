@@ -1,0 +1,62 @@
+---
+title: "Bien démarrer"
+description: "Créez un espace de travail Upsurge, connectez une boutique et vérifiez le premier événement."
+---
+
+Ce parcours guide un nouveau marchand de la création du compte jusqu’à un événement vérifié sur sa boutique. À la fin, votre espace de travail dispose d’un site actif, d’un identifiant de site public, du SDK pour navigateur et de données visibles dans Analyse.
+
+<Check>
+  **Comment savoir que tout fonctionne**
+
+  Votre navigateur envoie avec succès une requête `POST /api/v1/events/batch` à votre origine Upsurge, et la page Analyse affiche de l’activité pour le site connecté.
+</Check>
+
+## Avant de commencer {#before-you-begin}
+
+Il vous faut :
+
+- l’autorisation de créer un espace de travail Upsurge, ou l’accès à un espace existant ;
+- le domaine de la boutique, y compris le domaine de préproduction exact si vous y faites vos tests ;
+- l’autorisation d’ajouter un script à la boutique ;
+- l’identifiant du site affiché sur la page Sites.
+
+L’installation du script pour navigateur ne nécessite aucun gestionnaire de paquets.
+
+## Les étapes de la configuration {#the-setup-path}
+
+| Étape | Tâche | Résultat |
+| --- | --- | --- |
+| 1 | [Créer votre compte et votre espace de travail](/fr/getting-started/account-and-workspace) | Vous pouvez ouvrir le tableau de bord marchand. |
+| 2 | [Connecter la boutique](/fr/getting-started/connect-storefront) | L’identifiant du site et l’origine autorisée de la boutique sont configurés. |
+| 3 | Installer et initialiser le SDK pour navigateur | Upsurge enregistre automatiquement la première page vue. |
+| 4 | [Envoyer et vérifier le premier événement](/fr/getting-started/first-event) | Le suivi est confirmé de bout en bout. |
+| 5 | Choisir un produit à activer | Vous pouvez passer à la création d’une campagne ou d’un workflow. |
+
+La plupart des équipes terminent les étapes 1 à 4 en 10 minutes environ, dès qu’elles peuvent modifier la boutique.
+
+## Comprendre les trois identifiants {#understand-the-three-identifiers}
+
+**Espace de travail** : le compte marchand auquel appartiennent les sites, les utilisateurs, les campagnes, les workflows, les intégrations et les analyses.
+
+**Site** : une boutique enregistrée et son domaine. Les campagnes et les analyses peuvent être limitées à un site.
+
+**Identifiant du site** : l’identifiant public qui associe le SDK pour navigateur à un seul site. Le SDK l’échange contre un jeton d’exécution de courte durée, lié à l’origine enregistrée de la boutique.
+
+<Warning>
+  **Gardez les clés API secrètes côté serveur**
+
+  Les clés API secrètes sont créées séparément, pour les intégrations REST. N’en placez jamais dans du HTML, du JavaScript, un gestionnaire de balises, une application mobile ou une requête du navigateur.
+</Warning>
+
+## Une fois le suivi en place {#after-tracking-works}
+
+Choisissez le guide suivant selon l’expérience que vous voulez lancer :
+
+- [Suivi des événements](/developers/sdk/event-tracking) pour l’ensemble des événements e-commerce.
+- [Overlays](/fr/overlays) pour les messages, les formulaires de collecte, les offres et les recommandations sur votre site.
+- [Chatbots](/fr/chatbots) pour un assistant d’achat IA.
+- [Campagnes](/campaigns) pour planifier plusieurs campagnes à partir d’un seul objectif.
+- [Équipe et rôles](/workspace/team-and-roles) pour inviter des membres de l’équipe.
+- [Référence de l’API](/developers/api) pour les intégrations côté serveur ou hors navigateur.
+
+Si l’installation ne se comporte pas comme prévu, consultez le [Dépannage](/fr/getting-started/troubleshooting).

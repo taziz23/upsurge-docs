@@ -1,0 +1,105 @@
+---
+title: "Connecter les commandes Shopify sans l’application"
+sidebarTitle: "Commandes Shopify sans l’application"
+description: "Envoyez à Upsurge les commandes payées, les remboursements et les annulations depuis vos propres webhooks Shopify, pour qu’ils comptent dans vos analyses."
+keywords: ["Shopify","Shopify Manual Tag","webhooks","commandes","remboursements","secret de signature","revenus","conversions"]
+---
+
+Si vous connectez Shopify avec [**Shopify Manual Tag**](/fr/integrations/shopify-without-the-app), c’est Shopify qui signale vos commandes à Upsurge. Vous ajoutez trois webhooks dans votre interface administrateur Shopify et vous collez un secret de signature dans Upsurge. Aucune application n’est requise.
+
+Si vous utilisez l’application Upsurge, ignorez cette page. L’application envoie vos commandes. Consultez [Shopify](/fr/integrations/shopify).
+
+## Avant de commencer {#before-you-start}
+
+- Votre site utilise **Shopify Manual Tag** dans Upsurge. Pour vérifier, ouvrez **Tableau de bord → Sites**, modifiez le site et regardez **Mode de connexion à Shopify**.
+- Le code Upsurge est dans votre thème. Sur la page Sites, **Ajoutez le code à votre thème** affiche le code et indique où le placer. Consultez [Ajouter le code](/fr/integrations/shopify-without-the-app#add-the-code).
+- Vous pouvez ouvrir **Paramètres** (Settings) dans votre interface administrateur Shopify.
+
+## Connecter vos commandes {#connect-your-orders}
+
+<Steps>
+  <Step title="Créez l’adresse">
+    Dans Upsurge, ouvrez **Tableau de bord → Sites** et trouvez **Connectez vos commandes** sous votre site Shopify. Si vous avez plusieurs sites, la carte s’appelle **Connectez les commandes de**, suivi du nom du site. Cliquez sur **Créer l’adresse**, puis sur **Copier l’adresse**. Gardez cette adresse confidentielle. Elle n’appartient qu’à ce site.
+  </Step>
+  <Step title="Ajoutez trois webhooks dans Shopify">
+    Dans Shopify, ouvrez **Paramètres > Notifications > Webhooks** (Settings > Notifications > Webhooks). Ajoutez un webhook pour chaque événement, tous avec l’adresse que vous avez copiée :
+
+    | Événement | Ce qu’il signale à Upsurge |
+    | --- | --- |
+    | **Paiement de la commande** (Order payment) | Une commande a été payée. |
+    | **Création de remboursement** (Refund create) | Une commande a été remboursée, en partie ou en totalité. |
+    | **Annulation de la commande** (Order cancellation) | Une commande a été annulée. |
+
+    Pour chacun, choisissez le format **JSON** et la version **2026-10**. Les nouveaux webhooks commencent avec une autre version : changez-la donc à chaque fois.
+  </Step>
+  <Step title="Collez le secret de signature">
+    Copiez le secret de signature sur la même page dans Shopify. Dans Upsurge, collez-le sous **Connectez vos commandes** et cliquez sur **Enregistrer le secret**. Nous le conservons chiffré et ne l’affichons plus jamais. Son enregistrement active aussi l’attribution des revenus pour le site.
+  </Step>
+  <Step title="Envoyez un test">
+    Dans Shopify, ouvrez le menu de chaque webhook et cliquez sur **Envoyer un test** (Send test). La liste dans Upsurge indique quand il arrive. Les tests ne comptent jamais comme des ventes.
+  </Step>
+</Steps>
+
+Les commandes comptent à partir du moment où vous avez terminé. Les commandes antérieures ne sont pas importées.
+
+Ensuite, [importez vos produits](/fr/integrations/shopify-products). Ils utilisent la même adresse et le même secret de signature.
+
+<Note>
+Vous envoyez déjà vous-même les achats à Upsurge, avec le SDK ou depuis votre propre serveur ? Arrêtez de les envoyer quand vous connectez vos commandes. Sinon, chaque commande compte deux fois dans **Revenus**.
+</Note>
+
+## Ce qui compte comme une vente {#what-counts-as-a-sale}
+
+- Une commande compte quand elle est payée, et une seule fois, quel que soit le nombre d’envois par Shopify.
+- Les remboursements et les annulations réduisent le montant attribué aux campagnes d’une commande, même s’ils arrivent dans le désordre.
+- Si un client a payé dans une autre devise, les montants s’affichent dans la devise de votre boutique, au taux de cette commande.
+- Les modifications d’une commande après son paiement ne sont pas suivies, sauf les remboursements et l’annulation.
+
+## Où voir vos commandes {#where-you-see-your-orders}
+
+- **Tableau de bord → Analyse :** les commandes payées comptent dans **Revenus**, **Conversions** et **Taux de conversion**, ainsi que dans les graphiques.
+- **Tableau de bord → Conversions :** chaque commande y figure avec sa valeur et les campagnes qui y ont contribué. Le numéro affiché est l’ID interne de la commande dans Shopify, pas le numéro court comme #1001.
+
+**Revenus** indique la valeur des commandes au moment de leur paiement. Ce montant ne baisse pas après un remboursement ou une annulation.
+
+Les ventes de votre magasin physique avec Shopify POS ne comptent pas ici, car ces chiffres portent sur votre site web.
+
+Les commandes n’indiquent pas qui était le client. Quand vous filtrez par pays, par appareil ou par source de trafic, elles sont exclues.
+
+## En cas de problème {#when-something-is-wrong}
+
+**Connectez vos commandes**, sur la page Sites, indique ce qui est détecté. Nous vous [prévenons aussi](/workspace/notifications) quand le secret de signature ne correspond pas et quand les commandes n’arrivent plus.
+
+| Message | Ce qu’il faut faire |
+| --- | --- |
+| Le secret de signature ne correspond pas | Copiez de nouveau le secret depuis Shopify et cliquez sur **Remplacer le secret**. Shopify en crée un nouveau quand quelqu’un y clique sur **Create new secret**. |
+| Shopify l’envoie en XML | Passez le format de ce webhook à **JSON**. |
+| Les messages viennent d’une autre boutique | Si vous êtes passé à cette boutique, enregistrez de nouveau son secret de signature ici. Chaque boutique a le sien. |
+| Les commandes ne sont pas comptées | L’attribution des revenus est désactivée pour ce site. Activez-la dans **Modifier le site**. Les commandes qui arrivent pendant qu’elle est désactivée ne sont pas comptées plus tard. |
+| Aucune commande depuis une certaine date | Si vous avez eu des commandes depuis, vérifiez que les trois webhooks de commandes sont toujours dans Shopify, avec la bonne adresse, et envoyez un test pour chacun. |
+
+<Warning>
+Shopify essaie de transmettre chaque message pendant environ quatre heures, puis abandonne, sans avertissement dans votre interface administrateur. Si les envois échouent de façon répétée, Shopify peut aussi supprimer le webhook. Upsurge ne peut pas demander ces commandes plus tard. Si nous vous signalons que les commandes n’arrivent plus, vérifiez vite vos webhooks.
+</Warning>
+
+Le délai avant que nous vous prévenions dépend de votre boutique : trois fois le plus long intervalle entre vos commandes récentes, et au moins deux jours. Pour une nouvelle boutique, il est d’au moins deux semaines.
+
+## Ce que nous ne conservons pas {#what-we-dont-keep}
+
+Les messages de Shopify contiennent des informations sur vos clients. Avant tout enregistrement, nous supprimons les noms, les adresses e-mail, les numéros de téléphone, les adresses postales, les ID client, les notes et les adresses IP. Les codes de réduction sont comparés, puis supprimés. Nous conservons le numéro de commande, l’adresse de votre boutique, les montants, les heures, les articles que les clients ont ajoutés avec un bouton Upsurge, ainsi que la visite et les campagnes auxquelles une commande se rattache.
+
+## Passer à l’application Upsurge {#move-to-the-upsurge-app}
+
+Vous pourrez passer plus tard de vos propres webhooks à l’application Upsurge. L’application peut être associée si ces deux conditions sont remplies :
+
+- Vous ne payez pas votre forfait Upsurge par carte directement auprès d’Upsurge. Les forfaits de l’application sont facturés par Shopify.
+- Votre compte Upsurge n’a que ce seul site.
+
+Une fois l’application associée :
+
+1. Retirez le code Upsurge de votre thème ou de votre gestionnaire de balises. Il ne sert à rien à côté de l’application. S’il reste, il laisse le comptage à l’application. Consultez [ce qui change d’autre](/fr/integrations/shopify-without-the-app#move-to-the-upsurge-app).
+2. Supprimez les trois webhooks dans Shopify. C’est désormais l’application qui envoie vos commandes. Laisser les webhooks ne pose aucun problème : une commande qui arrive par les deux voies compte une seule fois.
+
+Si vous avez aussi importé vos produits de cette façon, consultez [ce qu’ils deviennent](/fr/integrations/shopify-products#move-to-the-upsurge-app).
+
+Les commandes d’avant le changement restent dans vos analyses.

@@ -1,0 +1,181 @@
+---
+title: "Cómo configurar la app Upsurge para Shopify"
+sidebarTitle: "Shopify"
+description: "Instale y vincule la app Upsurge para Shopify, sincronice su tienda y configure el app embed de la tienda, las recomendaciones, Smart Search y las superposiciones integradas, con seis ilustraciones."
+keywords: ["Shopify","configuración","app embed","recomendaciones","Smart Search","superposiciones integradas"]
+"og:image": "/images/shopify-app/block_configure-storefront-embed.png"
+---
+
+Conecte su tienda de Shopify con Upsurge, traiga los datos que necesita y configure el app embed de la tienda y los bloques de la app en su tema. Por ahora, esta configuración es solo para las tiendas incluidas en la lista de admitidas del programa piloto.
+
+También puede [conectar Shopify sin la app](/es/integrations/shopify-without-the-app). Esa página compara las dos formas.
+
+## Antes de empezar {#before-you-start}
+
+- Su tienda de Shopify está en la lista de admitidas del piloto de Upsurge.
+- Puede abrir apps y editar el tema activo en el admin de Shopify.
+- Tiene una cuenta de Upsurge. Durante la vinculación puede elegir un sitio suyo o crear uno.
+
+Las ilustraciones se han reconstruido a partir del código del producto y no muestran una cuenta real. Los productos y las campañas son ejemplos. Seleccione cualquier ilustración para verla a tamaño completo.
+
+## 1. Instale la app del piloto {#1-install-the-pilot-app}
+
+En Upsurge, abra **Panel → Integraciones**, elija **Shopify** y seleccione **Conectar**. En el cuadro de diálogo **Aplicación Shopify administrada por Upsurge**, seleccione **Instalar la aplicación Upsurge Shopify**, revise en Shopify los accesos que se solicitan y apruebe la instalación. Esta opción solo está disponible para las tiendas incluidas en la lista de admitidas del piloto.
+
+## 2. Abra el proceso de vinculación de Upsurge {#2-open-the-upsurge-link-flow}
+
+Abra Upsurge desde el admin de Shopify. La **Setup guide**, la guía de configuración de la app, empieza por **Connect your store**. Si antes le pide que elija un plan, seleccione **Choose a plan**, elija uno en Shopify y vuelva. Después, seleccione **Connect Upsurge**. Shopify le lleva a la página segura de conexión de Upsurge.
+
+Si cerró la guía, abra **Settings** en la app y seleccione **Connect store**.
+
+![El primer paso de la Setup guide, con el botón Connect Upsurge](/images/shopify-app/connect-your-store.png)
+
+## 3. Elija un sitio de Upsurge {#3-choose-an-upsurge-site}
+
+Inicie sesión en Upsurge si se le pide. En **Upsurge site**, elija un sitio suyo o deje **Create a site from the Shopify store**. Después, seleccione **Link installation** antes de que pasen diez minutos desde que abrió el proceso de vinculación.
+
+![Elegir un sitio de Upsurge](/images/shopify-app/block_choose-upsurge-site.png)
+
+## 4. Sincronice los datos de su tienda {#4-sync-your-store-data}
+
+En la app, abra **Data sync** y seleccione **Import products** para importar su catálogo. Para importar los clientes, seleccione **Import profiles**. La **Setup guide** ofrece las mismas dos importaciones, primero la de productos. Después de la primera vez, los botones dicen **Import again**.
+
+En Upsurge, abra **Panel → Clientes → Todos los clientes**. La vista predeterminada, **Activos + importados**, incluye a los clientes de Shopify que cumplen los requisitos, incluso antes de que inicien sesión. Elija **Estado → Importado** para ver a los clientes que no tienen un perfil coincidente. Un cliente con perfil aparece una sola vez, con el estado de ese perfil.
+
+El [resumen de Shopify](/customers#shopify-imports) muestra el número de pedidos y los rangos de valor. Una sincronización no registra una visita, no otorga consentimiento ni inicia el seguimiento. La tienda usa los controles de privacidad de Shopify para determinar cuándo se permiten el seguimiento y la personalización.
+
+![La página Data sync, con Import products e Import profiles](/images/shopify-app/data-sync.png)
+
+## 5. Active la analítica que respeta el consentimiento {#5-turn-on-consent-aware-analytics}
+
+En la **Setup guide**, en **Turn on storefront analytics**, seleccione **Activate web pixel**. El mismo botón está en la app, en **Settings**. El píxel envía la actividad de la tienda solo cuando el consentimiento de privacidad del cliente en Shopify lo permite. Si el píxel ya está activo y necesita renovar su registro, seleccione allí **Update web pixel**.
+
+## Elegir las funciones de la tienda que necesita {#choose-the-storefront-features-you-need}
+
+| Función | Dónde se configura | Qué añade |
+| --- | --- | --- |
+| **Upsurge storefront** | **App embeds** | La búsqueda del tema, las recomendaciones en el carrito lateral y el código que hace funcionar las ventanas emergentes, los chatbots y las superposiciones integradas. |
+| **Upsurge recommendations** | Un bloque de la app en una sección de la página | Recomendaciones dentro de la página o un pack manual, con controles de campaña y de apariencia. |
+| **Upsurge Smart Search** | Un bloque de la app en una sección de la página | Resultados de búsqueda o la cuadrícula de una Smart Collection publicada. |
+| **Upsurge embedded overlay** | Un bloque de la app en una sección de la página | Una campaña integrada activa en el lugar del bloque. |
+
+Añada solo los bloques que necesite. Tenga listas en Upsurge las campañas o las Smart Collections publicadas que vaya a usar. Los pasos para crear una campaña integrada están más abajo.
+
+## 6. Abra el tema y la plantilla correctos {#6-open-the-correct-theme-and-template}
+
+En el admin de Shopify, abra **Tienda online** (Online Store), busque el tema que quiera y seleccione **Edit theme**. Antes de añadir un bloque, seleccione la plantilla de página que quiere cambiar: los bloques de apps se guardan por plantilla. La [guía de Shopify sobre las apps en los temas](https://help.shopify.com/en/manual/online-store/themes/customizing-themes/apps) explica los bloques de apps y los app embeds en el editor actual.
+
+## 7. Active y configure Upsurge storefront {#7-turn-on-and-configure-upsurge-storefront}
+
+Abra **App embeds**, active **Upsurge storefront** y despliéguelo. Para empezar, active **Power the theme search with Upsurge**, con 6 productos de autocompletado en **Theme list** y con las imágenes y los precios activados. Active también **Show recommendations in the cart drawer**, con 2 productos. Estos ajustes mejoran la búsqueda predictiva que ya tiene el tema. Upsurge no añade otro cuadro de búsqueda, y Shopify sigue siendo la opción de respaldo.
+
+![Activar y configurar Upsurge storefront](/images/shopify-app/block_configure-storefront-embed.png)
+
+### Guardar y actualizar la vista previa {#save-and-refresh-the-preview}
+
+Seleccione **Guardar** (Save) y actualice la vista previa del tema antes de comprobar el resultado. La tienda lee estos ajustes al cargar la página, así que hay que actualizar la vista previa después de cada cambio. Las secciones de recomendaciones y de Smart Collections funcionan sin el app embed. En cambio, las ventanas emergentes, los chatbots, la búsqueda del tema, las recomendaciones del carrito lateral y las superposiciones integradas lo necesitan.
+
+### Ajustes del app embed de la tienda {#storefront-embed-settings}
+
+- Autocompletado: empiece con 6 productos y **Theme list**. **Product grid** añade de 2 a 4 columnas en la cuadrícula.
+- Imágenes: deje activados las imágenes y los precios. **Theme list** empieza en 52 px. Elija **Fit inside** si las fotos de sus productos son variadas o **Fill frame** para un recorte uniforme.
+- Diseño: **Product grid** empieza con un espaciado de 12 px. El radio de las esquinas empieza en 6 px.
+- Colores: deje **Use custom colors** desactivado para heredar los del tema. Actívelo solo si el panel de autocompletado necesita sus propios colores de fondo, de texto y de acento.
+- Carrito lateral: empiece con **Show recommendations in the cart drawer** activado, 2 productos y los precios activados. Puede mostrar de 1 a 4 productos.
+
+## 8. Añada un bloque Upsurge recommendations {#8-add-an-upsurge-recommendations-block}
+
+En una plantilla de producto, de colección, de inicio o de carrito, use **Add block** dentro de una sección compatible, o use **Add section** y elija **Apps**. Seleccione **Upsurge recommendations** y colóquelo donde los clientes deban ver las recomendaciones.
+
+### Elegir la campaña y la apariencia {#choose-the-campaign-and-appearance}
+
+En **Campaign**, elija una campaña de recomendaciones o un pack manual que esté activo o en pausa. Deje **Recommended for you** en **Heading**, empiece con 4 en **Products** y deje **Show prices** activado. Deje **Use campaign styling** desactivado si el bloque debe heredar el estilo del tema y usar sus propios controles de apariencia. Actívelo si prefiere que la campaña defina el encabezado, el subtítulo, los colores, la apariencia de las tarjetas y si se ven los precios.
+
+![Elegir la campaña y la apariencia](/images/shopify-app/block_configure-recommendations.png)
+
+### Ajustes de apariencia de las recomendaciones {#recommendation-appearance-settings}
+
+- Ancho y cuadrícula: empiece con un ancho máximo de 1200 px, 4 columnas en escritorio y 2 en móvil. Elija **Full width** solo si la sección del tema está pensada para una cuadrícula de borde a borde.
+- Espaciado: empiece con 24 px entre columnas, 32 px entre filas, 32 px de espaciado vertical y 20 px a los lados.
+- Encabezado: empiece con 28 px y alineado a la izquierda. Céntrelo solo si así coincide con las secciones cercanas del tema.
+- Tarjetas: **Theme minimal**, 12 px de relleno y un radio de esquinas de 8 px son un punto de partida seguro. **Bordered** y **Elevated** separan más las tarjetas.
+- Imágenes: las recomendaciones empiezan con **Square** y **Fit inside**. Use **Natural** para imágenes de origen variado, **Portrait** para tarjetas de estilo moda o **Landscape** para productos más anchos.
+- Colores: deje **Use custom colors** desactivado para heredar los del tema de la tienda. Actívelo para definir en el propio bloque los colores de fondo, de texto y de acento.
+
+### Selección de la campaña y alternativas {#campaign-selection-and-fallbacks}
+
+Use **Campaign ID (advanced)** solo si no puede usar el selector. Una campaña elegida en el selector tiene prioridad sobre el ID pegado. La campaña seleccionada debe estar activa y corresponder a la audiencia del visitante. Si no cumple estas condiciones, Shopify no la sustituye por una campaña predeterminada de la página.
+
+Si no selecciona ninguna de las dos, el bloque revisa las campañas predeterminadas activas de la página por orden de creación. Usa la más antigua que corresponda a la audiencia del visitante o muestra recomendaciones generales si ninguna cumple las condiciones.
+
+En Upsurge, **Revisar** enlaza con el editor de temas. Abra el bloque existente o añada uno, elija su campaña y guarde el tema. Para los packs manuales, seleccione **Enable bundle discounts** en **Discounts**, en la app Upsurge para Shopify, antes de activar la campaña. Consulte la [configuración en Shopify](/recommendations#shopify-setup).
+
+## 9. Añada y configure Upsurge Smart Search {#9-add-and-configure-upsurge-smart-search}
+
+Siga la [guía de configuración de Smart Search](/smart-search#set-up-smart-search) para configurar, previsualizar y publicar los ajustes de búsqueda de la tienda vinculada.
+
+Añada **Upsurge Smart Search** a la plantilla que corresponda. En **Search surface**, elija **Search results** para una página de resultados o deje la opción predeterminada, **Smart Collection**, para la cuadrícula de una colección. Empiece con 12 en **Products per page** y deje activados el encabezado, la ordenación y los precios. **Show search filters** solo se aplica a **Search results**.
+
+![Añadir y configurar Upsurge Smart Search](/images/shopify-app/block_configure-smart-search.png)
+
+### Elegir una Smart Collection {#choose-a-smart-collection}
+
+Si usa la opción **Smart Collection**, seleccione una colección publicada en el selector **Smart Collection**. Use **Smart Collection slug (advanced)** solo como alternativa: es el slug de la colección en Upsurge, no el título que muestra Shopify. El valor predeterminado es `featured` y entra en uso si más adelante se elimina la colección elegida. Bórrelo si no quiere esa alternativa.
+
+### Ajustes de apariencia de Smart Search {#smart-search-appearance-settings}
+
+- Ancho y cuadrícula: empiece con un ancho máximo de 1200 px, 4 columnas en escritorio y 2 en móvil.
+- Espaciado: empiece con 24 px entre columnas, 32 px entre filas, 32 px de espaciado vertical y 20 px a los lados.
+- Encabezado y tarjetas: empiece con 28 px, alineado a la izquierda, con tarjetas **Theme minimal**, 12 px de relleno y un radio de esquinas de 8 px.
+- Imágenes: Smart Search empieza con **Landscape** y **Fit inside**. Cambie a **Square** o **Portrait** solo si encaja mejor con las imágenes de los productos y con el resto del tema.
+- Colores: deje **Use custom colors** desactivado para heredar los del tema de la tienda, o actívelo para definir los colores de fondo, de texto y de acento de la sección.
+
+## 10. Configure una superposición integrada {#10-set-up-an-embedded-overlay}
+
+En Upsurge, abra **Panel** y luego **Overlays**. Para crear una, seleccione **Crear campaña**, elija **Integrado** en **Elija un tipo de superposición**, guárdela y actívela. Las campañas integradas muestran contenido adaptable dentro de una sección de la página y no usan los controles de activación ni de límite de frecuencia de las ventanas emergentes.
+
+### Copiar el ID de la campaña de la superposición {#copy-the-overlay-campaign-id}
+
+Abra **Panel** y luego **Campañas**, y filtre por **Superposición** si hace falta. Busque la campaña integrada activa, seleccione el ID que aparece justo debajo de su nombre y cópielo. No hay un botón aparte para copiar el ID.
+
+### Añadir el bloque a Shopify {#add-the-block-to-shopify}
+
+Añada **Upsurge embedded overlay** en el lugar del tema que corresponda y pegue en **Campaign ID** el ID de una campaña integrada activa del mismo sitio de Upsurge. El bloque indica su ubicación automáticamente. La campaña aparece solo si **Upsurge storefront** está activado y el visitante ha dado su consentimiento tanto para personalización como para marketing. Las condiciones y la segmentación se siguen definiendo en Upsurge.
+
+## 11. Guarde y compruebe la tienda {#11-save-and-check-the-storefront}
+
+Seleccione **Guardar**, actualice la vista previa y pruebe exactamente la plantilla que editó. Repita estos pasos en cada tema o plantilla donde quiera bloques de Upsurge. Si publica otro tema, active también ahí el app embed.
+
+Compruebe las funciones que activó:
+
+- **Escritorio y móvil:** revise en los dos tamaños de la vista previa el número de columnas, el espaciado, los encabezados, el recorte de las imágenes y los precios.
+- **Búsqueda del tema:** escriba el nombre de un producto en el campo de búsqueda que ya tiene el tema y revise el diseño del autocompletado y los enlaces a los productos.
+- **Carrito lateral:** añada un artículo, abra el carrito lateral y revise las recomendaciones y los precios.
+- **Recomendaciones y Smart Collections:** confirme la campaña o la colección seleccionada, los enlaces a los productos, la ordenación y los filtros de búsqueda que correspondan. Revise una página que use la plantilla que editó.
+- **Superposición integrada:** revise la campaña en el sitio correcto, con sus condiciones cumplidas y con el consentimiento necesario del visitante. No espere que aparezca antes de ese consentimiento.
+
+Vuelva a la app en el admin de Shopify. La **Setup guide** marca lo que ya está hecho: la conexión, las importaciones, la analítica de la tienda, el app embed y las recomendaciones. Si cerró la guía, la página de inicio de la app muestra las importaciones, la analítica de la tienda y el app embed en **Store data**. Puede omitir los perfiles de clientes y los bloques de recomendaciones si no los usa. En ese caso, sus pasos quedan pendientes en la guía.
+
+## Solución de problemas {#troubleshooting}
+
+### Instalación, vinculación y sincronización {#installation-linking-and-sync}
+
+- La tienda no está habilitada para el piloto: pida al equipo de Upsurge que añada el dominio exacto de la tienda en `myshopify.com` a la lista de admitidas del piloto.
+- La opción de instalación no está disponible: si el cuadro de diálogo muestra **URL de instalación no disponible** o **La configuración de Shopify no está disponible temporalmente. Vuelve a intentarlo más tarde.**, espere e inténtelo de nuevo o contacte con el soporte de Upsurge.
+- El enlace ha caducado: vuelva a la app y seleccione **Connect Upsurge** otra vez. Cada enlace se puede usar una sola vez y caduca a los diez minutos.
+- Una importación no termina: abra **Data sync** y seleccione **Refresh status**. Si la importación se detuvo, seleccione **Retry import**. Si la app indica que Shopify no confirmó el inicio, póngase en contacto con el soporte de Upsurge.
+- Un cliente sincronizado no aparece en **Importado**. Compruebe el sitio web vinculado, elija **Todos**, quite los filtros de lista y de búsqueda y desactive **Solo visitantes anónimos**. Pruebe con **Todos los estados** para encontrar un perfil coincidente. Los clientes que retiraron su consentimiento o cuyos datos se borraron no pueden volver a aparecer como importados tras otra sincronización.
+- **App embed** muestra **Not detected**: confirme que editó el tema correcto, que activó **Upsurge storefront** y que seleccionó **Guardar**. Después, visite su tienda para que Upsurge pueda detectarlo.
+
+### Faltan bloques, opciones del selector o contenido {#missing-blocks-picker-entries-or-content}
+
+- Tras publicar o cambiar una campaña, el selector puede tardar un poco en actualizarse y aparecer vacío o desactualizado. Guarde su trabajo, espere un momento y vuelva a abrir el selector.
+- Las campañas en borrador, archivadas y eliminadas no aparecen en la lista. Solo están disponibles las campañas de recomendaciones activas y en pausa, incluidos los packs manuales.
+- Solo aparecen las Smart Collections publicadas. Si se elimina una colección seleccionada, el slug avanzado queda como alternativa hasta que lo borre.
+- Si JavaScript no se puede ejecutar, la alternativa de la Smart Collection usa una colección de Shopify con el mismo slug. Si no hay ninguna, ofrece el enlace **Browse all products**.
+- Si falta una superposición integrada en el editor, confirme que Upsurge storefront está activado en ese mismo tema. El mensaje del editor es «To show this campaign, turn on Upsurge storefront under App embeds.» (para mostrar esta campaña, active Upsurge storefront en App embeds).
+- Después de cambiar cualquier ajuste, seleccione **Guardar** y actualice la vista previa. La tienda no garantiza que el cambio se vea al instante en el editor.
+- Si falta **Apps** en **Add block**, pruebe con una sección compatible con apps o con **Add section → Apps**. Algunos temas y secciones no admiten bloques de apps.
+- Si sigue faltando una superposición, no mire solo el app embed. Compruebe también que la campaña esté activa y sea de tipo **Integrado**, y revise el sitio, el ID de la campaña, la segmentación y el consentimiento del visitante.
+
+El acceso a los descuentos y a la modificación de productos es opcional. Actívelo solo cuando lo necesite: **Enable coupon import** y **Enable bundle discounts** en **Discounts**, y **Allow product updates** en **Settings**.

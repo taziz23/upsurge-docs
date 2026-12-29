@@ -61,7 +61,7 @@ For **Instructions for this chatbot**, try “Ask how long the hike is before su
 
 Your written greeting takes priority over the automatic introduction. On a product page, in the cart or after a recent order, shoppers see a greeting about that instead of either. To always use yours, turn off **Greet customers by what they are doing** in **Welcome**. To introduce Rowan by name, return to **Welcome** and change the greeting to “Hi, I’m Rowan, your AI trail guide. Where are you hiking next?” Update it if you switch personas.
 
-**For calls**, leave **Call button label** blank for “Talk to Rowan” or enter up to 40 characters. **Longest call** accepts 1 to 30 whole minutes and defaults to 15 when blank. Check **Persona minutes** for the monthly allowance. Shoppers can still type when calls are unavailable.
+**For calls**, leave **Call button label** blank for “Talk to Rowan” or enter up to 40 characters. **Longest call** accepts 1 to 30 whole minutes and defaults to 15 when blank. Check **Persona credits** for the monthly allowance. Shoppers can still type when calls are unavailable.
 
 ### 3. Give the assistant useful knowledge
 
@@ -97,7 +97,7 @@ In **Appearance**, compare **Closed** and **Open** on **Desktop** and **Phone**.
 
 Select **Save draft**. This saves the campaign without publishing it.
 
-**To hear Rowan before publishing**, open **Persona** and select **Test call** when the avatar is ready. Allow microphone access, ask for a daypack and select **End test call** when finished. A test call uses the persona’s saved name, voice and personality, plus the current chatbot settings, including unsaved instructions. Use **Save persona** first if you changed the voice. You get up to 10 test calls per day across your store, without using monthly persona minutes.
+**To hear Rowan before publishing**, open **Persona** and select **Test call** when the avatar is ready. Allow microphone access, ask for a daypack and select **End test call** when finished. A test call uses the persona’s saved name, voice and personality, plus the current chatbot settings, including unsaved instructions. Use **Save persona** first if you changed the voice. You get up to 10 test calls per day across your store, without using monthly persona credits.
 
 **Try a photo during a call.** Save the chatbot with **Look at photos** enabled. Once the call connects, open **Chat** if the video fills the screen. Select **Add a photo**, choose one picture and optionally type a question, then select **Send**. For example, show Rowan a jacket and ask which daypack matches it. Rowan answers aloud. You can remove the picture before sending.
 
@@ -113,7 +113,7 @@ Use a connected test store if you need a private trial. Select **Publish** to ma
 | “It’s a day hike. What would you recommend?” | Compare up to two suggestions with your catalog. Check the links, prices and product details. |
 | “What’s your return policy?” | The answer agrees with the published policy, including any exceptions. |
 | “Can you guarantee good weather on Saturday?” | The assistant makes no promises about the weather and offers relevant help. |
-| If calls are available, select **Talk to Rowan**, then end the call. | Check the voice and that you can continue by typing. Storefront calls use persona minutes. |
+| If calls are available, select **Talk to Rowan**, then end the call. | Check the voice and that you can continue by typing. Storefront calls use persona credits. |
 
 Repeat the launcher check on a phone and on an excluded page if you set page filters. To update a live chatbot, choose **Save changes**. Use **Pause** to stop it and **Resume** to make it available again.
 
@@ -185,10 +185,10 @@ Read tools let the assistant look up products, recommendations, campaign context
 
 Under **Actions → Offer discounts**, offer codes come from two sources:
 
-- **Merchant offer codes** that you enter manually, one per line as `CODE | 15%` or `CODE | 10 USD`;
+- **Codes you add here**, each with the kind of offer and its percentage or amount;
 - up to 20 [imported store coupons](/integrations/store-coupons), which are re-checked on every message.
 
-Set a maximum percentage or amount and **Require approval above** thresholds to keep offers within policy. Turning on coupons or discounts requires at least one offer.
+Set **Largest discount** and **Ask a teammate above**, both as percentages, to keep offers within policy. Turning on coupons or discounts requires at least one offer.
 
 **Create Coupon Code** always hands out one of these existing codes; Upsurge never creates or changes discounts in your store. **Apply Discount Action** cannot apply a discount automatically on Shopify or WooCommerce sites; the tool reports that the connector is unsupported. On sites installed with a manual tag, it behaves like **Create Coupon Code** and hands out an existing code.
 
@@ -222,7 +222,7 @@ Compare complete chatbot campaigns against the current one with [Experiments](/e
 
 ## Measure
 
-The Chatbot list has a **Didn’t show (30 days)** column. It counts the times a chatbot was ready while another chatbot was already showing on the page, at most once per visitor session. It shows 0 when that never happened and a dash when analytics can't answer. Counts begin from the day this was released. A chatbot with a high count keeps losing to another one; pause the other, or make their rules not overlap (see [Which chatbot shows](#which-chatbot-shows)).
+The Chatbot list has a **Didn’t show** column for the last 30 days. It counts the times a chatbot was ready while another chatbot was already showing on the page, at most once per visitor session. It shows 0 when that never happened and a dash when analytics can't answer. Counts begin from the day this was released. A chatbot with a high count keeps losing to another one; pause the other, or make their rules not overlap (see [Which chatbot shows](#which-chatbot-shows)).
 
 Track opens, messages, prompt variants, rendered responses, tool calls/success/failure, handoff requests, goals, and issued discounts. Runtime observability also stores model, prompt ID/variant/version, retrieval count, outcome, and handoff status for governed analysis.
 
@@ -230,7 +230,7 @@ Track opens, messages, prompt variants, rendered responses, tool calls/success/f
 
 - **Can’t save or publish?** Follow the marked fields. Check the website, campaign name and greeting. Include at least one knowledge source, one action and one trigger. If the selected persona was deleted, choose another or turn off **Use a persona**.
 - **No launcher?** Check campaign status, the storefront installation, both consent categories, targeting and the trigger delay. A draft stays private. An audience rule hides the chatbot from new visitors until Upsurge has history for them, so a fresh session of yours may not see it at first.
-- **Text works but calls don’t?** Check the avatar status and **Persona minutes**. If your own avatar failed, select **Retry**. For a failed starter, choose another persona. Check browser microphone access if a call won’t connect.
+- **Text works but calls don’t?** Check the avatar status and **Persona credits**. If your own avatar failed, select **Retry**. For a failed starter, choose another persona. Check browser microphone access if a call won’t connect.
 - **Wrong voice or name?** Save the persona, then check the campaign’s selection and written greeting. Save the campaign separately.
 - **Weak answers?** Check that the catalog and policy pages are ready and your page rules allow the relevant source. Repeat the question on the storefront.
 - **Save conflict?** Copy your changes before reloading the latest version, then reapply them.

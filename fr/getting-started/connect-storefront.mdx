@@ -1,0 +1,89 @@
+---
+title: "Connecter une boutique"
+description: "Enregistrez la boutique et initialisez le SDK pour navigateur avec son identifiant de site public."
+---
+
+Upsurge héberge la version de production du SDK pour navigateur et les API de la plateforme. Le SDK se charge depuis `cdn.upsur.ge` ; les requêtes d’événements, de configuration et de widgets sont envoyées à l’API, sur `api.upsur.ge`. Enregistrez d’abord le domaine de la boutique, afin que le trafic soit associé au bon site.
+
+## Obtenir l’identifiant du site {#get-the-site-id}
+
+Choisissez l’onglet qui correspond à l’état de votre espace de travail.
+
+<Tabs>
+  <Tab title="Pendant la configuration">
+
+Suivez les cinq étapes de l’assistant de configuration. L’écran de fin affiche l’identifiant du site et un extrait de code d’installation prêt à coller.
+
+  </Tab>
+  <Tab title="Ajouter un autre site">
+
+Ouvrez **Tableau de bord → Sites**, sélectionnez **Ajouter un site** et remplissez le formulaire du site. Vous pouvez placer le nouvel identifiant dans le code de la boutique en toute sécurité. Consultez [Sites et clés API](/workspace/sites-and-api-keys).
+
+  </Tab>
+  <Tab title="Accès à l’API côté serveur">
+
+N’ouvrez **Tableau de bord → Clés API** que pour les intégrations REST de serveur à serveur. Le SDK pour navigateur n’utilise jamais ces clés.
+
+  </Tab>
+</Tabs>
+
+L’identifiant du site est public. Côté navigateur, la sécurité repose sur le jeton d’exécution que le SDK obtient automatiquement : il est de courte durée et lié à l’origine. Elle ne dépend ni du secret de l’identifiant du site, ni de CORS.
+
+## Ajouter le script pour navigateur {#add-the-browser-script}
+
+Remplacez `site_replace_me` par l’identifiant du site affiché dans le tableau de bord. Les origines du CDN de production et du tableau de bord sont des adresses fixes de la plateforme.
+
+Pour une boutique Shopify, suivez le [guide illustré de configuration de l’application Shopify](/fr/integrations/shopify) : il explique comment installer l’application, puis configurer son intégration d’application (app embed) et ses blocs d’application dans le thème, sans modifier le code du thème. Pour une boutique WooCommerce, utilisez le plugin WordPress d’Upsurge.
+
+Pour connecter Shopify sans l’application, choisissez **Shopify Manual Tag** lorsque vous ajoutez le site. Upsurge vous montre le code et l’endroit où le placer dans votre thème. Consultez [Connecter Shopify sans l’application](/fr/integrations/shopify-without-the-app). Les étapes ci-dessous concernent les autres plateformes.
+
+Ajoutez ce code le plus tôt possible dans la balise `<head>` de la boutique :
+
+```html storefront.html
+<script>
+  window.UpsurgeQueue = window.UpsurgeQueue || [];
+  window.UpsurgeQueue.push([
+    'init',
+    {
+      siteId: 'site_replace_me',
+      conversionEventType: 'purchase',
+      respectDoNotTrack: true,
+    },
+  ]);
+</script>
+<script
+  async
+  src="https://cdn.upsur.ge/sdk/upsurge.min.js"
+></script>
+```
+
+Si la boutique envoie une Content Security Policy, autorisez les origines du CDN et de l’API comme indiqué dans [Content Security Policy](/developers/sdk/installation#content-security-policy).
+
+## Mettre en file d’attente les appels effectués avant le chargement du script {#queue-calls-made-before-the-script-loads}
+
+Le script est asynchrone : ajoutez donc les premiers appels sous forme de tableaux :
+
+```html
+<script>
+  window.UpsurgeQueue.push([
+    'trackProductView',
+    {
+      product_id: 'SKU-TRAIL-123',
+      product_name: 'Trail Runner',
+      product_price: 129.0,
+      currency: 'USD',
+    },
+  ]);
+</script>
+```
+
+Après l’initialisation, l’outil de suivi est disponible sous `window.upsurge` et vous pouvez appeler ses méthodes directement.
+
+## Options d’initialisation {#optional-initialization-choices}
+
+- `conversionEventType` accepte `purchase` (valeur par défaut) ou `checkout_complete`.
+- `respectDoNotTrack` vaut `false` par défaut ; activez cette option si votre politique de consentement exige que le signal DNT du navigateur désactive le suivi.
+- `enableFingerprinting` vaut `false` par défaut et ne doit être activé que sur choix explicite.
+- Le suivi automatique de la première page vue et de la navigation dans les applications monopages est activé par défaut.
+
+Passez ensuite à [Envoyer et vérifier le premier événement](/fr/getting-started/first-event).

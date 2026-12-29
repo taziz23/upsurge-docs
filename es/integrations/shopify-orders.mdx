@@ -1,0 +1,105 @@
+---
+title: "Conectar los pedidos de Shopify sin la app"
+sidebarTitle: "Pedidos de Shopify sin la app"
+description: "Envíe a Upsurge los pedidos pagados, los reembolsos y las cancelaciones desde sus propios webhooks de Shopify para que cuenten en su analítica."
+keywords: ["Shopify","Shopify Manual Tag","webhooks","pedidos","reembolsos","secreto de firma","ingresos","conversiones"]
+---
+
+Si conecta Shopify con [**Shopify Manual Tag**](/es/integrations/shopify-without-the-app), es el propio Shopify quien avisa a Upsurge de sus pedidos. Usted añade tres webhooks en el admin de Shopify y pega un secreto de firma en Upsurge. No necesita ninguna app.
+
+Si usa la app Upsurge, sáltese esta página. La app envía sus pedidos. Consulte [Shopify](/es/integrations/shopify).
+
+## Antes de empezar {#before-you-start}
+
+- Su sitio en Upsurge usa **Shopify Manual Tag**. Para comprobarlo, abra **Panel → Sitios**, edite el sitio y mire **Cómo se conecta Shopify**.
+- El código de Upsurge está en su tema. En la página Sitios, **Añade el código a tu tema** muestra el código y dónde va. Consulte [Añadir el código](/es/integrations/shopify-without-the-app#add-the-code).
+- Puede abrir **Configuración** (Settings) en el admin de Shopify.
+
+## Conectar sus pedidos {#connect-your-orders}
+
+<Steps>
+  <Step title="Cree la dirección">
+    En Upsurge, abra **Panel → Sitios** y busque **Conecta tus pedidos** debajo de su sitio de Shopify. Si tiene varios sitios, se llama **Conecta los pedidos de** y el nombre del sitio. Seleccione **Crear dirección** y luego **Copiar dirección**. No comparta esta dirección con nadie. Pertenece solo a este sitio.
+  </Step>
+  <Step title="Añada tres webhooks en Shopify">
+    En Shopify, abra **Configuración > Notificaciones > Webhooks** (Settings > Notifications > Webhooks). Añada un webhook para cada evento, todos con la dirección que copió:
+
+    | Evento | Qué le dice a Upsurge |
+    | --- | --- |
+    | **Order payment** | Se pagó un pedido. |
+    | **Refund create** | Se reembolsó un pedido, en parte o por completo. |
+    | **Order cancellation** | Se canceló un pedido. |
+
+    En cada uno, elija el formato **JSON** y la versión **2026-10**. Los webhooks nuevos empiezan con otra versión, así que cámbiela siempre.
+  </Step>
+  <Step title="Pegue el secreto de firma">
+    Copie el secreto de firma de la misma página de Shopify. En Upsurge, péguelo en **Conecta tus pedidos** y seleccione **Guardar secreto**. Lo guardamos cifrado y no volvemos a mostrarlo. Al guardarlo también se activa la atribución de ingresos del sitio.
+  </Step>
+  <Step title="Envíe una prueba">
+    En Shopify, abra el menú de cada webhook y seleccione **Send test**. La lista en Upsurge muestra cuándo llega. Las pruebas nunca cuentan como ventas.
+  </Step>
+</Steps>
+
+Los pedidos cuentan desde el momento en que termina. Los pedidos anteriores no se importan.
+
+Después, [traiga sus productos](/es/integrations/shopify-products). Usan la misma dirección y el mismo secreto de firma.
+
+<Note>
+¿Ya envía usted las compras a Upsurge, con el SDK o desde su propio servidor? Deje de enviarlas cuando conecte sus pedidos. De lo contrario, cada pedido cuenta dos veces en **Ingresos**.
+</Note>
+
+## Qué cuenta como venta {#what-counts-as-a-sale}
+
+- Un pedido cuenta cuando se paga, una sola vez, por muchas veces que Shopify lo envíe.
+- Los reembolsos y las cancelaciones reducen lo que se atribuye a las campañas de un pedido, también cuando llegan desordenados.
+- Si un cliente pagó en otra moneda, los importes se muestran en la moneda de su tienda, al tipo de cambio de ese pedido.
+- Los cambios en un pedido después del pago no se siguen, salvo los reembolsos y la cancelación.
+
+## Dónde ve sus pedidos {#where-you-see-your-orders}
+
+- **Panel → Analítica:** los pedidos pagados cuentan en **Ingresos**, **Conversiones** y **Tasa de conversión**, y en los gráficos.
+- **Panel → Conversiones:** muestra cada pedido con su valor y las campañas que ayudaron. El número que aparece es el ID interno del pedido en Shopify, no el número corto, como #1001.
+
+**Ingresos** muestra lo que valían los pedidos cuando se pagaron. No baja después de un reembolso o una cancelación.
+
+Las ventas de su tienda física con Shopify POS no cuentan aquí, porque estas cifras son de su sitio web.
+
+Los pedidos no dicen quién era el cliente. Cuando filtra por país, dispositivo o fuente de tráfico, quedan fuera.
+
+## Cuando algo va mal {#when-something-is-wrong}
+
+**Conecta tus pedidos**, en la página Sitios, dice lo que detecta. También [le avisamos](/workspace/notifications) cuando el secreto de firma no coincide y cuando dejan de llegar pedidos.
+
+| Mensaje | Qué hacer |
+| --- | --- |
+| El secreto de firma no coincide | Copie de nuevo el secreto desde Shopify y seleccione **Reemplazar secreto**. Shopify crea uno nuevo cuando alguien selecciona allí **Create new secret**. |
+| Shopify lo envía como XML | Cambie el formato de ese webhook a **JSON**. |
+| Los mensajes llegan de otra tienda | Si se ha cambiado a esa tienda, vuelva a guardar aquí su secreto de firma. Cada tienda tiene el suyo. |
+| No se están contando los pedidos | La atribución de ingresos está desactivada en este sitio. Actívela en **Editar sitio**. Los pedidos que llegan mientras está desactivada no se cuentan después. |
+| No hay pedidos desde una fecha determinada | Si ha tenido pedidos desde entonces, compruebe que los tres webhooks de pedidos siguen en Shopify, con la dirección correcta, y envíe una prueba de cada uno. |
+
+<Warning>
+Shopify intenta entregar cada mensaje durante unas cuatro horas y luego desiste, sin avisar en su admin. Si las entregas siguen fallando, Shopify también puede eliminar el webhook. Upsurge no puede pedir esos pedidos más tarde. Si le avisamos de que los pedidos han dejado de llegar, revise pronto sus webhooks.
+</Warning>
+
+El tiempo que esperamos antes de avisarle depende de su tienda: el triple del intervalo más largo entre sus pedidos recientes, y como mínimo dos días. En una tienda nueva, como mínimo dos semanas.
+
+## Qué no guardamos {#what-we-dont-keep}
+
+Los mensajes de Shopify contienen datos de sus clientes. Antes de guardar nada, eliminamos los nombres, los correos electrónicos, los teléfonos, las direcciones, los ID de cliente, las notas y las direcciones IP. Los códigos de descuento se comparan y luego se eliminan. Guardamos el número de pedido, la dirección de su tienda, los importes, las horas, los artículos que los clientes añadieron con un botón de Upsurge, y la visita y las campañas a las que pertenece un pedido.
+
+## Pasarse a la app Upsurge {#move-to-the-upsurge-app}
+
+Más adelante puede cambiar de sus propios webhooks a la app Upsurge. La app se puede vincular cuando se cumplen las dos condiciones:
+
+- Su plan de Upsurge no se paga con tarjeta directamente a Upsurge. Los planes para la app se facturan a través de Shopify.
+- Su cuenta de Upsurge tiene solo este sitio.
+
+Después de vincular la app:
+
+1. Quite el código de Upsurge de su tema o de su gestor de etiquetas. Con la app ya no hace falta. Si lo deja, el código cede el recuento a la app. Consulte [qué más cambia](/es/integrations/shopify-without-the-app#move-to-the-upsurge-app).
+2. Elimine los tres webhooks en Shopify. Ahora la app envía sus pedidos. No pasa nada si deja los webhooks: un pedido que llega por las dos vías cuenta una sola vez.
+
+Si también trajo sus productos de esta forma, consulte [qué pasa con ellos](/es/integrations/shopify-products#move-to-the-upsurge-app).
+
+Los pedidos anteriores al cambio se quedan en su analítica.

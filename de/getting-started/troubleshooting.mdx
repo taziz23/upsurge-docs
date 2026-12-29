@@ -1,0 +1,80 @@
+---
+title: "Fehler bei der ersten Installation beheben"
+sidebarTitle: "Fehlerbehebung"
+description: "Finden Sie die Ursache, wenn das Browser-SDK nicht lädt, Authentifizierung, Validierung oder CORS scheitern oder Ereignisse in den Analysen fehlen."
+---
+
+Beginnen Sie in den Entwicklertools des Browsers. Die Konsole zeigt Probleme bei der Initialisierung. Im Bereich „Netzwerk“ erkennen Sie, ob das Laden des Skripts, die Authentifizierung, die Validierung oder die Übernahme der Daten fehlschlägt.
+
+## Kein `window.upsurge` {#no-windowupsurge}
+
+Prüfen Sie die Anfrage an `https://cdn.upsur.ge/sdk/upsurge.min.js`.
+
+- Ein `404` bedeutet meist, dass der CDN-Hostname oder der SDK-Pfad im Snippet geändert wurde. Prüfen Sie bei einer festgelegten Version `/sdk/<version>/upsurge.min.js`, ob es die Versionsnummer gibt.
+- Bei einem Fehler zur Content Security Policy muss der Shop `https://cdn.upsur.ge` in `script-src`, `style-src` und `font-src` sowie `https://api.upsur.ge` in `connect-src` erlauben. Siehe [Content Security Policy](/developers/sdk/installation#content-security-policy).
+- Definieren Sie `window.UpsurgeQueue` vor dem asynchronen Skript-Tag.
+- Reihen Sie Aufrufe als Arrays ein, zum Beispiel `['init', {...}]`.
+
+## Funktionspakete oder Schriften laden von `api.upsur.ge` {#feature-bundles-or-fonts-load-from-apiupsurge}
+
+Im Bereich „Netzwerk“ kommen `upsurge-overlays.min.js`, `overlay-fonts.css` oder eine andere SDK-Datei von `https://api.upsur.ge/sdk/`, obwohl das Snippet den Core von `cdn.upsur.ge` lädt. Ein Skript-Loader wie Cloudflare Rocket Loader oder Partytown hat die URL des Core verborgen, deshalb ist das SDK auf die API ausgewichen. Die Dateien funktionieren weiterhin, aber eine Content Security Policy, die für das CDN geschrieben ist, blockiert sie.
+
+Beheben Sie das auf eine dieser Arten:
+
+- Nehmen Sie alle Skript-Tags von Upsurge vom Loader aus: das Inline-Snippet, den Core und, falls Sie es verwenden, Smart Search. Fügen Sie für Rocket Loader jedem Tag `data-cfasync="false"` hinzu.
+- Legen Sie die Version des Core fest und setzen Sie `assetBaseUrl` auf denselben Versionsordner. Siehe [Version festlegen](/developers/sdk/installation#pin-a-version).
+- Erlauben Sie `https://api.upsur.ge` auch in `script-src`, `style-src` und `font-src`.
+
+## `401 Unauthorized` {#401-unauthorized}
+
+- Prüfen Sie, ob `siteId` die öffentliche ID ist, die auf der Seite „Websites“ steht.
+- Prüfen Sie, ob der genaue Host des Shops oder eine gültige Subdomain für diese Website registriert ist.
+- Sehen Sie sich `/api/v1/sdk/bootstrap` an. Wird diese Anfrage abgelehnt, stellt Upsurge kein Runtime-Token aus.
+
+## Der Browser meldet einen CORS-Fehler {#browser-reports-a-cors-failure}
+
+- Testen Sie genau von dem Ursprung aus, der für die Website registriert ist, einschließlich der Staging-Subdomain.
+- Prüfen Sie, ob die Anfrage an die erwartete Upsurge-Umgebung geht.
+- Wenn der registrierte Ursprung stimmt, bitten Sie den Administrator des Arbeitsbereichs oder der Plattform zu prüfen, ob die Umgebung ihn zulässt.
+
+## `400` oder ein teilweise erfolgreicher Status `207` {#400-or-a-partially-successful-207}
+
+Öffnen Sie die JSON-Antwort und sehen Sie sich die Validierungsdetails oder das Array `results` mit den einzelnen Ereignissen an.
+
+Häufige Ursachen sind:
+
+- `product_id` fehlt bei Produkt- und Warenkorbereignissen;
+- `transaction_id`, `total_amount`, `currency` oder die Produkte fehlen bei Käufen;
+- ein Ereignisname wird nicht unterstützt;
+- eigene Ereignisse haben keinen `event_name`;
+- ein Batch enthält mehr als 100 Ereignisse.
+
+## In den Analysen erscheinen keine Ereignisse {#no-events-appear-in-analytics}
+
+Wenn die Ereignisanfrage erfolgreich ist, Sie in den Analysen aber keine Ereignisse sehen:
+
+1. Rufen Sie `await window.upsurge.flush()` auf oder warten Sie das Standardintervall von 10 Sekunden ab.
+2. Wählen Sie einen Zeitraum, in den das Ereignis fällt.
+3. Prüfen Sie die Filter für Website und Datenquelle.
+4. Aktualisieren Sie die Seite nach einer kurzen Verarbeitungszeit.
+5. Suchen Sie in `results` nach `deduplicated: true`. Wiederholt gesendete Ereignisse können angenommen werden, ohne die Zahlen zu erhöhen.
+
+## Das Tracking ist absichtlich ausgeschaltet {#tracking-is-intentionally-disabled}
+
+Wenn `respectDoNotTrack` auf `true` steht, schaltet eine DNT-Einstellung im Browser das Tracking aus. Fingerprinting ist davon getrennt und bleibt ausgeschaltet, solange `enableFingerprinting` nicht ausdrücklich aktiviert ist.
+
+## Diagnoseprotokoll einschalten {#enable-diagnostic-logging}
+
+Initialisieren Sie das SDK vorübergehend mit `debug: true`:
+
+```js
+window.UpsurgeQueue.push([
+  'init',
+  {
+    siteId: 'site_replace_me',
+    debug: true,
+  },
+]);
+```
+
+Entfernen Sie das Debug-Protokoll nach der Prüfung wieder. Wenn die Installation weiterhin fehlschlägt, halten Sie Skript-URL, Anfrage-URL, HTTP-Status, Antworttext und Konsolenfehler fest, bevor Sie den Fall weitergeben.
