@@ -1,0 +1,243 @@
+---
+title: "Crear un chatbot con IA y añadir una persona"
+sidebarTitle: "Chatbots"
+description: "Cree un chatbot con IA, elija o cree una persona, pruebe su voz y compruebe respuestas reales en su tienda."
+keywords: ["chat con IA","chatbot","persona","voz","videollamadas","asistente de compras","segmentación"]
+icon: "message-square"
+"og:image": "/images/creating-chat-campaign/block_persona.png"
+---
+
+Cree un asistente de compras que ayude a los clientes a elegir una mochila de senderismo y responda preguntas sobre devoluciones. En este ejemplo, Northline Outdoors da a su asistente un rostro, un nombre y una voz creando una **persona** llamada Rowan. Siga los pasos con sus propios productos. También puede prescindir de la persona y usar solo el chat de texto.
+
+## Antes de empezar {#before-you-start}
+
+- Conecte su sitio web a Upsurge e instale la [integración de la tienda](/es/getting-started/connect-storefront). En Shopify, [active el app embed de Upsurge](/es/integrations/shopify) en el tema que va a probar, o [añada el código](/es/integrations/shopify-without-the-app) si no usa la app.
+- Compruebe que su catálogo y sus páginas de políticas estén al día. El ejemplo usa ambos para responder a los compradores.
+- **Persona** requiere un plan Scale o Enterprise activo y acceso a la función. Si la sección no aparece o muestra un mensaje sobre el plan, continúe con **Respuestas**. Puede añadir una persona más adelante.
+
+Las ilustraciones recrean el editor con datos de ejemplo. Seleccione una imagen para ampliarla.
+
+## Crear la campaña {#create-the-campaign}
+
+### 1. Elija su sitio web y cree un borrador {#1-choose-your-website-and-create-a-draft}
+
+Abra **Chatbot** y seleccione **Crear campaña**. En **Sitio web**, elija su tienda. Seleccione **Asesor de productos** en **Plantilla**, revise **Los clientes verán** y seleccione **Crear chatbot**. El borrador se abre en **Bienvenida**.
+
+![Pantalla de nuevo chatbot con Northline Outdoors y Asesor de productos seleccionados](/images/creating-chat-campaign/block_start.png)
+
+**Asesor de productos** ya incluye la búsqueda de productos, las recomendaciones, su catálogo y las páginas de su sitio. Si elige **Empezar desde cero**, tendrá que configurar usted esas mismas opciones y la regla de lanzamiento.
+
+### 2. Póngale nombre a su asistente y dé la bienvenida a los compradores {#2-name-your-assistant-and-welcome-shoppers}
+
+Use el lápiz junto al nombre de la campaña para cambiar el nombre del borrador a “Buscador de mochilas de senderismo”, o conserve “Asesor de productos”, como se muestra más abajo. En **Bienvenida**, escriba un **Saludo** que invite a dar una respuesta concreta.
+
+> ¿Cuál es su próxima ruta de senderismo? Puedo ayudarle a elegir una mochila.
+
+En **Respuestas sugeridas**, elija **Solo las suyas**. Seleccione **Añadir una respuesta** para cada atajo, como “Buscar una mochila de día” y “¿Cuál es su política de devoluciones?”. Los compradores pueden tocar cualquiera de ellos para enviarlo como primer mensaje.
+
+### Añada una persona (opcional) {#add-a-persona-optional}
+
+Abra **Persona** y active **Usar una persona** si está desactivado. Es posible que la plantilla ya haya seleccionado a **Maya**. En **Elija una persona**, seleccione una predefinida para la configuración más rápida, reutilice una suya o elija **Describa la suya** para crear a Rowan.
+
+![Sección Persona con Usar una persona activado, retratos predefinidos y Describa la suya](/images/creating-chat-campaign/block_persona.png)
+
+**Para crear a Rowan**, siga estos pasos en **Nueva persona**.
+
+![Cuadro de diálogo Nueva persona antes de generar, con la descripción del guía de senderismo y el botón Generar caras](/images/creating-chat-campaign/block_custom.png)
+
+1. En **Describa su persona**, escriba “Un guía de senderismo simpático, con forro polar verde, que habla con calma y da consejos prácticos”.
+2. Seleccione **Generar caras** y elija uno de los cuatro retratos. Cada generación consume cuatro imágenes de su asignación mensual, también al usar **Inténtalo de nuevo**.
+3. En **Nombre**, escriba “Rowan”; escuche las muestras de **Voz** y elija una. En **Personalidad**, pruebe con “Hable como un guía de senderismo paciente. Explique con palabras sencillas los términos de equipamiento poco conocidos”.
+4. Seleccione **Guardar persona**. Upsurge añade a Rowan al selector y elige la nueva persona para este borrador. Puede seguir configurando el chat de texto mientras Upsurge prepara el avatar de vídeo.
+
+Antes de editar a Rowan, compruebe a qué chatbots afectará.
+
+| Qué quiere cambiar | Dónde se cambia | Quién ve el cambio |
+| --- | --- | --- |
+| El nombre, la voz o la forma de hablar de Rowan | **Nombre que ven los clientes**, **Voz** o **Cómo habla Rowan**, y después **Guardar persona** | Todos los chatbots que usan a Rowan. Las personas predefinidas son de solo lectura. |
+| Cómo ayuda Rowan a los compradores a elegir mochila | **Instrucciones para este chatbot** | Solo esta campaña. Use **Guardar borrador** para conservar estas instrucciones y la persona seleccionada. |
+
+En **Instrucciones para este chatbot**, pruebe con “Pregunte cuánto dura la ruta antes de sugerir una mochila. Compare dos opciones como máximo y explique por qué cada una es adecuada para la salida”.
+
+El saludo que usted escribe tiene prioridad sobre la presentación automática. En una página de producto, en el carrito o después de un pedido reciente, los compradores ven un saludo sobre eso en lugar de cualquiera de los dos. Para usar siempre el suyo, desactive **Saludar a los clientes según lo que hacen** en **Bienvenida**. Para presentar a Rowan por su nombre, vuelva a **Bienvenida** y cambie el saludo por “Hola, soy Rowan, su guía de senderismo con IA. ¿Cuál es su próxima ruta?”. Actualícelo si cambia de persona.
+
+**Para las llamadas**, deje vacío **Texto del botón de llamada** para mostrar “Hablar con Rowan” o escriba hasta 40 caracteres. **Llamada más larga** admite de 1 a 30 minutos enteros y, si se deja vacío, usa 15. Consulte **Créditos de persona** para ver la asignación mensual. Los compradores pueden seguir escribiendo cuando las llamadas no están disponibles.
+
+### 3. Dé al asistente información útil {#3-give-the-assistant-useful-knowledge}
+
+En **Respuestas**, dentro de **Lo que sabe**, marque **Las páginas de su sitio** y **Su catálogo de productos**. Use **Elegir páginas** para limitar las páginas que lee el chatbot. Incluya su política de devoluciones para que la segunda respuesta sugerida tenga una contestación fiable.
+
+Escriba una ruta por línea. Deje vacío **Leer solo estas páginas** para permitir todo el sitio y use **No leer nunca estas páginas** para las exclusiones. Espere a que terminen de procesarse sus fuentes antes de evaluar las respuestas.
+
+### 4. Mantenga un estilo de respuesta sencillo {#4-keep-the-answer-style-simple}
+
+En **Respuestas**, elija **Amable y conciso** en **tono** y **equilibrado** en **Extensión de las respuestas**. En **Instrucciones adicionales**, pruebe con “Use los precios del catálogo. Si falta una talla, pregunte al comprador qué talla necesita”. Si omitió la persona, añada “Pregunte cuánto dura la ruta antes de sugerir una mochila. Compare dos opciones como máximo”.
+
+En **Cuando no sabe la respuesta**, indique un siguiente paso útil, como “No tengo ese dato. Póngase en contacto con nuestro equipo desde la página de contacto de la tienda”.
+
+### 5. Active solo las acciones que pueda atender {#5-turn-on-only-the-actions-you-can-support}
+
+En **Acciones**, mantenga activadas **Buscar productos** y **Recomendar productos**. Deje desactivadas **Consultar pedidos**, **Ofrecer descuentos** y **Pasar a su equipo** en este ejemplo. La consulta de pedidos necesita la personalización, los descuentos necesitan ofertas y límites válidos, y el traspaso necesita un destino para su equipo.
+
+### 6. Revise los datos del cliente y la apariencia {#6-check-customer-data-and-appearance}
+
+El buscador de mochilas funciona con **Personalizar para clientes identificados** desactivado en **Datos del cliente**. Una persona da identidad al asistente. La personalización controla qué datos del cliente puede usar.
+
+En **Apariencia**, elija **Botón con texto**, escriba “Buscar mochila” en **Etiqueta** y elija una **Posición** que no tape el botón del carrito. Con una persona, el botón del chat en escritorio muestra el retrato, el distintivo de IA y el texto. En un teléfono, solo verá el retrato y el distintivo de IA.
+
+### 7. Empiece con una regla de lanzamiento sencilla {#7-start-with-a-simple-launch-rule}
+
+En **Activadores y segmentación**, mantenga el activador **Tiempo en la página** de la plantilla en ocho segundos. Deje desactivado **Abrir el chat cuando aparezca** para que los compradores lo abran cuando quieran. Compruebe que la página y el dispositivo que va a probar coinciden con su segmentación.
+
+Si añade más activadores, con **CUALQUIER disparador (O)** basta con que se cumpla uno. **TODOS los desencadenantes (Y)** espera a que se cumplan todas las condiciones.
+
+### 8. Revise la vista previa y guarde el borrador {#8-review-the-preview-and-save-your-draft}
+
+En **Apariencia**, compare **Cerrado** y **Abierto** en **Escritorio** y **Teléfono**. En una pantalla estrecha, seleccione **Avance**. Compruebe el botón del chat, el nombre, el saludo y los dos atajos. En **Bienvenida**, compare **Nuevo visitante**, **Cliente que regresa** y **En el carrito**. La conversación de muestra enseña el diseño. Las respuestas de texto reales las probará en una tienda conectada.
+
+Seleccione **Guardar borrador**. Así se guarda la campaña sin publicarla.
+
+**Para escuchar a Rowan antes de publicar**, abra **Persona** y seleccione **Llamada de prueba** cuando el avatar esté listo. Permita el acceso al micrófono, pida una mochila de día y seleccione **Finalizar la llamada de prueba** cuando termine. Una llamada de prueba usa el nombre, la voz y la personalidad guardados de la persona, además de la configuración actual del chatbot, incluidas las instrucciones sin guardar. Use primero **Guardar persona** si cambió la voz. Dispone de hasta 10 llamadas de prueba al día en toda la tienda, que no consumen los créditos mensuales de persona.
+
+**Pruebe a enviar una foto durante una llamada.** Guarde el chatbot con **Ver fotos** activado. Cuando la llamada se conecte, abra **Charla** si el vídeo ocupa toda la pantalla. Seleccione **Añadir una foto**, elija una imagen, escriba una pregunta si lo desea y seleccione **Enviar**. Por ejemplo, muestre a Rowan una chaqueta y pregúntele qué mochila de día combina con ella. Rowan responde en voz alta. Puede quitar la imagen antes de enviarla.
+
+La llamada de prueba procesa la imagen sin guardarla en su tienda. La vista previa se borra al colgar. En un chat real de la tienda, la imagen permanece en la conversación según la política habitual de 30 días para las fotos. Ninguna de las dos llamadas activa una cámara en directo.
+
+### 9. Publique y pruebe respuestas reales {#9-publish-then-test-real-answers}
+
+Use una tienda de pruebas conectada si necesita hacer una prueba privada. Seleccione **Publicar** para que el chatbot esté disponible para los visitantes que coincidan. En escritorio, seleccione **Abrir en su sitio** o visite la tienda directamente. Use una sesión con consentimiento de personalización y de marketing, abra una página de producto que coincida y espere ocho segundos.
+
+| Pruebe esto como comprador | Qué comprobar |
+| --- | --- |
+| “Necesito una mochila”. | El asistente pregunta cuánto dura la ruta antes de sugerir productos. |
+| “Es una excursión de un día. ¿Qué me recomienda?” | Compare hasta dos sugerencias con su catálogo. Revise los enlaces, los precios y los datos de los productos. |
+| “¿Cuál es su política de devoluciones?” | La respuesta coincide con la política publicada, incluidas las excepciones. |
+| “¿Puede garantizar buen tiempo el sábado?” | El asistente no promete nada sobre el tiempo y ofrece ayuda pertinente. |
+| Si las llamadas están disponibles, seleccione **Hablar con Rowan** y después finalice la llamada. | Compruebe la voz y que puede continuar escribiendo. Las llamadas en la tienda consumen créditos de persona. |
+
+Repita la comprobación del botón del chat en un teléfono y, si definió filtros de página, en una página excluida. Para actualizar un chatbot publicado, elija **Guardar cambios**. Use **Pausa** para detenerlo y **Reanudar** para que vuelva a estar disponible.
+
+## Mensaje de bienvenida y respuestas sugeridas {#welcome-message-and-suggested-replies}
+
+La bienvenida es lo que ve un comprador al abrir el chat. Upsurge la redacta a partir de su configuración en ese momento, en el idioma de la página de la tienda (inglés, español, francés o alemán), sin recurrir al modelo de IA.
+
+- **Saludo:** su frase de apertura.
+- **Saludo para clientes recurrentes** (opcional): se muestra en lugar del saludo a los clientes que su tienda ha identificado. Déjelo vacío para saludar a todos de la misma manera. Su botón **Insertar el nombre** añade `{{ profile.first_name | there }}`: los clientes identificados que cumplen los requisitos ven su nombre, y los demás ven la palabra que sigue a la barra (`there`), que usted puede cambiar.
+- **Saludar a los clientes según lo que hacen:** un saludo que ocupa el lugar de los dos anteriores, de modo que los clientes siempre ven uno solo. Trata sobre el producto en una página de producto (“¡Hola! ¿Te interesa Ethiopia Guji? Pregúntame lo que quieras sobre este producto, el envío o las devoluciones.”), sobre los artículos del carrito en las páginas del carrito y de pago, o sobre un pedido reciente de un cliente identificado cuando el chatbot puede consultar pedidos. Desactívelo para usar siempre su propio saludo.
+- **Respuestas sugeridas:** hasta cuatro botones debajo de la bienvenida. Al tocar un botón, su texto se envía como mensaje del comprador.
+  - **Automáticas y suyas:** Upsurge elige respuestas para la página (por ejemplo, “Háblame de…”, “Envíos y devoluciones” o “¿Dónde está mi pedido?”) y añade hasta dos de las suyas.
+  - **Solo las suyas:** solo sus respuestas.
+  - **Apagado:** sin botones.
+  - Añada hasta seis respuestas propias; cada una se muestra en todas las páginas o solo en los tipos de página que usted elija (inicio, producto, colección, carrito, búsqueda, otras).
+  - Las respuestas solo ofrecen lo que el chatbot puede hacer: “Contactar con el equipo” aparece solo cuando hay un traspaso configurado; las respuestas de ofertas, solo cuando los descuentos están activados y usted tiene una oferta; y las de productos, solo con la búsqueda de productos.
+
+Se saluda a un comprador por su nombre solo cuando se cumple todo lo siguiente:
+- su tienda identifica al cliente con sesión iniciada mediante un [token de perfil](/developers/sdk/identity-and-privacy#signed-in-customers);
+- el cliente ha dado su consentimiento;
+- **Personalizar para clientes identificados** y **nombre** están activados en **Datos del cliente**.
+
+Los demás ven la palabra alternativa. Las tiendas con un SDK anterior muestran su saludo con la palabra alternativa y sin botones.
+
+El SDK obtiene el producto de la página a partir de una URL de producto de Shopify o WooCommerce, de `<meta name="upsurge:product">` o de un elemento con el atributo `data-product-id`. Consulte [Qué lee el widget de chat en la página](/developers/sdk/configuration#what-the-chat-widget-reads-from-the-page) si sus páginas de producto lo necesitan.
+
+Las tarjetas de producto se pueden mostrar como cuadrícula apilada o como carrusel horizontal. Cada tarjeta tiene un botón. En **Apariencia**, **Botón de la tarjeta** permite elegir entre Añadir al carrito y Ver producto para los productos que se pueden añadir al carrito; todas las demás tarjetas muestran Ver producto. El sistema usa los metadatos de disponibilidad del catálogo: `stock` es el dato que prevalece cuando existe, y `quantity` se usa solo como alternativa. En los productos de Shopify, el chatbot solo sabe si un producto está en stock, no cuántas unidades quedan, así que nunca afirma una cantidad restante.
+
+## Conocimiento e instrucciones {#knowledge-and-prompts}
+
+El editor **Respuestas** actual le permite activar **Las páginas de su sitio** y **Su catálogo de productos**. El sistema de conocimiento también admite documentos subidos, pero este editor no incluye un control para subirlos. La ingesta es asíncrona. Espere a que las fuentes estén listas antes de evaluar las respuestas. Pruebe la recuperación con preguntas que deban citar la fuente y con preguntas parecidas para las que no se deba inventar una respuesta.
+
+Los valores predeterminados de IA de la plataforma pueden definir el modelo, los intentos de generación, el límite de turnos con herramientas, el límite de recuperación y el umbral de similitud. Los límites de seguridad y los ajustes de conocimiento de la campaña tienen prioridad cuando están configurados.
+
+El estado de la conversación se guarda por sesión de chatbot. El sistema renueva en cada turno el preámbulo oculto de las instrucciones y conserva el resto del historial anterior.
+
+## Segmentación y activadores de lanzamiento {#targeting-and-launch-triggers}
+
+Los chatbots admiten el mismo modelo de segmentación que las superposiciones: audiencia guardada, página, dispositivo, ubicación, intención y lógica TODOS/CUALQUIER, incluida la coincidencia aproximada por ubicación y su atribución (consulte [Overlays](/es/overlays)). Una regla **incluir** de intención o de audiencia guardada muestra el chatbot solo a los visitantes que ya están en esa audiencia: los visitantes nuevos no lo ven hasta que Upsurge tenga historial suyo. **Activadores y segmentación** lo indica mientras haya una regla así y ofrece **Quitar todas las reglas de audiencia**. Cuando la estimación del alcance no encuentra a nadie en las audiencias, o una regla de audiencia contiene solo segmentos que Upsurge no calcula, el editor pregunta antes de publicar, guardar un chatbot publicado o reanudarlo, y lo mismo hace **Reanudar** en la lista de chatbots (consulte [Las reglas de audiencia dejan fuera a los visitantes nuevos](/es/overlays#audience-rules-keep-out-new-visitors)). El contexto geográfico se determina en el servidor y se vincula a un token de segmentación de corta duración. Los endpoints de mensajes y de sesión verifican el token de ejecución, el origen, el ámbito de campaña y sitio, el token de segmentación y el contexto geográfico.
+
+Los activadores de lanzamiento son los de las superposiciones (**Inmediato**, **Tiempo en la página**, **Profundidad de desplazamiento**, **Intención de salida**, **Inactividad**, **Conteo de páginas**, **Clic en elemento**) y, además, **Coincidencia de URL**, cuyos patrones de ruta funcionan como las reglas de página (`*` para una parte de la ruta, `**` para cualquier número). La coincidencia de los activadores puede ser **CUALQUIER** o **TODOS**. **Intención de salida** necesita un ratón, así que los visitantes con teléfono o tableta nunca la activan; el editor avisa cuando es el único activador, o es obligatorio con TODOS, sin una regla de dispositivo que excluya ambos. La plantilla **Cierre con descuento** combina Intención de salida con un activador Tiempo en la página de 45 segundos y la opción CUALQUIER, para que el chatbot se muestre también en teléfonos. **Clic en elemento** funciona igual que en las superposiciones: cuentan todos los elementos que coinciden, un selector que su navegador rechace no se puede guardar ni publicar, y si se guardó uno antes de que existiera esta comprobación, se omite. Un conjunto imposible de activadores de URL con TODOS se rechaza al validar la campaña.
+
+## Qué chatbot se muestra {#which-chatbot-shows}
+
+Solo se muestra un chatbot por página. El primero que se activa permanece en la página, aunque otro se active después.
+
+Si varios chatbots están listos a la vez, se muestra el de mayor **Prioridad**. Defina un número entero de 0 a 1000 en **Activadores y segmentación**. Por ejemplo, asigne 20 a su asistente para completar el pedido y 10 a su asistente general, para que aparezca el primero cuando ambos coincidan al cargar la página.
+
+La prioridad predeterminada es 0, también en las campañas existentes. Si las prioridades son iguales, gana el ID de campaña más bajo. El editor muestra qué chatbot ganaría si todos estuvieran listos a la vez. Ordene la columna **Prioridad** en la página Chatbot para comparar campañas.
+
+## Antes de que los visitantes puedan verlo {#before-visitors-can-see-it}
+
+- **Consentimiento.** Solo ven un chatbot los visitantes que permitieron las cookies de personalización y de marketing. El consentimiento se exige de forma predeterminada en la UE, el Reino Unido, California y cualquier lugar donde no se pueda ubicar al visitante, así que allí no lo verán quienes rechacen o ignoren el aviso de cookies. El editor lo indica en una nota.
+- **Visitantes sin ubicación.** Una regla que incluye ubicaciones oculta el chatbot a los visitantes que Upsurge no puede ubicar; una regla que excluye ubicaciones sí se lo muestra. Si más tarde se ubica a uno de esos visitantes en un lugar excluido, es posible que se rechacen los mensajes del chat.
+- **Cambios de página.** Cuando un visitante pasa de una página a otra sin una recarga completa, Upsurge vuelve a comprobar las reglas de página en la tienda. Un chatbot que ya está en pantalla permanece.
+- **Dispositivos.** El dispositivo se detecta cuando se carga el chatbot. Los mensajes del chat no se vuelven a comprobar con ese dato.
+
+## Respuestas estructuradas {#structured-responses}
+
+El sistema puede devolver componentes deterministas:
+
+- recomendaciones de productos obtenidas de resultados fiables de la herramienta de productos;
+- formularios de preguntas concretas creados mediante generación estructurada;
+- estados de ofertas de descuento obtenidos de resultados reales de la herramienta de descuentos.
+
+## Herramientas y descuentos {#tools-and-discounts}
+
+Las herramientas de lectura permiten al asistente consultar productos, recomendaciones, el contexto de la campaña, las políticas de la tienda, el perfil y los pedidos del comprador (con consentimiento) y el estado del carrito. Las herramientas de acción son, entre otras, **Create Coupon Code**, **Apply Discount Action**, **Create Support Escalation**, **Emit Workflow Event**, **Send Webhook Handoff** y **Send Email Handoff**.
+
+En **Acciones → Ofrecer descuentos**, los códigos de oferta proceden de dos fuentes:
+
+- **Códigos que añade aquí**, cada uno con el tipo de oferta y su porcentaje o importe;
+- hasta 20 [cupones importados de la tienda](/integrations/store-coupons), que se vuelven a comprobar en cada mensaje.
+
+Defina **Descuento máximo** y **Consultar a un compañero por encima de**, ambos como porcentajes, para que las ofertas respeten su política. Para activar los cupones o los descuentos se necesita al menos una oferta.
+
+**Create Coupon Code** siempre entrega uno de esos códigos existentes; Upsurge nunca crea ni modifica descuentos en su tienda. **Apply Discount Action** no puede aplicar un descuento automáticamente en sitios de Shopify o WooCommerce; la herramienta indica que el conector no es compatible. En sitios instalados con una etiqueta manual, funciona como **Create Coupon Code** y entrega un código existente.
+
+Las respuestas a las preguntas se devuelven por el endpoint normal de mensajes. Los componentes de productos y descuentos nunca se aceptan directamente de contenido redactado por el modelo.
+
+## Personalización y traspaso {#personalization-and-handoff}
+
+Cuando **Personalizar para clientes identificados** está activado en la campaña y el SDK proporciona un ID de usuario o de dispositivo identificado, el sistema puede leer los campos con consentimiento que se permiten para el chatbot, junto con los intereses del comprador y, en el caso de clientes con sesión iniciada, su historial de pedidos. Si está desactivado, el asistente no usa ninguno de estos datos del cliente. El contexto oculto puede servir para tener en cuenta preferencias pertinentes, pero se elimina antes de guardar la transcripción; el nombre del cliente se usa solo según las reglas de [Mensaje de bienvenida y respuestas sugeridas](#welcome-message-and-suggested-replies). La configuración pública nunca expone valores del perfil. En las transcripciones siempre se ocultan los datos personales, como correos electrónicos, números de teléfono y números de tarjeta.
+
+El traspaso puede ir a su [Bandeja de entrada de soporte](/es/support-inbox), a un **Flujo de trabajo**, a un **gancho web** o a **Correo electrónico**. Un traspaso a un flujo de trabajo ejecuta un flujo publicado mediante su activador de campaña.
+- **Bandeja de entrada de soporte:** en **Pasar a su equipo**, seleccione **Su equipo responde en este chat (Bandeja de entrada de soporte)** e introduzca la **URL de la política de privacidad** (`https://`, obligatoria mientras esté activado). Su equipo responde en el chat del comprador, y el chat enlaza la política de privacidad junto al campo de correo opcional para recibir respuestas.
+- **Cuándo se envía:** los traspasos se envían después de que el comprador reciba su respuesta, así que un destino lento nunca retrasa el chat. Cada destino recibe como máximo un traspaso por conversación en un período de 10 minutos, sea cual sea la forma en que el comprador formule la petición. Un traspaso que Upsurge envía por su cuenta, por ejemplo cuando una petición de descuento supera sus límites, no consume la petición del propio comprador de hablar con su equipo.
+- **URL de webhook:** deben ser direcciones `https` públicas. Se rechazan las direcciones privadas y locales, y las redirecciones.
+- **Tiempos de espera:** cada entrega espera 5 segundos como máximo y se registra como enviada o fallida.
+
+Compruebe el destino, el contenido enviado, el consentimiento y la respuesta ante errores en un entorno de pruebas antes de activar la campaña.
+
+## Experimentos {#experiments}
+
+Compare campañas de chatbot completas con la actual mediante [Experimentos](/experiments). Cada variante es una campaña de chatbot completa; el control es la campaña de origen.
+
+## Lista de comprobación antes de publicar {#release-checklist}
+
+- Haga preguntas sobre el catálogo y las políticas que el chatbot deba saber responder.
+- Haga una pregunta fuera de su ámbito y verifique la respuesta de seguridad.
+- Pruebe la falta de información, los productos no disponibles, los fallos de herramientas y un historial de conversación largo.
+- Verifique los formularios de preguntas, el diseño de los productos, los estados de los descuentos y el funcionamiento en móvil.
+- Compruebe la bienvenida y las respuestas sugeridas con **Ver como** y, después, en una página de producto, en el carrito y como cliente con sesión iniciada.
+- Confirme la segmentación por ubicación, página y dispositivo con una sesión limpia.
+- Verifique que los eventos de traspaso y de descuento solo se generan con resultados reales.
+
+## Medir {#measure}
+
+La lista Chatbot tiene una columna **No se mostró** con los últimos 30 días. Cuenta las veces que un chatbot estaba listo mientras otro ya se mostraba en la página, como máximo una vez por sesión de visitante. Muestra 0 cuando nunca ocurrió y un guion cuando la analítica no puede responder. Los recuentos empiezan el día en que se lanzó esta función. Un chatbot con un recuento alto pierde una y otra vez frente a otro; ponga el otro en pausa o ajuste las reglas para que no se solapen (consulte [Qué chatbot se muestra](#which-chatbot-shows)).
+
+Haga un seguimiento de las aperturas, los mensajes, las variantes de instrucciones, las respuestas mostradas, las llamadas a herramientas y sus éxitos y fallos, las solicitudes de traspaso, los objetivos y los descuentos entregados. El sistema también guarda el modelo, el ID, la variante y la versión de las instrucciones, el número de recuperaciones, el resultado y el estado del traspaso para un análisis controlado.
+
+## Solución de problemas {#troubleshooting}
+
+- **¿No puede guardar o publicar?** Corrija los campos marcados. Compruebe el sitio web, el nombre de la campaña y el saludo. Incluya al menos una fuente de información, una acción y un activador. Si se eliminó la persona seleccionada, elija otra o desactive **Usar una persona**.
+- **¿No aparece el botón del chat?** Revise el estado de la campaña, la instalación en la tienda, las dos categorías de consentimiento, la segmentación y el retraso del activador. Un borrador es privado. Una regla de audiencia oculta el chatbot a los visitantes nuevos hasta que Upsurge tenga historial suyo, así que es posible que una sesión nueva suya no lo vea al principio.
+- **¿El texto funciona, pero las llamadas no?** Revise el estado del avatar y **Créditos de persona**. Si falló su propio avatar, seleccione **Reintentar**. Si falló uno predefinido, elija otra persona. Compruebe el acceso del navegador al micrófono si una llamada no se conecta.
+- **¿La voz o el nombre no son correctos?** Guarde la persona y, después, compruebe cuál está seleccionada en la campaña y el saludo escrito. Guarde la campaña por separado.
+- **¿Las respuestas son poco útiles?** Compruebe que el catálogo y las páginas de políticas estén listos y que sus reglas de página permitan la fuente correspondiente. Repita la pregunta en la tienda.
+- **¿Hay un conflicto al guardar?** Copie sus cambios antes de cargar la versión más reciente y vuelva a aplicarlos.
+
+Para el diagnóstico técnico:
+
+- **El widget no aparece:** revise `/chatbots/config`, el estado de la campaña, el token de segmentación, el activador y la solicitud del paquete de carga diferida.
+- **Mensaje rechazado:** verifique el token de ejecución, el origen, el token de segmentación, la sesión y el ámbito de campaña y sitio.
+- **Respuestas poco útiles:** revise si las fuentes están listas, el umbral de recuperación, el ámbito de las instrucciones, las citas y la disponibilidad de los productos.
+- **No hay traspaso:** confirme que el destino del traspaso está configurado y, en el caso de los flujos de trabajo, que el flujo está publicado.

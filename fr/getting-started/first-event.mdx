@@ -1,0 +1,106 @@
+---
+title: "Envoyer et vérifier le premier événement"
+sidebarTitle: "Premier événement"
+description: "Envoyez un événement depuis la boutique, puis vérifiez sa transmission par le navigateur et son arrivée dans Analyse."
+---
+
+L’initialisation place automatiquement un événement `page_view` dans la file d’attente. Envoyez une consultation de produit comme premier événement e-commerce explicite, puis videz la file d’attente pour ne pas attendre l’intervalle par défaut.
+
+## Envoyer une consultation de produit {#send-a-product-view}
+
+<Tabs>
+  <Tab title="Le SDK est chargé">
+
+Exécutez ce code une fois que `window.upsurge.isInitialized()` renvoie `true` :
+
+```js
+window.upsurge.trackProductView({
+  product_id: 'SKU-TRAIL-123',
+  product_name: 'Trail Runner',
+  product_category: 'Shoes',
+  product_price: 129.0,
+  currency: 'USD',
+});
+
+await window.upsurge.flush();
+```
+
+  </Tab>
+  <Tab title="Le script est en cours de chargement">
+
+Placez les deux appels dans la file d’attente, dans l’ordre. Le SDK les rejoue après l’initialisation :
+
+```js
+window.UpsurgeQueue = window.UpsurgeQueue || [];
+window.UpsurgeQueue.push([
+  'trackProductView',
+  {
+    product_id: 'SKU-TRAIL-123',
+    product_name: 'Trail Runner',
+    product_category: 'Shoes',
+    product_price: 129.0,
+    currency: 'USD',
+  },
+]);
+window.UpsurgeQueue.push(['flush']);
+```
+
+  </Tab>
+</Tabs>
+
+Utilisez des identifiants de catalogue stables. Les champs monétaires sont des valeurs numériques dans la devise indiquée ; gardez la même représentation dans toute votre intégration.
+
+## Vérifier la réponse du réseau {#verify-the-network-response}
+
+1. Ouvrez les outils de développement du navigateur et sélectionnez **Réseau**.
+2. Filtrez sur `events/batch`.
+3. Vérifiez que l’URL de la requête utilise votre origine Upsurge, et non celle de la boutique.
+4. Vérifiez que le SDK s’initialise d’abord avec `site_id`, puis envoie le lot avec `Authorization: Bearer <runtime_token>` et sans clé API.
+5. Examinez la réponse.
+
+Un lot entièrement accepté renvoie `201` et un corps de cette forme :
+
+```json
+{
+  "success": true,
+  "data": {
+    "processed": 2,
+    "succeeded": 2,
+    "failed": 0,
+    "results": [
+      {
+        "event_id": "evt_example_1",
+        "timestamp": "2026-07-11T20:00:00.000Z",
+        "success": true
+      },
+      {
+        "event_id": "evt_example_2",
+        "timestamp": "2026-07-11T20:00:00.010Z",
+        "success": true
+      }
+    ]
+  }
+}
+```
+
+`207` signifie que la requête a été acceptée, mais qu’au moins un événement a échoué. Lisez chaque élément de `results` avant de considérer que le lot a réussi.
+
+## Vérifier dans Analyse {#verify-analytics}
+
+1. Ouvrez **Tableau de bord → Analyse**.
+2. Choisissez une plage de dates qui inclut aujourd’hui.
+3. Sélectionnez le site connecté, ou laissez le filtre sur tous les sites.
+4. Sélectionnez la source de données first-party.
+5. Actualisez la page une fois la requête d’ingestion réussie.
+
+Les totaux d’événements et la chronologie de l’activité doivent inclure la nouvelle activité. Selon le déploiement d’Analyse, l’agrégation peut prendre un court moment après la réponse d’ingestion.
+
+## Liste de contrôle {#completion-checklist}
+
+- Le script principal renvoie `200`.
+- `window.upsurge.isInitialized()` renvoie `true`.
+- La requête du lot cible l’origine Upsurge.
+- Le lot ne signale aucun événement en échec.
+- Analyse affiche de l’activité pour le bon site et la bonne plage de dates.
+
+Ensuite, mettez en place l’[ensemble des événements e-commerce](/developers/sdk/event-tracking), ou créez votre première [superposition](/fr/overlays) ou votre premier [chatbot](/fr/chatbots).

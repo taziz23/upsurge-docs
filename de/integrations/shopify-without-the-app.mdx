@@ -1,0 +1,241 @@
+---
+title: "Shopify ohne die App verbinden"
+sidebarTitle: "Shopify ohne die App"
+description: "Fügen Sie ein Stück Code in Ihr Shopify-Theme ein und nutzen Sie Empfehlungen, Popups, Chatbots und „In den Warenkorb legen“, ohne eine App zu installieren."
+keywords: ["Shopify","Shopify Manual Tag","Skript","theme.liquid","Google Tag Manager","Cookie-Banner","in den Warenkorb legen","Empfehlungen"]
+---
+
+Sie können Upsurge in einem Shopify-Shop nutzen, ohne eine App zu installieren. Dazu fügen Sie ein kurzes Skript in Ihr Theme ein, das in Upsurge **der Code** heißt. Diese Art der Verbindung heißt in Upsurge **Shopify Manual Tag**.
+
+## Die App oder der Code {#the-app-or-the-code}
+
+| | Upsurge App | Der Code |
+| --- | --- | --- |
+| Einrichtung | Sie installieren die App, verknüpfen sie und schalten sie in Ihrem Theme ein. | Sie fügen den Code einmal ein, legen Webhooks an und laden Ihre Produkte hoch. |
+| Popups und Chatbots | Ja | Ja |
+| Empfeh&shy;lungen auf einer Seite | Blöcke, die Sie im Theme-Editor von Shopify platzieren | Eine Seite und eine Stelle, die Sie in Upsurge auswählen |
+| In den Warenkorb legen | Ja | Ja |
+| Produkte | Die App sendet sie. | Der Produktexport von Shopify und [Ihre eigenen Webhooks](/de/integrations/shopify-products) |
+| Bestellungen | Die App sendet sie. | [Ihre eigenen Webhooks](/de/integrations/shopify-orders) |
+| Rabatte auf Pakete | Ja | Nein, Pakete werden zu normalen Preisen verkauft |
+| Rabattcodes, Kunden und Kundensegmente aus Shopify | Können importiert werden | Nein |
+| Kunden, die in Ihrem Shop angemeldet sind | Werden erkannt | Werden nicht erkannt |
+| Abrechnung | Über Shopify | Direkt mit Upsurge |
+
+- **Wählen Sie die App,** wenn Sie Paketrabatte oder die Kundendaten von Shopify in Upsurge möchten.
+- **Wählen Sie den Code,** wenn Sie keine App installieren möchten oder wenn Ihr Upsurge-Konto die App nicht nutzen kann. Ein Konto, das Upsurge direkt bezahlt oder mehrere Websites hat, [kann die App nicht verknüpfen](/de/integrations/shopify-orders#move-to-the-upsurge-app).
+
+Sie können [später zur App wechseln](#move-to-the-upsurge-app). Upsurge bietet **Shopify Manual Tag** nicht an, wenn Ihr Konto mit der App verknüpft ist oder wenn Sie sich über die App registriert haben.
+
+## Code einfügen {#add-the-code}
+
+<Steps>
+  <Step title="Shopify Manual Tag auswählen">
+    Öffnen Sie in Upsurge **Dashboard → Websites** und klicken Sie auf **Site hinzufügen**. Geben Sie unter **Website-URL** die Adresse ein, unter der Kunden Ihren Shop besuchen, so wie der Browser sie anzeigt. Wählen Sie unter **Integrationsplattform** die Option **Shopify Manual Tag**. Wenn Sie gerade ein neues Konto einrichten, treffen Sie dieselbe Wahl im letzten Schritt der Einrichtung.
+
+    Ist Ihr Shop schon als Shopify-Website in Upsurge? Öffnen Sie **Website bearbeiten** über das Menü der Website, wählen Sie unter **Verbindung mit Shopify** die Option **Shopify Manual Tag** und klicken Sie auf **Änderungen speichern**.
+
+    `yourstore.com` gilt auch für Adressen wie `www.yourstore.com` und `de.yourstore.com`. `www.yourstore.com` gilt dagegen nur für sich selbst. Eine andere Domain wie `yourstore.de` ist nicht eingeschlossen.
+  </Step>
+  <Step title="Code kopieren">
+    Upsurge zeigt den Code an, sobald Sie die Website hinzugefügt oder die Einrichtung abgeschlossen haben. Klicken Sie auf **Code kopieren**.
+
+    Später finden Sie ihn auf der Seite „Websites“ in der Karte **Code in Ihr Theme einfügen**. Bei mehreren Websites steht in ihrem Titel auch der Name der Website: **Code in das Theme von … einfügen**. Sobald Upsurge den Code gesehen hat, ist die Karte zugeklappt. Klappen Sie sie auf, um den Code noch einmal zu kopieren.
+  </Step>
+  <Step title="Code in Ihr Theme einfügen">
+    Öffnen Sie in Shopify **Onlineshop > Themes** (Online Store > Themes). Öffnen Sie das Menü des Themes, das Ihr Shop gerade verwendet, klicken Sie auf **Code bearbeiten** (Edit code) und öffnen Sie die Datei **theme.liquid**. Fügen Sie den Code direkt vor `</body>` ein, kurz vor dem Ende der Datei, und speichern Sie.
+
+    Wenn Sie noch nie ein Theme bearbeitet haben, duplizieren Sie es vorher. Dann haben Sie eine Kopie, zu der Sie zurückkehren können.
+  </Step>
+</Steps>
+
+Prüfen Sie danach, [ob der Code funktioniert](#see-that-it-works).
+
+### Mit Google Tag Manager {#with-google-tag-manager}
+
+Wenn Google Tag Manager schon in Ihrem Theme ist, können Sie den Code stattdessen dort einfügen:
+
+1. Öffnen Sie **Tags**, klicken Sie auf **Neu**, dann auf **Tag-Konfiguration** (Tag Configuration), und wählen Sie **Benutzerdefiniertes HTML** (Custom HTML).
+2. Fügen Sie den ganzen Code aus der Karte ein.
+3. Wählen Sie einen Trigger, der auf allen Seiten ausgelöst wird.
+4. Speichern Sie das Tag und veröffentlichen Sie Ihren Container.
+
+Das Tag braucht keine eigene Zustimmungsregel, denn der Code richtet sich von selbst nach Ihrem Cookie-Banner.
+
+<Warning>
+Das funktioniert nicht, wenn Sie Google Tag Manager als benutzerdefiniertes Pixel zu Shopify hinzugefügt haben. Shopify hält benutzerdefinierte Pixel von den Seiten Ihres Shops getrennt. Fügen Sie den Code stattdessen in Ihr Theme ein.
+</Warning>
+
+Fügen Sie den Code nur an einer Stelle ein, im Theme oder in einem Tag-Manager. Ist er an beiden Stellen, wird nichts doppelt gezählt, weil nur der erste läuft. Aber einer genügt und lässt sich leichter entfernen.
+
+## Prüfen, ob der Code funktioniert {#see-that-it-works}
+
+1. Öffnen Sie Ihren Shop unter seiner eigenen Adresse, nicht in einer Theme-Vorschau.
+2. Stimmen Sie im Cookie-Banner allem zu, falls eines erscheint. Vorher meldet der Code nichts.
+3. Kehren Sie zur Seite „Websites“ zurück und laden Sie sie neu.
+
+| Das steht in der Karte | Das bedeutet es |
+| --- | --- |
+| **Wir haben Ihren Code noch nicht gesehen.** | Bisher wurde kein Besuch gemeldet. Gehen Sie die Liste unten durch. |
+| **Heute auf** Ihrer Adresse **gesehen**, ebenso mit **Gestern** oder mit einem Datum | Der Code funktioniert. |
+| **Wir haben Ihren Code in den letzten 14 Tagen nicht gesehen** | Der Code könnte fehlen, zum Beispiel nach einem Theme-Wechsel. Es kann auch sein, dass niemand da war, der dem Cookie-Banner zugestimmt hat. Prüfen Sie, ob der Code noch in Ihrem Theme steht, und öffnen Sie dann selbst Ihren Shop. |
+
+Die Karte nennt den Tag, nicht die Uhrzeit. Upsurge vermerkt etwa einmal am Tag einen Besuch. Deshalb kann in der Karte „Gestern“ stehen, obwohl heute jemand da war.
+
+Wird der Code nicht gesehen, prüfen Sie Folgendes:
+
+- **Das Theme:** Der Code steht in dem Theme, das Ihr Shop gerade verwendet, nicht in einem Entwurf oder einer Kopie, und Sie haben die Datei gespeichert.
+- **Die Adresse:** Die **Website-URL**, die Sie in Upsurge eingegeben haben, [schließt die Adresse ein](#add-the-code), unter der Kunden Ihren Shop besuchen. Sie können sie unter **Website bearbeiten** ändern.
+- **Der Code selbst:** Er ist vollständig, stammt aus der Karte dieser Website und enthält `platform: 'shopify'`.
+- **Das Cookie-Banner:** Sie haben allem zugestimmt. Kommt das Banner von einer anderen App, muss es [die Auswahl an Shopify weitergeben](#privacy).
+- **Kein Cookie-Banner:** Wenn Shopify in Ihrer Region nach der Zustimmung fragen soll, aber kein Banner erscheint, kann niemand zustimmen, und der Code wird nie gesehen. Schalten Sie das Banner in Shopify unter **Einstellungen > Kundendatenschutz > Cookie-Banner** (Settings > Customer privacy > Cookie banner) ein. Dafür brauchen Sie eine veröffentlichte Datenschutzerklärung.
+- **Google Tag Manager:** Sie haben den Container veröffentlicht, und er steckt nicht in einem benutzerdefinierten Pixel.
+
+### Theme-Vorschauen {#theme-previews}
+
+Eine Theme-Vorschau zählt nicht als gesehen, denn sie zeigt vielleicht nicht das Theme, das Ihre Kunden sehen. Vorschauen laufen unter der `myshopify.com`-Adresse Ihres Shops. Ist das zugleich die **Website-URL** Ihrer Website, kann Upsurge die beiden nicht unterscheiden. In einer Vorschau funktioniert der Code, sobald Upsurge eine erste Nachricht von [Ihren Webhooks](/de/integrations/shopify-orders) erhalten hat. Ein Test aus Shopify genügt. Was Sie in einer Vorschau tun, zählt in Ihren Zahlen mit.
+
+## Bestellungen und Produkte verbinden {#connect-your-orders-and-products}
+
+Der Code übernimmt weder Bestellungen noch Produkte. Beides verbinden Sie auf der Seite „Websites“ unter dem Code, und Sie brauchen beides: Ohne Produkte hat Upsurge nichts zu empfehlen, und ohne Bestellungen kann es Ihnen nicht zeigen, was es verkauft hat.
+
+1. [Verbinden Sie Ihre Bestellungen](/de/integrations/shopify-orders).
+2. [Übernehmen Sie Ihre Produkte](/de/integrations/shopify-products). Sie verwenden dieselbe Adresse und dasselbe Signaturgeheimnis.
+
+## Datenschutz {#privacy}
+
+Der Code richtet sich nach dem Cookie-Banner Ihres Shops. Er fragt Shopify, was der Besucher erlaubt, auch dort, wo Ihr Shop kein Banner zeigt. Shopify antwortet anhand der Auswahl des Besuchers und Ihrer Einstellungen zum Kundendatenschutz. Gibt es keine Antwort, ist nichts erlaubt.
+
+Bevor ein Besucher zustimmt, speichert der Code nichts in dessen Browser. Abgesehen vom Laden der eigenen Dateien sendet er eine einzige Anfrage an Upsurge. Sie fragt ab, welche Einstellungen Ihre Website hat. Die Anfrage nennt Ihre Website, nicht den Besucher.
+
+| Der Besucher erlaubt | Das beginnt |
+| --- | --- |
+| Analysen | Seitenaufrufe, Produktansichten und Änderungen am Warenkorb werden aufgezeichnet. Bestellungen können dem Besuch zugeordnet werden. |
+| Personalisierung, in Shopify auch „Preferences“ genannt | [Empfehlungen auf Ihren Seiten](#where-recommendations-show) |
+| Personalisierung und Marketing | Popups und Chatbots |
+
+Um eine Bestellung einem Besuch zuzuordnen, legt der Code eine kurze Notiz im Warenkorb ab. Sie heißt `__upsurge_journey__`. Produkte, die Upsurge in den Warenkorb legt, tragen die Notiz `_upsurge`. Keine von beiden verrät, wer der Kunde ist. Bestellungen werden nur zugeordnet, solange die **Umsatzzuordnung** unter **Website bearbeiten** eingeschaltet ist. Wenn Sie das [Signaturgeheimnis](/de/integrations/shopify-orders) speichern, wird sie eingeschaltet.
+
+**Wenn Besucher es sich anders überlegen,** reagiert der Code sofort:
+
+- Stimmen sie später zu, beginnt er in diesem Moment.
+- Widerrufen sie ihre Zustimmung, beendet er, was sie nicht mehr erlauben, und nimmt es von der Seite. Er löscht auch, was er in ihrem Browser gespeichert hatte, und entfernt ohne Zustimmung zu Analysen die Notiz aus dem Warenkorb. Er meldet Upsurge den Widerruf einmal, damit eine spätere Bestellung diesem Besuch nicht zugeordnet wird. Was vorher gezählt wurde, bleibt in Ihren Zahlen.
+
+Ist Ihr Shop in mehreren Tabs geöffnet, gilt ein Widerruf in einem Tab auch in den anderen. Stimmen Besucher in einem Tab zu, beginnen die anderen mit der nächsten Seite, die dort geöffnet wird.
+
+<Note>
+Wenn Sie ein Cookie-Banner von einer anderen App verwenden, muss es die Auswahl des Besuchers an Shopify weitergeben. Der Code liest keine anderen Banner aus.
+</Note>
+
+## In den Warenkorb legen {#add-to-cart}
+
+Mit **Upsurge darf Produkte in den Warenkorb legen** können Kunden Produkte aus Empfehlungen, Popups und dem Chatbot hinzufügen, ohne die Produktseite zu öffnen. Der Schalter ist zunächst ausgeschaltet. Sie finden ihn in der Karte mit dem Code, wo er sofort speichert, und unter **Website bearbeiten**. Seiten, die schon geöffnet sind, übernehmen die Änderung, wenn sie neu geladen werden.
+
+Wenn er eingeschaltet ist:
+
+- Produktkarten zeigen **In den Warenkorb** statt **Produkt ansehen**. Bei einem Produkt mit Optionen, zum Beispiel Größen, wählt der Kunde zuerst aus.
+- Danach zeigt die Karte einige Sekunden lang **Hinzugefügt** mit **Rückgängig** und **Zum Warenkorb**. **Rückgängig** nimmt nur heraus, was die Schaltfläche von Upsurge hineingelegt hat.
+- Pakete zeigen **Alle in den Warenkorb**.
+- Der Chatbot kann ein Produkt hinzufügen, wenn ein Kunde darum bittet.
+
+In Popups und Chatbots können Sie mit **Schaltfläche der Karte** festlegen, dass auf den Karten weiterhin **Produkt ansehen** steht.
+
+Die Schaltfläche nutzt den Warenkorb Ihres Shops, also gelten die Regeln Ihres Shops. Ist ein Produkt ausverkauft oder ein Limit überschritten, lehnt Shopify es ab, und die Karte zeigt den Grund, den Shopify nennt. Lässt sich das Produkt gar nicht hinzufügen, führt die Karte zu seiner Seite. Ein Paket wird ganz oder gar nicht hinzugefügt. Produkte, die Shopify als Geschenkgutscheine kennzeichnet, und Produkte mit mehr als 100 Varianten führen stattdessen zu ihrer Seite.
+
+Direkt nach dem Einschalten kann am Schalter **Aktiviert, aber auf Ihrer Website wurde noch keine Warenkorb-Verbindung gefunden** stehen. Öffnen Sie Ihren Shop, stimmen Sie im Cookie-Banner allem zu und laden Sie die Seite „Websites“ neu. Die Meldung erscheint wieder, wenn Upsurge sieben Tage lang nichts vom Warenkorb Ihres Shops hört.
+
+## Wo Empfehlungen erscheinen {#where-recommendations-show}
+
+Popups und Chatbots brauchen keinen Platz in Ihrem Theme, eine Empfehlungskampagne schon. Öffnen Sie die Kampagne unter **Dashboard → Empfehlungen**. Wählen Sie unter **Details** zuerst die **Website** aus, denn **Wo die Kampagne erscheint** gibt es nur für Websites mit **Shopify Manual Tag**. Wählen Sie dann eine **Seite** und eine **Stelle**:
+
+| Seite | Vorgegebene Stellen |
+| --- | --- |
+| **Startseite** | **Über der Fußzeile** |
+| **Produktseiten** | **Unter den Produktdetails**, **Über der Fußzeile** |
+| **Warenkorbseite** | **Unter den Artikeln im Warenkorb**, **Über der Fußzeile** |
+
+**Unter den Artikeln im Warenkorb** liegt in Shopifys Theme Dawn zwischen den Artikeln und der Gesamtsumme, in Horizon unter dem gesamten Warenkorb.
+
+Wir haben die Stellen im Code dieser beiden Themes geprüft und in einem Testshop, dessen Theme auf Dawn aufbaut. Wenn Sie ein anderes Theme verwenden oder Ihres geändert haben, sehen Sie nach dem Aktivieren der Kampagne nach, was Upsurge über die Stelle sagt.
+
+**Eine eigene Stelle:** Wählen Sie **An einer anderen Stelle der Seite** und geben Sie einen **CSS-Selektor** ein. Das ist ein kurzer Text, der einen Teil Ihrer Seite benennt, zum Beispiel `#reviews`. Legen Sie unter **Position** fest, ob die Empfehlungen vor, nach oder in diesem Teil erscheinen. Wenn Sie keinen Selektor haben, fragen Sie die Person, die Ihr Theme betreut.
+
+**Eine aktive Kampagne pro Stelle:** Belegt schon eine andere aktive Kampagne die Stelle, nennt Upsurge sie, wenn Sie die neue aktivieren. Pausieren Sie die andere Kampagne oder wählen Sie eine andere Stelle.
+
+**Vorerst nirgends:** Die Kampagne erscheint auf keiner Seite von selbst. Sie können sie trotzdem in einem Popup verwenden.
+
+### Was Upsurge über eine Stelle sagt {#what-upsurge-says-about-a-spot}
+
+Upsurge sucht die Stelle, wenn ein Besucher, der Personalisierung erlaubt, die Seite öffnet. Um es selbst zu prüfen, klicken Sie auf den Link unter der Meldung und stimmen Sie im Cookie-Banner allem zu. Für die Warenkorbseite legen Sie vorher ein Produkt in den Warenkorb.
+
+| Meldung | Das bedeutet sie |
+| --- | --- |
+| **Wir suchen diese Stelle, sobald die Kampagne aktiv ist.** | Aktivieren Sie zuerst die Kampagne. |
+| **Die Änderung wird wirksam, sobald Sie speichern.** | Sie haben eine andere Seite oder Stelle gewählt und noch nicht gespeichert. |
+| **Noch nicht gesehen.** | Seit Sie die Kampagne aktiviert oder ihre Stelle geändert haben, hat niemand diese Seite geöffnet, der Personalisierung erlaubt. Öffnen Sie sie selbst und kommen Sie dann zurück. |
+| **Erscheint in Ihrem Shop.** | Ihr Theme hat die Stelle. |
+| **Stelle in Ihrem Theme nicht gefunden.** | Die Kampagne erscheint dort nicht. Wählen Sie eine andere Stelle. |
+| **Keine Meldung in den letzten 14 Tagen.** | Öffnen Sie die Seite und prüfen Sie, ob die Kampagne noch erscheint. |
+
+### Was Kunden sehen {#what-customers-see}
+
+Empfehlungen verwenden die Schriftart und die Textfarbe Ihres Themes. Darüber steht die Überschrift „Das könnte Ihnen auch gefallen“ in der Sprache der Seite: Englisch, Spanisch, Französisch oder Deutsch. Hat die Kampagne eine eigene Überschrift, erscheint diese. Preise erscheinen nur, wenn der Kunde in der Währung Ihrer Produkte bezahlt.
+
+In diesen Fällen erscheint nichts, und die Seite bleibt, wie sie war:
+
+- Der Besucher hat Personalisierung nicht erlaubt oder gehört nicht zur Zielgruppe der Kampagne.
+- Es gibt keine Produkte zum Anzeigen, oder der Warenkorb auf der Warenkorbseite ist leer.
+- Ihr Theme hat die Stelle nicht.
+
+## Was der Code nicht kann {#what-the-code-cant-do}
+
+Dafür brauchen Sie die [Upsurge App](/de/integrations/shopify):
+
+- **Rabatte auf Pakete.** Pakete werden zu den normalen Preisen ihrer Produkte verkauft. Der Editor bietet keinen Rabatt an.
+- **Rabattcodes aus Shopify importieren.** Sie können Codes weiterhin selbst in Popups und Chatbots eingeben.
+- **Kunden und Kundensegmente importieren,** die Sie in Shopify haben.
+- **Kunden erkennen,** die sich in Ihrem Shop anmelden.
+- **Blöcke im Theme-Editor.** Empfehlungen erscheinen stattdessen an einer Stelle auf der Startseite, auf Produktseiten oder auf der Warenkorbseite. In einem Warenkorb, der sich seitlich öffnet, erscheinen sie nicht. [Smart Search](/developers/sdk/smart-search) und [eingebettete Overlays](/de/overlays#overlay-types) brauchen zusätzlichen Code in Ihrem Theme.
+- **Begonnene Bezahlvorgänge und Suchen zählen.** Gemeint sind Suchen mit der eigenen Suche Ihres Themes.
+
+Einiges funktioniert außerdem anders:
+
+- Der Code läuft nur in Ihrem Theme. Im Checkout von Shopify läuft er nicht, ebenso wenig in einem Shop, der kein Shopify-Theme verwendet.
+- Ändern Kunden den Warenkorb über die Schaltflächen Ihres Themes, zählt Upsurge das, sobald sie die nächste Seite öffnen. Eine Änderung kurz vor dem Checkout kann verloren gehen.
+- Ihre Bestellungen verraten nicht, wer etwas gekauft hat. Deshalb hat **Oft zusammen gekauft** keine Grundlage und zeigt stattdessen beliebte Produkte.
+
+Was Ihre Webhooks und der Export auslassen, steht auf den Seiten zu [Bestellungen](/de/integrations/shopify-orders) und [Produkten](/de/integrations/shopify-products).
+
+## Zur Upsurge App wechseln {#move-to-the-upsurge-app}
+
+Sie können die App später [unter diesen Bedingungen](/de/integrations/shopify-orders#move-to-the-upsurge-app) mit derselben Website verknüpfen. Ihre Kampagnen bleiben erhalten. Nach dem Verknüpfen:
+
+1. Entfernen Sie den Code aus Ihrem Theme oder Tag-Manager. Neben der App hat er keinen Nutzen. Bleibt er stehen, überlässt er der App das Zählen.
+2. Schalten Sie in Ihrem Theme unter **App-Einbettungen** (App embeds) **Upsurge storefront** ein. [Popups und Chatbots brauchen das](/de/integrations/shopify#7-turn-on-and-configure-upsurge-storefront).
+3. Fügen Sie für jede Kampagne, die eine Stelle hatte, einen [Block „Upsurge recommendations“](/de/integrations/shopify#8-add-an-upsurge-recommendations-block) hinzu. Mit der App haben Stellen keine Wirkung.
+4. Folgen Sie den Schritten für Ihre [Bestellungen](/de/integrations/shopify-orders#move-to-the-upsurge-app) und [Produkte](/de/integrations/shopify-products#move-to-the-upsurge-app).
+
+## Code entfernen {#remove-the-code}
+
+1. Öffnen Sie in Shopify noch einmal **theme.liquid**, löschen Sie den Code und speichern Sie. Wenn Sie Google Tag Manager verwendet haben, löschen Sie das Tag und veröffentlichen Sie Ihren Container.
+2. Löschen Sie die Webhooks, die Sie für Bestellungen und Produkte angelegt haben. Bis dahin sendet Shopify sie weiter an Upsurge.
+
+Popups, Chatbots und Empfehlungen sind ab der nächsten Seite verschwunden, die ein Besucher öffnet, und es werden keine Besuche mehr aufgezeichnet. Der Code hat sonst nichts an Ihrem Theme geändert. Ihre Berichte bleiben in Upsurge. Nach 14 Tagen steht in der Karte auf der Seite „Websites“, dass Ihr Code nicht gesehen wurde. Das ist dann richtig so.
+
+## Fragen {#questions}
+
+### Muss ich den Code neu einfügen, wenn ich mein Theme wechsle? {#do-i-have-to-add-the-code-again-when-i-change-my-theme}
+
+Ja, wenn Sie ihn in das Theme eingefügt haben. Der Code gehört zu einem einzigen Theme. Wenn Sie ein anderes veröffentlichen, fügen Sie ihn auch dort ein. Prüfen Sie nach einem Theme-Update, ob er noch da ist.
+
+### Macht der Code meinen Shop langsamer? {#does-the-code-slow-down-my-store}
+
+Ihre Seiten warten nicht auf ihn. Der Browser lädt ihn parallel zum Rest der Seite.
+
+### Kann ich denselben Code für zwei Shops verwenden? {#can-i-use-the-same-code-for-two-stores}
+
+Nein. Jede Website in Upsurge hat ihren eigenen Code, und er funktioniert nur unter den Adressen dieser Website. Fügen Sie für jeden Shop eine Website hinzu.
+
+### Kann ich von der App zum Code zurückwechseln? {#can-i-go-back-from-the-app-to-the-code}
+
+Ja, nachdem Sie die App deinstalliert haben. Sie brauchen einen Tarif, den Sie direkt an Upsurge bezahlen. Die Website stellt sich nicht von selbst um: Wählen Sie unter **Verbindung mit Shopify** wieder **Shopify Manual Tag**. Wenn Sie die App deinstallieren, werden ihre Produkte gelöscht. Laden Sie deshalb einen neuen Export hoch und wählen Sie die Produkte in Ihren Kampagnen neu aus.

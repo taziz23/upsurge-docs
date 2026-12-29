@@ -10,141 +10,602 @@
   },
   "favicon": "/favicon.svg",
   "navigation": {
-    "groups": [
+    "languages": [
       {
-        "group": "Get started",
-        "pages": [
-          "index",
-          "overview",
+        "language": "en",
+        "groups": [
           {
-            "group": "Getting started",
-            "icon": "rocket",
-            "root": "getting-started",
+            "group": "Get started",
             "pages": [
-              "getting-started/account-and-workspace",
-              "getting-started/connect-storefront",
-              "getting-started/first-event",
-              "getting-started/troubleshooting",
-              "getting-started/merchant-assistant"
-            ]
-          }
-        ]
-      },
-      {
-        "group": "Growth",
-        "pages": [
-          "campaigns",
-          "workflows",
-          "experiments",
-          "recommendations",
-          "smart-search",
-          "overlays",
-          "chatbots"
-        ]
-      },
-      {
-        "group": "Performance",
-        "pages": [
-          {
-            "group": "Analytics",
-            "icon": "chart-column",
-            "root": "analytics",
-            "pages": [
-              "analytics/conversions",
-              "analytics/partner-attribution"
+              "index",
+              "overview",
+              {
+                "group": "Getting started",
+                "icon": "rocket",
+                "root": "getting-started",
+                "pages": [
+                  "getting-started/account-and-workspace",
+                  "getting-started/connect-storefront",
+                  "getting-started/first-event",
+                  "getting-started/troubleshooting",
+                  "getting-started/merchant-assistant"
+                ]
+              }
             ]
           },
           {
-            "group": "Customers",
-            "icon": "contact-round",
-            "root": "customers",
+            "group": "Growth",
             "pages": [
-              "customers/audiences",
-              "customers/leads"
+              "campaigns",
+              "workflows",
+              "experiments",
+              "recommendations",
+              "smart-search",
+              "overlays",
+              "chatbots"
             ]
           },
-          "support-inbox"
-        ]
-      },
-      {
-        "group": "Catalog",
-        "pages": [
           {
-            "group": "Products",
-            "icon": "package",
-            "root": "integrations/products",
+            "group": "Performance",
             "pages": [
-              "integrations/product-sync",
-              "integrations/csv-import",
-              "integrations/product-fields"
+              {
+                "group": "Analytics",
+                "icon": "chart-column",
+                "root": "analytics",
+                "pages": [
+                  "analytics/conversions",
+                  "analytics/partner-attribution"
+                ]
+              },
+              {
+                "group": "Customers",
+                "icon": "contact-round",
+                "root": "customers",
+                "pages": [
+                  "customers/audiences",
+                  "customers/leads"
+                ]
+              },
+              "support-inbox"
             ]
-          }
-        ]
-      },
-      {
-        "group": "Workspace",
-        "pages": [
+          },
           {
-            "group": "Integrations",
-            "icon": "zap",
-            "root": "integrations",
+            "group": "Catalog",
             "pages": [
-              "integrations/third-party-connections",
-              "integrations/shopify",
-              "integrations/shopify-without-the-app",
-              "integrations/shopify-orders",
-              "integrations/shopify-products",
-              "integrations/store-coupons"
+              {
+                "group": "Products",
+                "icon": "package",
+                "root": "integrations/products",
+                "pages": [
+                  "integrations/product-sync",
+                  "integrations/csv-import",
+                  "integrations/product-fields"
+                ]
+              }
             ]
           },
           {
             "group": "Workspace",
-            "icon": "settings",
-            "root": "workspace",
             "pages": [
-              "workspace/sites-and-api-keys",
-              "workspace/team-and-roles",
-              "workspace/notifications"
+              {
+                "group": "Integrations",
+                "icon": "zap",
+                "root": "integrations",
+                "pages": [
+                  "integrations/third-party-connections",
+                  "integrations/shopify",
+                  "integrations/shopify-without-the-app",
+                  "integrations/shopify-orders",
+                  "integrations/shopify-products",
+                  "integrations/store-coupons"
+                ]
+              },
+              {
+                "group": "Workspace",
+                "icon": "settings",
+                "root": "workspace",
+                "pages": [
+                  "workspace/sites-and-api-keys",
+                  "workspace/team-and-roles",
+                  "workspace/notifications"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "Developers",
+            "pages": [
+              {
+                "group": "Browser SDK",
+                "icon": "code",
+                "root": "developers/sdk",
+                "pages": [
+                  "developers/sdk/storefront",
+                  "developers/sdk/installation",
+                  "developers/sdk/headless-preview",
+                  "developers/sdk/configuration",
+                  "developers/sdk/public-methods",
+                  "developers/sdk/event-tracking",
+                  "developers/sdk/conversion-tracking",
+                  "developers/sdk/identity-and-privacy",
+                  "developers/sdk/smart-search"
+                ]
+              },
+              {
+                "group": "API reference",
+                "icon": "code",
+                "root": "developers/api",
+                "pages": [
+                  "developers/api/authentication",
+                  "developers/api/events",
+                  "developers/api/server-side-search-and-recommendations",
+                  "developers/api/partner-attribution",
+                  "developers/api/endpoints",
+                  "developers/api/errors-and-limits",
+                  {
+                    "group": "Server API endpoints",
+                    "openapi": {
+                      "source": "openapi/server-api.yaml",
+                      "directory": "developers/api/server"
+                    }
+                  }
+                ]
+              }
             ]
           }
         ]
       },
       {
-        "group": "Developers",
-        "pages": [
+        "language": "de",
+        "navbar": {
+          "links": [
+            {
+              "label": "Support",
+              "href": "mailto:support@upsur.ge"
+            }
+          ],
+          "primary": {
+            "type": "button",
+            "label": "Dashboard",
+            "href": "https://dashboard.upsur.ge/dashboard"
+          }
+        },
+        "footer": {
+          "links": [
+            {
+              "header": "Dokumentation",
+              "items": [
+                {
+                  "label": "Übersicht",
+                  "href": "/de/overview"
+                },
+                {
+                  "label": "Erste Schritte",
+                  "href": "/de/getting-started"
+                },
+                {
+                  "label": "SDK-Installation",
+                  "href": "/developers/sdk/installation"
+                }
+              ]
+            },
+            {
+              "header": "Produkt",
+              "items": [
+                {
+                  "label": "Ereignis-Tracking",
+                  "href": "/developers/sdk/event-tracking"
+                },
+                {
+                  "label": "Empfehlungen",
+                  "href": "/recommendations"
+                },
+                {
+                  "label": "Overlays",
+                  "href": "/de/overlays"
+                },
+                {
+                  "label": "Chatbots",
+                  "href": "/de/chatbots"
+                },
+                {
+                  "label": "Experimente",
+                  "href": "/experiments"
+                },
+                {
+                  "label": "Intelligente Suche",
+                  "href": "/smart-search"
+                },
+                {
+                  "label": "Workflows",
+                  "href": "/workflows"
+                },
+                {
+                  "label": "Analysen",
+                  "href": "/analytics"
+                },
+                {
+                  "label": "Kunden",
+                  "href": "/customers"
+                },
+                {
+                  "label": "Integrationen",
+                  "href": "/integrations"
+                }
+              ]
+            },
+            {
+              "header": "Mehr",
+              "items": [
+                {
+                  "label": "Arbeitsbereich und Team",
+                  "href": "/workspace"
+                },
+                {
+                  "label": "API-Referenz",
+                  "href": "/developers/api"
+                },
+                {
+                  "label": "Plattform",
+                  "href": "https://dashboard.upsur.ge/dashboard"
+                },
+                {
+                  "label": "Cookie-Einstellungen",
+                  "href": "/de?cookie-settings"
+                }
+              ]
+            }
+          ]
+        },
+        "groups": [
           {
-            "group": "Browser SDK",
-            "icon": "code",
-            "root": "developers/sdk",
+            "group": "Einstieg",
             "pages": [
-              "developers/sdk/storefront",
-              "developers/sdk/installation",
-              "developers/sdk/headless-preview",
-              "developers/sdk/configuration",
-              "developers/sdk/public-methods",
-              "developers/sdk/event-tracking",
-              "developers/sdk/conversion-tracking",
-              "developers/sdk/identity-and-privacy",
-              "developers/sdk/smart-search"
+              "de/index",
+              "de/overview",
+              {
+                "group": "Erste Schritte",
+                "icon": "rocket",
+                "root": "de/getting-started",
+                "pages": [
+                  "de/getting-started/account-and-workspace",
+                  "de/getting-started/connect-storefront",
+                  "de/getting-started/first-event",
+                  "de/getting-started/troubleshooting",
+                  "de/getting-started/merchant-assistant"
+                ]
+              }
             ]
           },
           {
-            "group": "API reference",
-            "icon": "code",
-            "root": "developers/api",
+            "group": "Wachstum",
             "pages": [
-              "developers/api/authentication",
-              "developers/api/events",
-              "developers/api/server-side-search-and-recommendations",
-              "developers/api/partner-attribution",
-              "developers/api/endpoints",
-              "developers/api/errors-and-limits",
+              "de/overlays",
+              "de/chatbots"
+            ]
+          },
+          {
+            "group": "Leistung",
+            "pages": [
+              "de/support-inbox"
+            ]
+          },
+          {
+            "group": "Arbeitsbereich",
+            "pages": [
               {
-                "group": "Server API endpoints",
-                "openapi": {
-                  "source": "openapi/server-api.yaml",
-                  "directory": "developers/api/server"
+                "group": "Integrationen",
+                "icon": "zap",
+                "pages": [
+                  "de/integrations/shopify",
+                  "de/integrations/shopify-without-the-app",
+                  "de/integrations/shopify-orders",
+                  "de/integrations/shopify-products"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "language": "es",
+        "navbar": {
+          "links": [
+            {
+              "label": "Soporte",
+              "href": "mailto:support@upsur.ge"
+            }
+          ],
+          "primary": {
+            "type": "button",
+            "label": "Panel",
+            "href": "https://dashboard.upsur.ge/dashboard"
+          }
+        },
+        "footer": {
+          "links": [
+            {
+              "header": "Documentación",
+              "items": [
+                {
+                  "label": "Resumen",
+                  "href": "/es/overview"
+                },
+                {
+                  "label": "Primeros pasos",
+                  "href": "/es/getting-started"
+                },
+                {
+                  "label": "Instalación del SDK",
+                  "href": "/developers/sdk/installation"
                 }
+              ]
+            },
+            {
+              "header": "Producto",
+              "items": [
+                {
+                  "label": "Seguimiento de eventos",
+                  "href": "/developers/sdk/event-tracking"
+                },
+                {
+                  "label": "Recomendaciones",
+                  "href": "/recommendations"
+                },
+                {
+                  "label": "Overlays",
+                  "href": "/es/overlays"
+                },
+                {
+                  "label": "Chatbots",
+                  "href": "/es/chatbots"
+                },
+                {
+                  "label": "Experimentos",
+                  "href": "/experiments"
+                },
+                {
+                  "label": "Búsqueda inteligente",
+                  "href": "/smart-search"
+                },
+                {
+                  "label": "Workflows",
+                  "href": "/workflows"
+                },
+                {
+                  "label": "Analítica",
+                  "href": "/analytics"
+                },
+                {
+                  "label": "Clientes",
+                  "href": "/customers"
+                },
+                {
+                  "label": "Integraciones",
+                  "href": "/integrations"
+                }
+              ]
+            },
+            {
+              "header": "Más",
+              "items": [
+                {
+                  "label": "Espacio de trabajo y equipo",
+                  "href": "/workspace"
+                },
+                {
+                  "label": "Referencia de la API",
+                  "href": "/developers/api"
+                },
+                {
+                  "label": "Plataforma",
+                  "href": "https://dashboard.upsur.ge/dashboard"
+                },
+                {
+                  "label": "Configuración de cookies",
+                  "href": "/es?cookie-settings"
+                }
+              ]
+            }
+          ]
+        },
+        "groups": [
+          {
+            "group": "Para empezar",
+            "pages": [
+              "es/index",
+              "es/overview",
+              {
+                "group": "Primeros pasos",
+                "icon": "rocket",
+                "root": "es/getting-started",
+                "pages": [
+                  "es/getting-started/account-and-workspace",
+                  "es/getting-started/connect-storefront",
+                  "es/getting-started/first-event",
+                  "es/getting-started/troubleshooting",
+                  "es/getting-started/merchant-assistant"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "Crecimiento",
+            "pages": [
+              "es/overlays",
+              "es/chatbots"
+            ]
+          },
+          {
+            "group": "Rendimiento",
+            "pages": [
+              "es/support-inbox"
+            ]
+          },
+          {
+            "group": "Espacio de trabajo",
+            "pages": [
+              {
+                "group": "Integraciones",
+                "icon": "zap",
+                "pages": [
+                  "es/integrations/shopify",
+                  "es/integrations/shopify-without-the-app",
+                  "es/integrations/shopify-orders",
+                  "es/integrations/shopify-products"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "language": "fr",
+        "navbar": {
+          "links": [
+            {
+              "label": "Support",
+              "href": "mailto:support@upsur.ge"
+            }
+          ],
+          "primary": {
+            "type": "button",
+            "label": "Tableau de bord",
+            "href": "https://dashboard.upsur.ge/dashboard"
+          }
+        },
+        "footer": {
+          "links": [
+            {
+              "header": "Documentation",
+              "items": [
+                {
+                  "label": "Vue d’ensemble",
+                  "href": "/fr/overview"
+                },
+                {
+                  "label": "Bien démarrer",
+                  "href": "/fr/getting-started"
+                },
+                {
+                  "label": "Installation du SDK",
+                  "href": "/developers/sdk/installation"
+                }
+              ]
+            },
+            {
+              "header": "Produit",
+              "items": [
+                {
+                  "label": "Suivi des événements",
+                  "href": "/developers/sdk/event-tracking"
+                },
+                {
+                  "label": "Recommandations",
+                  "href": "/recommendations"
+                },
+                {
+                  "label": "Overlays",
+                  "href": "/fr/overlays"
+                },
+                {
+                  "label": "Chatbots",
+                  "href": "/fr/chatbots"
+                },
+                {
+                  "label": "Expériences",
+                  "href": "/experiments"
+                },
+                {
+                  "label": "Recherche intelligente",
+                  "href": "/smart-search"
+                },
+                {
+                  "label": "Workflows",
+                  "href": "/workflows"
+                },
+                {
+                  "label": "Analyse",
+                  "href": "/analytics"
+                },
+                {
+                  "label": "Clients",
+                  "href": "/customers"
+                },
+                {
+                  "label": "Intégrations",
+                  "href": "/integrations"
+                }
+              ]
+            },
+            {
+              "header": "Plus",
+              "items": [
+                {
+                  "label": "Espace de travail et équipe",
+                  "href": "/workspace"
+                },
+                {
+                  "label": "Référence de l’API",
+                  "href": "/developers/api"
+                },
+                {
+                  "label": "Plateforme",
+                  "href": "https://dashboard.upsur.ge/dashboard"
+                },
+                {
+                  "label": "Paramètres des cookies",
+                  "href": "/fr?cookie-settings"
+                }
+              ]
+            }
+          ]
+        },
+        "groups": [
+          {
+            "group": "Premiers pas",
+            "pages": [
+              "fr/index",
+              "fr/overview",
+              {
+                "group": "Bien démarrer",
+                "icon": "rocket",
+                "root": "fr/getting-started",
+                "pages": [
+                  "fr/getting-started/account-and-workspace",
+                  "fr/getting-started/connect-storefront",
+                  "fr/getting-started/first-event",
+                  "fr/getting-started/troubleshooting",
+                  "fr/getting-started/merchant-assistant"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "Croissance",
+            "pages": [
+              "fr/overlays",
+              "fr/chatbots"
+            ]
+          },
+          {
+            "group": "Performance",
+            "pages": [
+              "fr/support-inbox"
+            ]
+          },
+          {
+            "group": "Espace de travail",
+            "pages": [
+              {
+                "group": "Intégrations",
+                "icon": "zap",
+                "pages": [
+                  "fr/integrations/shopify",
+                  "fr/integrations/shopify-without-the-app",
+                  "fr/integrations/shopify-orders",
+                  "fr/integrations/shopify-products"
+                ]
               }
             ]
           }
@@ -335,18 +796,408 @@
       "permanent": false
     },
     {
-      "source": "/de/:slug*",
-      "destination": "/:slug*",
+      "source": "/de/campaigns/recommendations",
+      "destination": "/recommendations",
       "permanent": false
     },
     {
-      "source": "/es/:slug*",
-      "destination": "/:slug*",
+      "source": "/de/campaigns/overlays",
+      "destination": "/de/overlays",
       "permanent": false
     },
     {
-      "source": "/fr/:slug*",
-      "destination": "/:slug*",
+      "source": "/de/campaigns/chatbots",
+      "destination": "/de/chatbots",
+      "permanent": false
+    },
+    {
+      "source": "/de/campaigns/experiments",
+      "destination": "/experiments",
+      "permanent": false
+    },
+    {
+      "source": "/de/sdk",
+      "destination": "/developers/sdk",
+      "permanent": false
+    },
+    {
+      "source": "/de/sdk/:slug*",
+      "destination": "/de/developers/sdk/:slug*",
+      "permanent": false
+    },
+    {
+      "source": "/de/api",
+      "destination": "/developers/api",
+      "permanent": false
+    },
+    {
+      "source": "/de/api/:slug*",
+      "destination": "/de/developers/api/:slug*",
+      "permanent": false
+    },
+    {
+      "source": "/de/api-reference",
+      "destination": "/developers/api",
+      "permanent": false
+    },
+    {
+      "source": "/de/2026.07",
+      "destination": "/de/overview",
+      "permanent": false
+    },
+    {
+      "source": "/de/2026.07/:slug*",
+      "destination": "/de/:slug*",
+      "permanent": false
+    },
+    {
+      "source": "/de/campaigns/:slug*",
+      "destination": "/campaigns/:slug*",
+      "permanent": false
+    },
+    {
+      "source": "/de/workflows/:slug*",
+      "destination": "/workflows/:slug*",
+      "permanent": false
+    },
+    {
+      "source": "/de/experiments/:slug*",
+      "destination": "/experiments/:slug*",
+      "permanent": false
+    },
+    {
+      "source": "/de/recommendations/:slug*",
+      "destination": "/recommendations/:slug*",
+      "permanent": false
+    },
+    {
+      "source": "/de/smart-search/:slug*",
+      "destination": "/smart-search/:slug*",
+      "permanent": false
+    },
+    {
+      "source": "/de/analytics/:slug*",
+      "destination": "/analytics/:slug*",
+      "permanent": false
+    },
+    {
+      "source": "/de/customers/:slug*",
+      "destination": "/customers/:slug*",
+      "permanent": false
+    },
+    {
+      "source": "/de/integrations/products",
+      "destination": "/integrations/products",
+      "permanent": false
+    },
+    {
+      "source": "/de/integrations/product-sync",
+      "destination": "/integrations/product-sync",
+      "permanent": false
+    },
+    {
+      "source": "/de/integrations/csv-import",
+      "destination": "/integrations/csv-import",
+      "permanent": false
+    },
+    {
+      "source": "/de/integrations/product-fields",
+      "destination": "/integrations/product-fields",
+      "permanent": false
+    },
+    {
+      "source": "/de/integrations",
+      "destination": "/integrations",
+      "permanent": false
+    },
+    {
+      "source": "/de/integrations/third-party-connections",
+      "destination": "/integrations/third-party-connections",
+      "permanent": false
+    },
+    {
+      "source": "/de/integrations/store-coupons",
+      "destination": "/integrations/store-coupons",
+      "permanent": false
+    },
+    {
+      "source": "/de/workspace/:slug*",
+      "destination": "/workspace/:slug*",
+      "permanent": false
+    },
+    {
+      "source": "/de/developers/:slug*",
+      "destination": "/developers/:slug*",
+      "permanent": false
+    },
+    {
+      "source": "/es/campaigns/recommendations",
+      "destination": "/recommendations",
+      "permanent": false
+    },
+    {
+      "source": "/es/campaigns/overlays",
+      "destination": "/es/overlays",
+      "permanent": false
+    },
+    {
+      "source": "/es/campaigns/chatbots",
+      "destination": "/es/chatbots",
+      "permanent": false
+    },
+    {
+      "source": "/es/campaigns/experiments",
+      "destination": "/experiments",
+      "permanent": false
+    },
+    {
+      "source": "/es/sdk",
+      "destination": "/developers/sdk",
+      "permanent": false
+    },
+    {
+      "source": "/es/sdk/:slug*",
+      "destination": "/es/developers/sdk/:slug*",
+      "permanent": false
+    },
+    {
+      "source": "/es/api",
+      "destination": "/developers/api",
+      "permanent": false
+    },
+    {
+      "source": "/es/api/:slug*",
+      "destination": "/es/developers/api/:slug*",
+      "permanent": false
+    },
+    {
+      "source": "/es/api-reference",
+      "destination": "/developers/api",
+      "permanent": false
+    },
+    {
+      "source": "/es/2026.07",
+      "destination": "/es/overview",
+      "permanent": false
+    },
+    {
+      "source": "/es/2026.07/:slug*",
+      "destination": "/es/:slug*",
+      "permanent": false
+    },
+    {
+      "source": "/es/campaigns/:slug*",
+      "destination": "/campaigns/:slug*",
+      "permanent": false
+    },
+    {
+      "source": "/es/workflows/:slug*",
+      "destination": "/workflows/:slug*",
+      "permanent": false
+    },
+    {
+      "source": "/es/experiments/:slug*",
+      "destination": "/experiments/:slug*",
+      "permanent": false
+    },
+    {
+      "source": "/es/recommendations/:slug*",
+      "destination": "/recommendations/:slug*",
+      "permanent": false
+    },
+    {
+      "source": "/es/smart-search/:slug*",
+      "destination": "/smart-search/:slug*",
+      "permanent": false
+    },
+    {
+      "source": "/es/analytics/:slug*",
+      "destination": "/analytics/:slug*",
+      "permanent": false
+    },
+    {
+      "source": "/es/customers/:slug*",
+      "destination": "/customers/:slug*",
+      "permanent": false
+    },
+    {
+      "source": "/es/integrations/products",
+      "destination": "/integrations/products",
+      "permanent": false
+    },
+    {
+      "source": "/es/integrations/product-sync",
+      "destination": "/integrations/product-sync",
+      "permanent": false
+    },
+    {
+      "source": "/es/integrations/csv-import",
+      "destination": "/integrations/csv-import",
+      "permanent": false
+    },
+    {
+      "source": "/es/integrations/product-fields",
+      "destination": "/integrations/product-fields",
+      "permanent": false
+    },
+    {
+      "source": "/es/integrations",
+      "destination": "/integrations",
+      "permanent": false
+    },
+    {
+      "source": "/es/integrations/third-party-connections",
+      "destination": "/integrations/third-party-connections",
+      "permanent": false
+    },
+    {
+      "source": "/es/integrations/store-coupons",
+      "destination": "/integrations/store-coupons",
+      "permanent": false
+    },
+    {
+      "source": "/es/workspace/:slug*",
+      "destination": "/workspace/:slug*",
+      "permanent": false
+    },
+    {
+      "source": "/es/developers/:slug*",
+      "destination": "/developers/:slug*",
+      "permanent": false
+    },
+    {
+      "source": "/fr/campaigns/recommendations",
+      "destination": "/recommendations",
+      "permanent": false
+    },
+    {
+      "source": "/fr/campaigns/overlays",
+      "destination": "/fr/overlays",
+      "permanent": false
+    },
+    {
+      "source": "/fr/campaigns/chatbots",
+      "destination": "/fr/chatbots",
+      "permanent": false
+    },
+    {
+      "source": "/fr/campaigns/experiments",
+      "destination": "/experiments",
+      "permanent": false
+    },
+    {
+      "source": "/fr/sdk",
+      "destination": "/developers/sdk",
+      "permanent": false
+    },
+    {
+      "source": "/fr/sdk/:slug*",
+      "destination": "/fr/developers/sdk/:slug*",
+      "permanent": false
+    },
+    {
+      "source": "/fr/api",
+      "destination": "/developers/api",
+      "permanent": false
+    },
+    {
+      "source": "/fr/api/:slug*",
+      "destination": "/fr/developers/api/:slug*",
+      "permanent": false
+    },
+    {
+      "source": "/fr/api-reference",
+      "destination": "/developers/api",
+      "permanent": false
+    },
+    {
+      "source": "/fr/2026.07",
+      "destination": "/fr/overview",
+      "permanent": false
+    },
+    {
+      "source": "/fr/2026.07/:slug*",
+      "destination": "/fr/:slug*",
+      "permanent": false
+    },
+    {
+      "source": "/fr/campaigns/:slug*",
+      "destination": "/campaigns/:slug*",
+      "permanent": false
+    },
+    {
+      "source": "/fr/workflows/:slug*",
+      "destination": "/workflows/:slug*",
+      "permanent": false
+    },
+    {
+      "source": "/fr/experiments/:slug*",
+      "destination": "/experiments/:slug*",
+      "permanent": false
+    },
+    {
+      "source": "/fr/recommendations/:slug*",
+      "destination": "/recommendations/:slug*",
+      "permanent": false
+    },
+    {
+      "source": "/fr/smart-search/:slug*",
+      "destination": "/smart-search/:slug*",
+      "permanent": false
+    },
+    {
+      "source": "/fr/analytics/:slug*",
+      "destination": "/analytics/:slug*",
+      "permanent": false
+    },
+    {
+      "source": "/fr/customers/:slug*",
+      "destination": "/customers/:slug*",
+      "permanent": false
+    },
+    {
+      "source": "/fr/integrations/products",
+      "destination": "/integrations/products",
+      "permanent": false
+    },
+    {
+      "source": "/fr/integrations/product-sync",
+      "destination": "/integrations/product-sync",
+      "permanent": false
+    },
+    {
+      "source": "/fr/integrations/csv-import",
+      "destination": "/integrations/csv-import",
+      "permanent": false
+    },
+    {
+      "source": "/fr/integrations/product-fields",
+      "destination": "/integrations/product-fields",
+      "permanent": false
+    },
+    {
+      "source": "/fr/integrations",
+      "destination": "/integrations",
+      "permanent": false
+    },
+    {
+      "source": "/fr/integrations/third-party-connections",
+      "destination": "/integrations/third-party-connections",
+      "permanent": false
+    },
+    {
+      "source": "/fr/integrations/store-coupons",
+      "destination": "/integrations/store-coupons",
+      "permanent": false
+    },
+    {
+      "source": "/fr/workspace/:slug*",
+      "destination": "/workspace/:slug*",
+      "permanent": false
+    },
+    {
+      "source": "/fr/developers/:slug*",
+      "destination": "/developers/:slug*",
       "permanent": false
     }
   ],

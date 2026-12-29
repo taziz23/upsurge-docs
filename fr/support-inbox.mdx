@@ -1,0 +1,107 @@
+---
+title: "Boîte de réception du support"
+description: "Répondez aux visiteurs qui demandent à votre chatbot de parler à une personne, directement dans leur chat, ou par e-mail s’ils sont partis."
+icon: "inbox"
+---
+
+**Tableau de bord → Boîte de réception du support** liste les conversations dans lesquelles un visiteur a demandé à votre chatbot de parler à une personne. Votre équipe lit tout l’échange et répond ; la réponse apparaît dans le chat du visiteur, sur votre site.
+
+## L’activer {#turn-it-on}
+
+La boîte de réception reçoit les tickets des campagnes de chatbot qui transmettent les conversations à votre équipe. Activez-la pour chaque chatbot :
+
+1. Ouvrez le chatbot et allez dans **Actions**.
+2. Activez **Transmettre à votre équipe**, puis, sous **L’envoyer à**, sélectionnez **Votre équipe répond dans ce chat (Boîte de réception du support)**. Cette option fonctionne en parallèle des transferts par e-mail et par webhook.
+3. Saisissez l’**URL de la politique de confidentialité**, une adresse en `https://`. Le chat affiche un lien vers celle-ci à côté du champ facultatif où le visiteur peut laisser son adresse e-mail pour recevoir les réponses. Tant que ce transfert est activé, le chatbot ne peut pas être enregistré sans cette URL.
+
+À partir de là :
+
+- Lorsqu’un visiteur demande à parler à une personne, le chatbot ouvre un ticket et lui indique qu’un membre de l’équipe répondra dans le chat.
+- Dès que la conversation a un ticket, les messages du visiteur vont à votre équipe et non plus à l’IA, même après que vous avez résolu le ticket. Ils ne sont pas comptés dans vos messages IA mensuels. Il faut pour cela le widget de chat du SDK 3.0.6 ; avec un widget plus ancien, l’IA continue de répondre.
+- Si vous désactivez le transfert plus tard, l’IA répond de nouveau dans la conversation.
+
+## Répondre {#reply}
+
+Sélectionnez un ticket pour lire la conversation : les messages du visiteur, les réponses de l’IA et celles de votre équipe, de la plus ancienne à la plus récente. Écrivez une réponse et sélectionnez **Envoyer la réponse**. Elle apparaît dans le chat du visiteur tant qu’il l’a ouvert.
+
+La boîte de réception s’actualise toutes les 15 secondes lorsqu’elle est affichée. Utilisez les filtres **Afficher** et **Site Web** pour réduire la liste ; elle affiche les 100 tickets mis à jour le plus récemment. Un lien vers un ticket l’ouvre directement.
+
+## Statuts, priorité et attribution {#statuses-priority-and-assignment}
+
+| Statut | Signification |
+| --- | --- |
+| **Ouvert** | Le visiteur attend votre équipe. Un nouveau ticket est ouvert, tout comme un ticket dans lequel le visiteur écrit de nouveau. |
+| **En attente du visiteur** | Votre équipe a répondu en dernier. |
+| **Résolu** | Terminé. Un message du visiteur rouvre le ticket. |
+
+Définissez la **Priorité** (faible, normale, élevée ou urgente) pour signaler ce qu’il faut traiter d’abord ; la liste l’affiche pour les tickets de priorité élevée ou urgente. **M’attribuer** vous attribue le ticket, et **Retirer l’attribution** le libère. Le ticket indique à qui il est attribué.
+
+## E-mails aux visiteurs qui sont partis {#email-to-visitors-who-have-left}
+
+Dans le chat, un visiteur peut laisser une adresse e-mail pour recevoir les réponses. S’il ne voit pas une réponse, parce qu’il a fermé le chat ou quitté votre site, Upsurge la lui envoie par e-mail :
+
+- L’envoi a lieu 60 secondes après chaque réponse qu’il n’a pas vue dans le chat, ou dès qu’il s’en va.
+- Lorsqu’il s’en va, toutes les réponses qu’il n’a pas vues partent dans un seul e-mail. Une réponse déjà vue, ou déjà envoyée par e-mail, n’est jamais renvoyée.
+- L’expéditeur de l’e-mail est « *Votre site* via Upsurge », et le message invite le visiteur à répondre dans le chat. Les réponses à l’e-mail ne sont pas lues.
+- Si les e-mails envoyés à l’adresse sont rejetés, les réponses restent dans le chat jusqu’à ce que le visiteur donne une autre adresse. L’adresse rejetée n’est plus acceptée pour ce ticket et, après trois adresses rejetées, aucune ne l’est.
+- Un visiteur peut supprimer son adresse à tout moment, même une fois le ticket résolu.
+
+Un ticket avec une adresse affiche **Les réponses que le visiteur ne voit pas dans le chat lui sont aussi envoyées par e-mail**. Les membres de l’équipe qui ont accès à la Boîte de réception du support peuvent voir l’adresse de réponse sur le ticket.
+
+## Répondre plutôt dans Zendesk ou Intercom {#answer-in-zendesk-or-intercom-instead}
+
+Si votre équipe travaille déjà dans Zendesk ou Intercom, les chats peuvent y arriver plutôt que dans la Boîte de réception du support. Le visiteur reste dans le chat de votre site et ne remarque aucune différence. Votre équipe répond dans ce service d’assistance (helpdesk), et ses réponses apparaissent dans le chat.
+
+1. Connectez Zendesk ou Intercom sous **Intégrations** ([Connexions tierces](/integrations/third-party-connections)).
+2. Ouvrez le chatbot, allez dans **Actions** et activez **Transmettre à votre équipe** avec **Votre équipe répond dans ce chat**.
+3. Sous **Où votre équipe répond**, choisissez votre compte Zendesk ou Intercom au lieu de **Boîte de réception du support**, puis enregistrez. Toutes les connexions Zendesk et Intercom sont listées ; celles qui doivent être reconnectées restent grisées jusqu’à ce que vous le fassiez sous **Intégrations**. Si vous n’en avez aucune, l’éditeur affiche un lien vers **Intégrations**. Si **Où votre équipe répond** ne s’affiche pas, le transfert vers un service d’assistance n’est pas encore disponible pour votre compte, et les chats arrivent dans la Boîte de réception du support.
+
+L’URL de la politique de confidentialité reste obligatoire. Un changement de choix s’applique aux nouveaux chats ; un chat déjà transmis à un service d’assistance y reste aussi longtemps que la conversation est conservée, résolue ou non.
+
+Ce que voit votre équipe :
+
+- **Zendesk :** un ticket avec les tags `upsurge` et `upsurge_chat`, dont le demandeur est « Chat visitor » suivi de quatre caractères. La conversation jusque-là est une note privée. Les messages du visiteur sont des commentaires publics de ce demandeur, et les commentaires publics de vos agents arrivent dans le chat. Les notes privées restent privées.
+- **Intercom :** une conversation avec un lead nommé « Chat visitor » suivi de quatre caractères. Elle commence par le message du visiteur, et une note d’administrateur contient la conversation jusque-là. Les messages du visiteur sont des réponses du lead, et les réponses de vos administrateurs arrivent dans le chat. Les notes, les réponses des bots et celles d’Operator n’y arrivent pas.
+- Si une réponse ne contient qu’une pièce jointe, le visiteur voit une note indiquant que votre équipe a envoyé un élément qui ne peut pas être affiché. Demandez donc à vos agents de le décrire par écrit. Les réponses de plus de 4 000 caractères sont coupées.
+- Si vous résolvez le ticket Zendesk ou fermez la conversation Intercom, le chat est marqué comme résolu. Si le visiteur écrit de nouveau, il est rouvert dans le service d’assistance. Dans Zendesk, un ticket clos n’accepte plus de commentaires : le message du visiteur ouvre alors un ticket de suivi.
+- Avec un webhook qui fonctionne, les réponses arrivent en général dans un chat ouvert en 20 secondes environ. Si le webhook n’envoie plus de mises à jour, elles peuvent prendre quelques minutes.
+- Si un agent fusionne le ticket avec un autre ticket Zendesk du même visiteur, le chat suit la fusion. Si l’autre ticket correspond à un autre chat ouvert du visiteur, c’est ce chat qui garde la conversation, et le premier est marqué comme résolu. Si le visiteur écrit de nouveau dans le premier, répondez dans la Boîte de réception du support. La fusion ne déclenche pas de notification d’échec de connexion.
+
+L’adresse e-mail que le visiteur laisse éventuellement pour recevoir les réponses reste chez Upsurge et n’est jamais envoyée à votre service d’assistance. Ainsi, celui-ci ne lui écrit pas en double : Upsurge lui envoie par e-mail les réponses qu’il a manquées, comme décrit plus haut, et votre service d’assistance n’a aucune adresse à laquelle envoyer ses propres notifications.
+
+Dans la Boîte de réception du support, ces chats restent listés avec la mention **Traité dans Zendesk** ou **Traité dans Intercom** et un lien vers le service d’assistance. Ils y sont en lecture seule, pour que les réponses partent d’un seul endroit. Votre équipe ne reçoit pas de notifications d’Upsurge à leur sujet, car votre service d’assistance prévient ses propres agents.
+
+<span id="intercom-webhook" />
+
+### Configurer le webhook d’Intercom {#set-up-the-intercom-webhook}
+
+Intercom ne signale une réponse à Upsurge immédiatement que si votre application Intercom lui envoie un webhook. Pour Zendesk, vous n’avez rien à faire : Upsurge le configure lui-même.
+
+1. Dans Intercom, ouvrez l’application que vous avez connectée sous **Developer Hub**, puis **Webhooks**.
+2. Comme URL de point de terminaison, indiquez l’**URL du webhook** affichée sur votre connexion Intercom, sous **Intégrations** (utilisez **Copier l’URL**).
+3. Abonnez-vous à ces sujets : `conversation.user.created`, `conversation.user.replied`, `conversation.admin.replied`, `conversation.admin.closed`, `conversation.admin.opened`, `contact.user.created` et `contact.user.updated`.
+4. Si la connexion utilise un jeton d’accès privé, ajoutez-y aussi le secret client de l’application. Upsurge peut ainsi vérifier que chaque webhook vient bien d’Intercom.
+5. Si vous avez créé la connexion avant l’ajout de `conversation.admin.closed` et de `conversation.admin.opened`, abonnez-vous aussi à ces deux sujets. Sinon, la fermeture et la réouverture d’une conversation mettent quelques minutes à atteindre le chat.
+
+L’éditeur affiche un avertissement sous un compte Intercom tant qu’Upsurge n’a pas reçu de webhook de ce compte au cours des 30 derniers jours. Envoyez une réponse de test dans un chat pour le faire disparaître. En attendant, le chat fonctionne quand même, mais plus lentement.
+
+### Si le service d’assistance est injoignable {#if-the-helpdesk-cant-be-reached}
+
+Le visiteur n’est jamais laissé en attente. Le chat passe dans la Boîte de réception du support, comme un ticket ordinaire, si Upsurge ne peut pas créer le ticket ou la conversation, ne parvient pas à envoyer un message pendant 10 minutes ou constate que le ticket ou la conversation a été supprimé, ou si votre connexion est déconnectée ou refusée. Vous recevez une notification **Échec du transfert vers le service d’assistance** (au maximum une par connexion et par jour), votre équipe reçoit la notification habituelle de nouveau ticket, et la boîte de réception en indique la raison au-dessus de la conversation. Si le service d’assistance est resté injoignable pendant 10 minutes, Upsurge essaie aussi d’y laisser une note privée indiquant que le chat a été déplacé. Ce déplacement est définitif : le chat ne retourne pas dans le service d’assistance, mais la prochaine conversation du visiteur y sera reliée normalement une fois la connexion rétablie. Reconnectez-vous sous **Intégrations**.
+
+### Confidentialité et effacement {#privacy-and-erasure}
+
+Tout ce que reçoit le service d’assistance est expurgé de la même façon que dans votre Boîte de réception du support, puis envoyé à votre propre compte Zendesk ou Intercom sur votre instruction. Le visiteur n’y apparaît que sous le nom « Chat visitor » avec un identifiant opaque, sans nom ni adresse e-mail.
+
+Lorsqu’un client est effacé dans Upsurge, sa conversation et le lien de celle-ci vers le service d’assistance sont supprimés ici. Le ticket ou la conversation qui se trouve déjà dans votre service d’assistance vous appartient : supprimez-le là-bas. Il en va de même pour les chats qui vous ont été envoyés par e-mail ou par webhook.
+
+## Autorisations {#permissions}
+
+Un rôle personnalisé peut avoir la zone **Boîte de réception du support** à l’un de ces deux niveaux :
+
+| Niveau | Permet de |
+| --- | --- |
+| **Lecture seule** | Voir les tickets et les conversations |
+| **Lire et écrire** | Répondre également, et modifier le statut, la priorité et l’attribution |
+
+Les propriétaires et les administrateurs peuvent faire tout cela. Choisissez **Lecture seule** pour une personne qui doit seulement suivre les conversations. Consultez [Équipe et rôles](/workspace/team-and-roles).

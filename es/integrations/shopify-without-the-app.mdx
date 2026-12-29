@@ -1,0 +1,241 @@
+---
+title: "Conectar Shopify sin la app"
+sidebarTitle: "Shopify sin la app"
+description: "Añada un único fragmento de código a su tema de Shopify para usar recomendaciones, ventanas emergentes, chatbots y Añadir al carrito sin instalar una app."
+keywords: ["Shopify","Shopify Manual Tag","script","theme.liquid","Google Tag Manager","aviso de cookies","añadir al carrito","recomendaciones"]
+---
+
+Puede usar Upsurge en una tienda de Shopify sin instalar una app. Para ello, añada a su tema un script corto, que en Upsurge se llama **el código**. En Upsurge, esta forma de conectar se llama **Shopify Manual Tag**.
+
+## La app o el código {#the-app-or-the-code}
+
+| | App Upsurge | El código |
+| --- | --- | --- |
+| Configuración | Instale la app, vincúlela y actívela en su tema. | Pegue el código una vez, añada webhooks y suba sus productos. |
+| Ventanas emergentes y chatbots | Sí | Sí |
+| Recomenda&shy;ciones en una página | Bloques que usted coloca en el editor de temas de Shopify | Una página y un lugar que usted elige en Upsurge |
+| Añadir al carrito | Sí | Sí |
+| Productos | Los envía la app. | La exportación de productos de Shopify y [sus propios webhooks](/es/integrations/shopify-products) |
+| Pedidos | Los envía la app. | [Sus propios webhooks](/es/integrations/shopify-orders) |
+| Descuentos en packs | Sí | No, los packs se venden a su precio normal |
+| Códigos de descuento, clientes y segmentos de clientes de Shopify | Se pueden importar | No |
+| Clientes que han iniciado sesión en su tienda | Se reconocen | No se reconocen |
+| Facturación | A través de Shopify | Directamente con Upsurge |
+
+- **Elija la app** si quiere descuentos en packs o los datos de clientes de Shopify en Upsurge.
+- **Elija el código** si no quiere instalar una app o si su cuenta de Upsurge no puede usarla. Una cuenta que paga directamente a Upsurge o que tiene varios sitios [no puede vincular la app](/es/integrations/shopify-orders#move-to-the-upsurge-app).
+
+Puede [pasarse a la app más adelante](#move-to-the-upsurge-app). Upsurge no ofrece **Shopify Manual Tag** si su cuenta está vinculada a la app o si se registró desde la app.
+
+## Añadir el código {#add-the-code}
+
+<Steps>
+  <Step title="Elija Shopify Manual Tag">
+    En Upsurge, abra **Panel → Sitios** y seleccione **Agregar sitio**. En **URL del sitio web**, escriba la dirección en la que los clientes visitan su tienda, tal como la muestra el navegador. En **Plataforma de integración**, elija **Shopify Manual Tag**. Si está configurando una cuenta nueva, hará la misma elección en el último paso de la configuración.
+
+    ¿Su tienda ya está en Upsurge como sitio de Shopify? Abra **Editar sitio** desde su menú, elija **Shopify Manual Tag** en **Cómo se conecta Shopify** y seleccione **Guardar cambios**.
+
+    `yourstore.com` también cubre direcciones como `www.yourstore.com` y `de.yourstore.com`, pero `www.yourstore.com` solo se cubre a sí misma. Otro dominio, como `yourstore.de`, no queda cubierto.
+  </Step>
+  <Step title="Copie el código">
+    Upsurge muestra el código en cuanto usted añade el sitio o termina la configuración. Seleccione **Copiar código**.
+
+    Más adelante lo encontrará en la página Sitios, en la tarjeta **Añade el código a tu tema**. Si tiene varios sitios, se llama **Añade el código al tema de** y el nombre del sitio. Cuando Upsurge ya ha visto el código, la tarjeta aparece cerrada. Ábrala para volver a copiar el código.
+  </Step>
+  <Step title="Péguelo en su tema">
+    En Shopify, abra **Tienda online > Temas** (Online Store > Themes). Abra el menú del tema que su tienda usa ahora, seleccione **Editar código** (Edit code) y abra el archivo **theme.liquid**. Pegue el código justo antes de `</body>`, cerca del final del archivo, y guarde.
+
+    Si nunca ha editado un tema, duplíquelo antes. Así tendrá una copia a la que volver.
+  </Step>
+</Steps>
+
+Después, [compruebe que funciona](#see-that-it-works).
+
+### Con Google Tag Manager {#with-google-tag-manager}
+
+Si Google Tag Manager ya está en su tema, puede añadir el código ahí:
+
+1. Abra **Etiquetas** (Tags), seleccione **Nueva** (New) y luego **Configuración de la etiqueta** (Tag Configuration), y elija **HTML personalizado** (Custom HTML).
+2. Pegue el código completo de la tarjeta.
+3. Elija un activador que se ejecute en todas las páginas.
+4. Guarde la etiqueta y publique su contenedor.
+
+La etiqueta no necesita una regla de consentimiento propia, porque el código sigue por sí solo su aviso de cookies.
+
+<Warning>
+Esto no funciona si añadió Google Tag Manager a Shopify como píxel personalizado. Shopify mantiene los píxeles personalizados separados de las páginas de su tienda. En ese caso, pegue el código en su tema.
+</Warning>
+
+Añada el código en un solo lugar: en su tema o en un gestor de etiquetas. Si está en los dos, nada se cuenta dos veces, porque solo se ejecuta el primero. Pero con uno basta, y es más fácil de quitar.
+
+## Comprobar que funciona {#see-that-it-works}
+
+1. Abra su tienda en su propia dirección, no en una vista previa del tema.
+2. Acepte todas las opciones del aviso de cookies, si aparece. Antes de eso, el código no informa de nada.
+3. Vuelva a la página Sitios y recárguela.
+
+| La tarjeta dice | Qué significa |
+| --- | --- |
+| **Aún no hemos visto tu código.** | Todavía no se ha registrado ninguna visita. Repase la lista de abajo. |
+| **Visto hoy en**, **Visto ayer en** o **Visto en**, con su dirección y, en el último caso, una fecha | El código funciona. |
+| **No hemos visto tu código en los últimos 14 días.** | Puede que el código ya no esté, por ejemplo después de cambiar de tema. También puede significar que no vino nadie que aceptara el aviso de cookies. Compruebe que el código siga en su tema y luego abra usted su tienda. |
+
+La tarjeta indica el día, no la hora. Upsurge anota una visita más o menos una vez al día, así que la tarjeta puede decir «ayer» aunque hoy haya venido alguien.
+
+Si el código no se ve, compruebe lo siguiente:
+
+- **El tema:** el código está en el tema que su tienda usa ahora, no en un borrador ni en una copia, y usted guardó el archivo.
+- **La dirección:** la **URL del sitio web** que escribió en Upsurge [cubre la dirección](#add-the-code) en la que los clientes visitan su tienda. Puede cambiarla en **Editar sitio**.
+- **El propio código:** está completo, se copió de la tarjeta de este sitio y contiene `platform: 'shopify'`.
+- **El aviso de cookies:** usted aceptó todas las opciones. Si el aviso es de otra app, esta tiene que [comunicárselas a Shopify](#privacy).
+- **No hay aviso de cookies:** si Shopify está configurado para pedir consentimiento en su región pero no aparece ningún aviso, nadie puede aceptar y el código no se ve nunca. En Shopify, active el aviso en **Configuración > Privacidad del cliente > Cookie banner** (Settings > Customer privacy > Cookie banner). Para ello necesita una política de privacidad publicada.
+- **Google Tag Manager:** usted publicó el contenedor y no está en un píxel personalizado.
+
+### Vistas previas del tema {#theme-previews}
+
+Abrir una vista previa del tema no basta para que la tarjeta dé el código por visto, porque puede que no sea el tema que ven sus clientes. Las vistas previas funcionan en la dirección `myshopify.com` de su tienda. Si esa es también la **URL del sitio web** de su sitio, Upsurge no puede distinguirlas. El código funciona en una vista previa cuando Upsurge ya ha recibido un primer mensaje de [sus webhooks](/es/integrations/shopify-orders). Basta con una prueba de Shopify. Lo que haga en una vista previa cuenta en sus cifras.
+
+## Conectar sus pedidos y productos {#connect-your-orders-and-products}
+
+El código no trae pedidos ni productos. Ambos se conectan en la página Sitios, debajo del código, y necesita los dos: sin productos, Upsurge no tiene nada que recomendar; sin pedidos, no puede mostrarle lo que vendió.
+
+1. [Conecte sus pedidos](/es/integrations/shopify-orders).
+2. [Traiga sus productos](/es/integrations/shopify-products). Usan la misma dirección y el mismo secreto de firma.
+
+## Privacidad {#privacy}
+
+El código sigue el aviso de cookies de su propia tienda. Pregunta a Shopify qué permite el visitante, también donde su tienda no muestra ningún aviso. Shopify responde según la elección del visitante y la configuración de privacidad del cliente de su tienda. Si no hay respuesta, no se permite nada.
+
+Antes de que un visitante acepte, el código no guarda nada en su navegador. Aparte de cargar sus propios archivos, envía una sola solicitud a Upsurge para preguntar qué configuración tiene su sitio. La solicitud indica el sitio, no el visitante.
+
+| El visitante permite | Qué se activa |
+| --- | --- |
+| Analítica | Se registran las páginas vistas, los productos vistos y los cambios en el carrito. Los pedidos se pueden vincular a la visita. |
+| Personalización, que Shopify también llama preferencias | [Las recomendaciones en sus páginas](#where-recommendations-show) |
+| Personalización y marketing | Las ventanas emergentes y los chatbots |
+
+Para vincular un pedido a una visita, el código pone en el carrito una nota corta llamada `__upsurge_journey__`. Los productos que Upsurge añade al carrito llevan la nota `_upsurge`. Ninguna de las dos dice quién es el cliente. Los pedidos solo se vinculan mientras **Atribución de ingresos** esté activada en **Editar sitio**. Se activa al guardar el [secreto de firma](/es/integrations/shopify-orders).
+
+**Cuando un visitante cambia de opinión,** el código lo aplica al momento:
+
+- Si acepta más tarde, el código empieza entonces.
+- Si retira su consentimiento, el código detiene lo que ya no está permitido y lo quita de la página. También borra lo que había guardado en su navegador y, si no se permite la analítica, quita la nota del carrito. Comunica una vez a Upsurge que el visitante retiró su consentimiento, para que un pedido posterior no se vincule a esa visita. Lo que se contó antes se queda en sus cifras.
+
+Si su tienda está abierta en varias pestañas, retirar el consentimiento en una vale también para las demás. Si el visitante acepta en una pestaña, las demás empiezan con la siguiente página que abra.
+
+<Note>
+Si usa un aviso de cookies de otra app, esta tiene que comunicar a Shopify la elección del visitante. El código no lee otros avisos.
+</Note>
+
+## Añadir al carrito {#add-to-cart}
+
+Con **Permitir que Upsurge añada productos al carrito**, los clientes pueden añadir productos desde las recomendaciones, las ventanas emergentes y el chatbot sin abrir la página del producto. Al principio, el interruptor está desactivado. Lo encuentra en la tarjeta del código, donde se guarda al momento, y en **Editar sitio**. Las páginas que ya están abiertas aplican el cambio cuando se vuelven a cargar.
+
+Cuando está activado:
+
+- Las tarjetas de producto muestran **Añadir al carrito** en lugar de **Ver producto**. Si un producto tiene opciones, como la talla, el cliente elige primero.
+- Después de añadirlo, la tarjeta muestra **Añadido** con **Deshacer** y **Ver carrito** durante unos segundos. **Deshacer** solo quita lo que puso el botón de Upsurge.
+- Los packs muestran **Añadir todo al carrito**.
+- El chatbot puede añadir un producto cuando un cliente lo pide.
+
+En las ventanas emergentes y los chatbots, puede mantener **Ver producto** en las tarjetas con **Botón de la tarjeta**.
+
+El botón usa el carrito de su propia tienda, así que se aplican las reglas de esta. Si un producto está agotado o supera un límite, Shopify lo rechaza y la tarjeta muestra el motivo que da Shopify. Si el producto no se puede añadir de ninguna manera, la tarjeta enlaza a su página. Un pack se añade completo o no se añade. Los productos que Shopify marca como tarjetas de regalo y los que tienen más de 100 variantes enlazan a su página.
+
+Justo después de activarlo, el interruptor puede decir **Activado, pero aún no se ha encontrado ninguna conexión con el carrito en tu sitio**. Abra su tienda, acepte todas las opciones del aviso de cookies y recargue la página Sitios. El mensaje vuelve a aparecer si Upsurge pasa siete días sin recibir nada del carrito de su tienda.
+
+## Dónde se muestran las recomendaciones {#where-recommendations-show}
+
+Las ventanas emergentes y los chatbots no necesitan un lugar en su tema. Una campaña de recomendaciones, sí. Abra la campaña en **Panel → Recomendaciones**. En **Detalles**, elija primero el **Sitio web**, porque **Dónde se muestra** solo aparece para un sitio con **Shopify Manual Tag**. Después, elija una **Página** y un **Lugar**:
+
+| Página | Lugares ya preparados |
+| --- | --- |
+| **Página de inicio** | **Encima del pie de página** |
+| **Páginas de producto** | **Debajo de los detalles del producto**, **Encima del pie de página** |
+| **Página del carrito** | **Debajo de los artículos del carrito**, **Encima del pie de página** |
+
+**Debajo de los artículos del carrito** está entre los artículos y el total en Dawn, el tema de Shopify, y debajo de todo el carrito en Horizon.
+
+Comprobamos los lugares en el código de estos dos temas y en una tienda de prueba con un tema basado en Dawn. Con cualquier otro tema, o con uno que haya modificado, mire lo que dice Upsurge sobre el lugar después de activar la campaña.
+
+**Un lugar propio:** elija **En otro punto de la página** y escriba un **Selector CSS**. Es un texto corto que señala una parte de su página, por ejemplo `#reviews`. En **Posición**, elija si las recomendaciones van antes de esa parte, después o dentro de ella. Si no tiene un selector, pregunte a quien se ocupe de su tema.
+
+**Una campaña activa por lugar:** si otra campaña activa ocupa el lugar, Upsurge le dice cuál es cuando activa la nueva. Ponga en pausa la otra campaña o elija otro lugar.
+
+**Por ahora, en ninguna:** la campaña no se muestra por sí sola en ninguna página. Aun así, puede usarla en una ventana emergente.
+
+### Lo que dice Upsurge sobre un lugar {#what-upsurge-says-about-a-spot}
+
+Upsurge busca el lugar cuando un visitante que permite la personalización abre la página. Para comprobarlo usted, use el enlace que hay debajo del mensaje y acepte todas las opciones del aviso de cookies. En el caso de la página del carrito, ponga antes un producto en el carrito.
+
+| Mensaje | Qué significa |
+| --- | --- |
+| **Buscaremos este lugar cuando la campaña esté activa.** | Active primero la campaña. |
+| **Se aplicará cuando guardes los cambios.** | Eligió otra página u otro lugar y todavía no ha guardado. |
+| **Aún no lo hemos visto.** | Nadie que permita la personalización ha abierto esta página desde que activó la campaña o cambió su lugar. Ábrala usted y vuelva aquí. |
+| **Se muestra en tu tienda.** | Su tema tiene el lugar. |
+| **No hemos encontrado el lugar en tu tema.** | La campaña no se muestra ahí. Elija otro lugar. |
+| **Sin noticias en los últimos 14 días.** | Abra la página para comprobar que la campaña se sigue mostrando. |
+
+### Lo que ven los clientes {#what-customers-see}
+
+Las recomendaciones usan el tipo de letra y el color de texto de su tema, con el encabezado «También te puede gustar» en el idioma de la página: inglés, español, francés o alemán. Si la campaña tiene un encabezado propio, se muestra ese. Los precios solo se muestran si el cliente paga en la moneda de sus productos.
+
+No aparece nada, y la página se queda como estaba, si:
+
+- el visitante no permitió la personalización o no está en la audiencia de la campaña;
+- no hay productos que mostrar o, en la página del carrito, el carrito está vacío;
+- su tema no tiene el lugar.
+
+## Lo que el código no puede hacer {#what-the-code-cant-do}
+
+Para esto necesita la [app Upsurge](/es/integrations/shopify):
+
+- **Descuentos en packs.** Los packs se venden a los precios normales de sus productos. El editor no ofrece ningún descuento.
+- **Importar los códigos de descuento de Shopify.** Aun así, puede escribir usted los códigos en las ventanas emergentes y los chatbots.
+- **Importar clientes y segmentos de clientes** desde Shopify.
+- **Reconocer a los clientes** que inician sesión en su tienda.
+- **Bloques en el editor de temas.** En su lugar, las recomendaciones van a un lugar de la página de inicio, de las páginas de producto o de la página del carrito. No se muestran en un carrito que se abre desde un lateral. [Smart Search](/developers/sdk/smart-search) y las [superposiciones integradas](/es/overlays#overlay-types) necesitan código adicional en su tema.
+- **Contar los procesos de pago que inician los clientes y las búsquedas** en el buscador de su propio tema.
+
+Además, algunas cosas funcionan de otra manera:
+
+- El código solo se ejecuta en su tema. No se ejecuta en la pantalla de pago de Shopify ni en una tienda que no use un tema de Shopify.
+- Si los clientes usan los botones de su propio tema para cambiar el carrito, Upsurge lo cuenta cuando abren la página siguiente. Puede perderse un cambio hecho justo antes del pago.
+- Sus pedidos no dicen quién compró algo. Por eso, **Comprados juntos con frecuencia** no tiene en qué basarse y muestra productos populares.
+
+Las páginas sobre [pedidos](/es/integrations/shopify-orders) y [productos](/es/integrations/shopify-products) explican qué no incluyen sus webhooks ni la exportación.
+
+## Pasarse a la app Upsurge {#move-to-the-upsurge-app}
+
+Más adelante puede vincular la app al mismo sitio, [con estas condiciones](/es/integrations/shopify-orders#move-to-the-upsurge-app). Sus campañas se mantienen. Después de vincularla:
+
+1. Quite el código de su tema o de su gestor de etiquetas. Con la app ya no hace falta. Si lo deja, el código cede el recuento a la app.
+2. Active **Upsurge storefront** en **App embeds**, en su tema. [Las ventanas emergentes y los chatbots lo necesitan](/es/integrations/shopify#7-turn-on-and-configure-upsurge-storefront).
+3. Añada un [bloque Upsurge recommendations](/es/integrations/shopify#8-add-an-upsurge-recommendations-block) por cada campaña que tenía un lugar. Con la app, los lugares no tienen efecto.
+4. Siga los pasos para sus [pedidos](/es/integrations/shopify-orders#move-to-the-upsurge-app) y [productos](/es/integrations/shopify-products#move-to-the-upsurge-app).
+
+## Quitar el código {#remove-the-code}
+
+1. En Shopify, vuelva a abrir **theme.liquid**, borre el código y guarde. Si usó Google Tag Manager, elimine la etiqueta y publique su contenedor.
+2. Elimine los webhooks que añadió para los pedidos y los productos. Hasta entonces, Shopify los seguirá enviando a Upsurge.
+
+Las ventanas emergentes, los chatbots y las recomendaciones desaparecen en la siguiente página que abra un visitante, y no se registran más visitas. El código no hizo ningún otro cambio en su tema. Sus informes se quedan en Upsurge. A los 14 días, la tarjeta de la página Sitios dice que no ha visto su código. En ese caso, es lo correcto.
+
+## Preguntas {#questions}
+
+### ¿Tengo que volver a añadir el código cuando cambio de tema? {#do-i-have-to-add-the-code-again-when-i-change-my-theme}
+
+Sí, si lo pegó en el tema. El código pertenece a un solo tema. Cuando publique otro, añádalo también ahí. Después de actualizar un tema, compruebe que el código sigue ahí.
+
+### ¿El código hace más lenta mi tienda? {#does-the-code-slow-down-my-store}
+
+Sus páginas no lo esperan. El navegador lo carga en paralelo con el resto de la página.
+
+### ¿Puedo usar el mismo código en dos tiendas? {#can-i-use-the-same-code-for-two-stores}
+
+No. Cada sitio de Upsurge tiene su propio código, que solo funciona en las direcciones de ese sitio. Añada un sitio por cada tienda.
+
+### ¿Puedo volver de la app al código? {#can-i-go-back-from-the-app-to-the-code}
+
+Sí, después de desinstalar la app. Necesita un plan que pague directamente a Upsurge. El sitio no cambia por sí solo: vuelva a elegir **Shopify Manual Tag** en **Cómo se conecta Shopify**. Los productos de la app se eliminan cuando la desinstala. Por eso, suba una exportación nueva y vuelva a elegir los productos en sus campañas.

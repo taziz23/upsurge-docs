@@ -1,0 +1,220 @@
+---
+title: "Overlay-Kampagnen"
+sidebarTitle: "Overlays"
+description: "Erstellen Sie ein Overlay mit einer bebilderten Anleitung. Danach prüfen, aktivieren, steuern und messen Sie Popups und eingebettete Kampagnen."
+keywords: ["Overlays","Popup","Kampagne","Targeting","eingebettetes Overlay","Shopify"]
+icon: "panels-top-left"
+"og:image": "/images/creating-overlays/block_write-message.png"
+---
+
+Overlays zeigen über das Browser-SDK Popups, Slide-ins, Banner, Vollbildansichten, Benachrichtigungen und eingebettete Inhalte auf den Websites, für die Sie sie bestimmen. Der Inhalt besteht aus Blöcken wie Formularen, Angeboten, Quiz und Produktempfehlungen.
+
+Erstellen Sie ein Willkommens-Popup, das Ihre Kollektion vorstellt und Besucher auf eine vorhandene Seite Ihres Shops führt. Dieses Beispiel verwendet einen Textblock und eine Schaltfläche, eine kurze Verzögerung und zurückhaltende Häufigkeitslimits.
+
+## Bevor Sie beginnen {#before-you-start}
+
+- Sie brauchen eine Upsurge-Website, die mit dem gewünschten Shop verbunden ist, und die Berechtigung, Kampagnen zu erstellen.
+- Installieren Sie das [Upsurge-Skript im Shop](/de/getting-started/connect-storefront). Bei Shopify schließen Sie die [Anleitung zur Shopify-App](/de/integrations/shopify) ab und schalten den App-Embed „Upsurge storefront“ in dem Theme ein, das Sie testen. Wenn Sie die App nicht verwenden, [fügen Sie den Code ein](/de/integrations/shopify-without-the-app).
+- Testen Sie mit einem Besucher, der [in Personalisierung und Marketing eingewilligt](/developers/sdk/identity-and-privacy) hat. Die Installation allein reicht nicht aus, damit ein Overlay erscheinen kann.
+- Halten Sie die vollständige Adresse einer veröffentlichten Kollektion oder einer anderen Zielseite bereit. Ersetzen Sie die Beispieladresse durch Ihre eigene.
+
+Die folgenden Abbildungen sind aus dem Quellcode nachgebaute Beispiele der Oberfläche, keine echten Bildschirmfotos. Shop und Kampagne sind erfunden, die Bedienelemente entsprechen dem aktuellen Dashboard. Wählen Sie eine Abbildung aus, um sie in voller Größe zu sehen.
+
+## Kampagne erstellen {#create-the-campaign}
+
+### 1. Popup-Kampagne beginnen {#1-start-a-popup-campaign}
+
+Öffnen Sie **Dashboard → Kampagnen**, wählen Sie **Kampagne erstellen** und dann **Überlagerung**. Wählen Sie unter **Wählen Sie einen Overlay-Typ** den Typ **Popup** und fahren Sie fort. Zur Auswahl stehen außerdem **Einschiebbar**, **Banner**, **Vollbild**, **Benachrichtigung** und **Eingebettet**. Der Typ steht nach dem Erstellen fest. Wenn Sie einen anderen brauchen, legen Sie eine neue Kampagne an.
+
+### 2. Website und Ausgangslayout wählen {#2-choose-your-site-and-starting-layout}
+
+Wählen Sie im Schritt **Website** unter **Website** Ihren Shop aus. Gibt es nur eine verfügbare Website, ist sie bereits ausgewählt. Gehen Sie weiter zu **Vorlage** und wählen Sie für dieses Beispiel **Beginnen Sie bei Null** oder eine Vorlage, die zum gewählten Overlay-Typ passt. Ist keine Website verfügbar, nutzen Sie zuerst **Website erstellen**.
+
+### 3. Nachricht und Schaltfläche mit Ziel hinzufügen {#3-add-a-message-and-a-destination-button}
+
+Fügen Sie unter **Design** mit **Block hinzufügen** einen Block **Text** mit „Entdecken Sie Ihr neues Lieblingsstück“ und eine **Schaltfläche** mit der Beschriftung „Zur Kollektion“ hinzu. Wählen Sie die Schaltfläche aus, stellen Sie unter **Aktion** die Option **URL öffnen** ein und tragen Sie unter **URL** die vollständige Adresse Ihrer vorhandenen Kollektionsseite ein. Dieses Beispiel bietet keinen Rabatt an und fragt keine E-Mail-Adresse ab.
+
+![Nachricht und Schaltfläche mit Ziel hinzufügen](/images/creating-overlays/block_write-message.png)
+
+### 4. Design auf Desktop und Mobilgeräten prüfen {#4-check-the-design-on-desktop-and-mobile}
+
+Unter **Einfach** bearbeiten Sie die Inhaltsblöcke, unter **Fortgeschritten** das Aussehen des Overlays. Wechseln Sie zwischen **Desktop-Vorschau** und **Mobil**, prüfen Sie Zeilenumbrüche und Größe der Schaltfläche und achten Sie darauf, dass sich das Overlay leicht schließen lässt. Wenn Sie stattdessen ein Formular verwenden, stellen Sie zuerst die Felder und die Übermittlung fertig und testen Sie vor dem Start die Danke-Ansicht.
+
+### 5. Festlegen, wann das Popup erscheint {#5-choose-when-the-popup-appears}
+
+Fügen Sie unter **Auslöser** einen Auslöser hinzu und wählen Sie **Sofort**. Setzen Sie dann **Verzögerung (ms, optional)** auf 3000, damit das Popup nach drei Sekunden erscheint. Wenn Sie weitere Auslöser hinzufügen, genügt bei **JEDER Auslöser (ODER)** ein einziger zutreffender. Bei **ALLE Trigger (UND)** müssen alle zutreffen. Eine leer begonnene Kampagne braucht mindestens einen Auslöser, bevor Sie sie aktivieren können.
+
+### 6. Festlegen, wo es erscheint und wie oft {#6-choose-where-it-appears-and-limit-repeats}
+
+Beginnen Sie unter **Targeting** ohne Regeln für Zielgruppen, Seiten oder Geräte. So kommt jeder Besucher infrage, der die übrigen Bedingungen erfüllt. Fügen Sie Regeln nur hinzu, wenn Sie eine bestimmte Einschränkung brauchen. Lassen Sie **Pro Sitzung** auf 1, **Pro Tag** auf 1, **Pro Leben** auf 3 und **Abklingzeit (Min.)** auf 5. Lassen Sie Start- und Enddatum unter **Zeitplan** für dieses Beispiel leer, damit die Kampagne ab der Aktivierung erscheinen kann.
+
+![Festlegen, wo das Popup erscheint und wie oft es sich wiederholt](/images/creating-overlays/block_set-targeting.png)
+
+#### Wenn Sie die Zielgruppe enger fassen müssen {#when-you-need-narrower-targeting}
+
+- Mit „Seite“ → „Seitenregel hinzufügen“ und dann „Seiten einschließen“ oder „Seiten ausschließen“ bestimmen Sie, auf welchen URLs das Overlay erscheinen kann. Prüfen Sie eine Seite, die passt, und eine, die nicht passt.
+- In einem Seitenmuster steht `*` für einen Teil des Pfads und `**` für beliebig viele: `/products/*` umfasst jede Produktseite, `/**` jede Seite. `/*` umfasst nur Seiten der obersten Ebene wie `/cart`, also keine Produkt- und Kollektionsseiten.
+- Mit „Gerät“ → „Geräteregel hinzufügen“ schränken Sie die Geräte ein, mit „Zielgruppenregel hinzufügen“ wählen Sie eine gespeicherte Zielgruppe. Eine Zielgruppenregel zeigt das Overlay nur Besuchern, die schon zu dieser Zielgruppe gehören. Neue Besucher und alle, für die Upsurge noch keinen Verlauf hat, sehen es nicht (siehe [Zielgruppenregeln schließen neue Besucher aus](#audience-rules-keep-out-new-visitors)).
+- „Besucher muss übereinstimmen“ verknüpft Regelgruppen: Bei „Alle Regelgruppen“ muss jede eingerichtete Gruppe zutreffen, bei „Jede Regelgruppe“ genügt eine zutreffende Gruppe.
+- Wenn Sie eine Kampagne planen, muss das Enddatum nach dem Startdatum liegen. Der Editor zeigt, in welcher Zeitzone die Daten gelten (die Ihres Browsers), und warnt, wenn das Enddatum schon vorbei ist, weil die Kampagne dann nie erscheint. Die Häufigkeitslimits gelten auch im geplanten Zeitraum.
+- Seitenregeln verwenden Pfade wie `/products/*`, keine vollständigen Webadressen, und ignorieren Abfrageparameter und den Teil nach `#`. Groß- und Kleinschreibung und ein abschließender Schrägstrich spielen keine Rolle. Ein Sprachpräfix wie `/fr/` oder `/en-ca/` ist optional, `/products/*` umfasst also auch `/fr/products/shirt`. Als Präfix zählt nur ein Sprachcode: `/tv/products/shirt` ist nicht enthalten. Der Editor kennzeichnet Muster, die nie zutreffen können.
+- Häufigkeitslimits müssen mindestens 1 sein. Wenn eine Kampagne nicht mehr erscheinen soll, pausieren Sie sie.
+
+### 7. Kampagne benennen und als Entwurf speichern {#7-name-the-campaign-and-save-a-draft}
+
+Geben Sie unter **Überprüfen** im Feld **Kampagnenname** „Willkommen – Kollektion entdecken“ ein und prüfen Sie die **Website**. Lassen Sie **Priorität** für dieses Beispiel auf 0. Sind mehrere Overlays gleichzeitig bereit, erscheint zuerst das mit der höheren Priorität. Die anderen warten, bis es geschlossen wird. Ein geöffnetes Overlay wird nie unterbrochen. Der Editor zeigt auch, wie viele andere aktive Overlays auf derselben Website erscheinen können. Mit **Entwurf speichern** bleibt die Kampagne inaktiv, während Sie sie prüfen. Ein Entwurf darf unvollständig sein, braucht aber eine Website.
+
+![Kampagne benennen und als Entwurf speichern](/images/creating-overlays/block_review-save.png)
+
+### 8. Aktivieren, wenn die Kampagne fertig ist {#8-activate-when-the-campaign-is-ready}
+
+Öffnen Sie den gespeicherten Entwurf wieder, schließen Sie die Bearbeitung ab und wählen Sie **Änderungen speichern**, bevor Sie auf **Aktivieren** klicken. Solange es nicht gespeicherte Änderungen gibt, können Sie nicht aktivieren. Wenn Sie noch im Schritt **Überprüfen** der neuen Kampagne sind, nutzen Sie stattdessen **Speichern und aktivieren**. Beheben Sie zuerst alle gemeldeten Fehler und aktivieren Sie die Kampagne nur, wenn Sie wirklich starten möchten: Ohne ein Startdatum in der Zukunft kann sie sofort erscheinen.
+
+### 9. Ergebnis im Shop prüfen {#9-verify-the-storefront-experience}
+
+Öffnen Sie eine passende Seite Ihres Shops am Desktop und auf einem echten Mobilgerät, erteilen Sie die nötige Einwilligung und warten Sie drei Sekunden. Prüfen Sie auf beiden Geräten die Nachricht, das Schließen und die Schaltfläche mit dem Ziel. Die Vorschau im Editor zeigt das Design, dieser Besuch zeigt, ob Anzeige und Navigation im Shop funktionieren. Wegen der Häufigkeitslimits erscheint das Popup beim wiederholten Neuladen möglicherweise nicht noch einmal.
+
+## Für ein eingebettetes Overlay {#for-an-embedded-overlay}
+
+Wählen Sie beim Erstellen der Kampagne **Eingebettet**, wenn der Inhalt in der Seite stehen soll, statt sich darüber zu öffnen. Dafür brauchen Sie neben einer aktiven Kampagne auch eine Stelle im Shop. Auslöser und Häufigkeitslimits gelten für eingebettete Inhalte nicht, auch wenn die Felder für die Häufigkeit im Editor sichtbar bleiben. Zielgruppe, Seite, Gerät, Einwilligung und Zeitplan bestimmen weiterhin, wer den Inhalt sehen kann.
+
+### Eingebettetes Overlay in Shopify platzieren {#place-an-embedded-overlay-on-shopify}
+
+Lassen Sie den App-Embed „Upsurge storefront“ eingeschaltet und fügen Sie im Theme-Editor den App-Block **Upsurge embedded overlay** in einen passenden Abschnitt ein. Geben Sie die ID einer aktiven eingebetteten Kampagne derselben Upsurge-Website ein, speichern Sie das Theme und besuchen Sie die Seite mit dem Block. Installation und Einrichtung des Themes beschreibt die [Anleitung zur Shopify-App](/de/integrations/shopify). Der App-Embed allein platziert keine eingebetteten Inhalte.
+
+Die Kampagnen-ID finden Sie unter „Kampagnen“: Stellen Sie den Filter „Produkt“ auf „Überlagerung“ und kopieren Sie die ID, die unter dem Kampagnennamen steht.
+
+## Wenn das Overlay nicht erscheint {#if-the-overlay-does-not-appear}
+
+- Prüfen Sie, ob die Kampagne aktiv ist, die mit diesem Shop verbundene Website verwendet und im geplanten Zeitraum liegt.
+- Prüfen Sie, ob das Upsurge-Skript im Shop installiert ist. Sehen Sie bei Shopify im angezeigten Theme nach dem App-Embed „Upsurge storefront“ oder nach [dem Code](/de/integrations/shopify-without-the-app#see-that-it-works), wenn Sie die App nicht verwenden.
+- Prüfen Sie die Einwilligung in Personalisierung und in Marketing. Besucher, die nicht in beides eingewilligt haben, sehen keine Overlays im Shop. In der EU, in Großbritannien, in Kalifornien und überall dort, wo ein Besucher nicht geortet werden kann, ist die Einwilligung standardmäßig erforderlich. Wer dort das Cookie-Banner ablehnt oder ignoriert, sieht keine Overlays. Der Editor zeigt das als Hinweis unter den Zielgruppenregeln.
+- Prüfen Sie die Einschränkungen für Seiten, Zielgruppen und Geräte sowie die Auslöser. Vielleicht ist zuerst ein anderes Overlay mit höherer Priorität geöffnet. Die übrigen warten, bis es geschlossen wird.
+- Bedenken Sie die Limits „Pro Sitzung“, „Pro Tag“, „Pro Leben“ und „Abklingzeit (Min.)“. Verwenden Sie für einen neuen Test ein neues Browserprofil und erteilen Sie die Einwilligung erneut. Das Neuladen derselben Seite setzt die Limits nicht zurück.
+- Prüfen Sie bei „Eingebettet“, ob der App-Block auf der getesteten Seite steht und die richtige Kampagnen-ID enthält.
+- Wenn die Aktivierung fehlschlägt, gehen Sie zum markierten Block oder zur markierten Einstellung zurück und vervollständigen Sie die Angaben. Eine URL-Schaltfläche braucht ein Ziel. Eine Aktion, die einen Code kopiert, braucht außerdem einen Block mit Gutscheincode.
+
+## Overlay-Typen {#overlay-types}
+
+| Typ | Verhalten |
+|---|---|
+| Popup, Slide-in (im Dashboard „Einschiebbar“), Banner, Vollbild, Benachrichtigung | Schwebende Flächen, die durch Auslöser geöffnet und durch Häufigkeitslimits begrenzt werden. |
+| Eingebettet | Erscheint mit `mountEmbeddedOverlay()` in einem Element des Shops. Auslöser und Häufigkeitslimits gelten nicht. |
+
+Der Overlay-Typ lässt sich nach dem Erstellen nicht ändern.
+
+## Blöcke {#blocks}
+
+| Gruppe | Blöcke |
+|---|---|
+| Inhalt | Text, Bild, Video, HTML |
+| Handel | Produkt, Empfehlungen, Aktuelle Produkte, Quiz |
+| Aktionen | Schaltfläche, Gutschein, Countdown, Formular |
+| Layout | Teiler, Abstandshalter, Spalten |
+
+Ein Overlay fasst bis zu 12 Blöcke, mit bis zu 6 pro Spalte. Schaltflächen können eine URL öffnen, das Overlay schließen oder einen Code kopieren. Der Block **Formular** beginnt mit einer Voreinstellung (E-Mail-Anmeldung, Kontaktanfrage, Veranstaltungsanmeldung oder Feedback) oder mit eigenen Feldern. Ein Block **Gutschein** kann einen von Hand eingegebenen Code oder einen [importierten Shop-Gutschein](/integrations/store-coupons) verwenden.
+
+Wenn Sie eine Kampagne duplizieren, entsteht ein neuer Entwurf. Wenn Sie sie im Dashboard löschen, wird sie archiviert.
+
+Wenn Ihr Arbeitsbereich Zugriff auf den [Dashboard-Assistenten](/de/getting-started/merchant-assistant) hat, können Sie einen Entwurf oder eine Änderung an ausgewählten Inhalten der Arbeitsfläche anfordern. Änderungen des Assistenten bleiben ungespeichert im Editor und lassen sich rückgängig machen. Speichern und aktivieren Sie wie gewohnt selbst.
+
+Videoblöcke verwenden MP4- oder WebM-Dateien aus der Medienbibliothek. Sie zeigen immer Bedienelemente für die Wiedergabe. Möglich sind stummes Autoplay, Endlosschleife, die Größenanpassung „Enthalten“, „Abdeckung“ oder „Füllen“, ein Posterbild und WebVTT-Untertitel über HTTPS. Eine zugängliche Beschriftung ist Pflicht, Posterbild und Untertitel sind optional. Autoplay ist stumm, damit es in allen Browsern funktioniert, und entfällt, wenn der Besucher weniger Bewegung bevorzugt. Die Ursprünge von Videos mit Untertiteln und von WebVTT-Dateien müssen anonyme Cross-Origin-Anfragen erlauben. Prüfen Sie, ob die Content Security Policy Ihres Shops beide Ursprünge in `media-src` erlaubt.
+
+## Zielgruppe bestimmen {#target-the-audience}
+
+Targeting-Bedingungen können eine gespeicherte Zielgruppe (siehe [Zielgruppen](/customers/audiences)), Seite oder URL, Gerät sowie Land, Region oder Stadt abgleichen. Legen Sie ausdrücklich fest, ob **ALLE** Bedingungen zutreffen müssen oder **JEDE** einzelne genügt. Beim Hinzufügen einer Standortregel können Sie nach jedem Land, jeder Region und jeder Stadt suchen. Upsurge ortet Besucher auf dem Server anhand ihrer IP-Adresse. Das SDK erhält weder die IP-Adresse noch den Standort des Besuchers.
+
+Das Standort-Targeting ist ungefähr. Eine IP-Adresse ordnet die meisten Besucher dem richtigen Land zu, bei Städten ist die Zuordnung weniger sicher. Betrachten Sie Stadtregeln deshalb als bestmögliche Annäherung. Solange der Standort eines Besuchers unbekannt ist, trifft eine einschließende Standortregel nicht zu: Er sieht das Overlay nicht. Eine ausschließende Standortregel nimmt ihn nicht aus: Er sieht das Overlay trotzdem. Der Editor zeigt bei jeder Regel, was gilt.
+
+Bei **Jede Regelgruppe** gilt eine Ausschlussregel nur für ihre eigene Gruppe: Besucher, die zu einer anderen Gruppe passen, sehen das Overlay trotzdem. Wählen Sie **Alle Regelgruppen**, um sie immer auszuschließen. Der Editor warnt, wenn Sie „Jede Regelgruppe“ mit einer Ausschlussregel verbinden. Wenn mehrere Intent-Signale zugleich zutreffen sollen, fügen Sie getrennte Intent-Regeln unter **Alle Regelgruppen** hinzu. Eine Intent-Regel mit mehreren ausgewählten Werten trifft auf Besucher zu, für die mindestens einer davon gilt.
+
+Dieses Produkt enthält GeoLite-Daten von MaxMind, verfügbar unter [https://www.maxmind.com](https://www.maxmind.com). Die Einwohnerzahlen der Städte, nach denen Suchergebnisse sortiert werden, stammen von [GeoNames](https://www.geonames.org) und stehen unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Mit dem optionalen Intent-Targeting können Sie Merkmale wie Kategorie, Kaufphase, Marke, Preisspanne, Produkt und Zielgruppensegment einbeziehen oder ausschließen. Nutzen Sie die Reichweitenschätzung als Orientierung und prüfen Sie das Ergebnis danach mit einer kontrollierten Zielgruppe.
+
+Zur Auswahl stehen die Zielgruppensegmente, die Upsurge aus der Aktivität in Ihrem eigenen Shop bildet, und Zielgruppen, die Sie aus einem verbundenen Tool synchronisiert haben:
+
+| Zielgruppensegment | Besucher in diesem Segment |
+|---|---|
+| **Website-Besucher - 30 Tage** | In den letzten 30 Tagen in Ihrem Shop gesehen |
+| **Produkt angesehen - 30 Tage** | Haben in den letzten 30 Tagen ein Produkt angesehen |
+| **In den Warenkorb gelegt - 14 Tage** | Haben in den letzten 14 Tagen ein Produkt in den Warenkorb gelegt |
+| **Bezahlvorgang begonnen - 14 Tage** | Haben in den letzten 14 Tagen den Bezahlvorgang begonnen |
+| **Kunden mit Kauf - 180 Tage** | Haben in den letzten 180 Tagen einen Kauf abgeschlossen |
+| **Website-Suche genutzt - 30 Tage** | Haben in den letzten 30 Tagen die Suche Ihres Shops genutzt |
+
+Ein Besucher kommt erst in diese Segmente, wenn er mit Einwilligung in die Personalisierung im Shop unterwegs war. Beim ersten Seitenaufruf gehört er daher möglicherweise noch zu keinem Segment.
+
+Sobald die Kampagne eine Website hat, zeigt die Segmentliste, wie viele Besucher dieser Website in jedem Segment sind, zum Beispiel **1.240 Besucher**. Gezählt wird wie bei der Reichweitenschätzung. Zum Schutz der Privatsphäre zeigt ein Segment mit 1 bis 19 Besuchern **Weniger als 20 Besucher**. Ein Segment, in dem noch niemand ist, zeigt **Auf dieser Website gibt es noch keine Besucher**. Sie können es trotzdem auswählen. Sind aber alle ausgewählten Segmente leer, sieht das Overlay möglicherweise niemand. Lassen sich die Zahlen nicht laden, zeigt die Liste keine an.
+
+### Zielgruppenregeln schließen neue Besucher aus {#audience-rules-keep-out-new-visitors}
+
+Eine Intent-Regel oder eine Regel für gespeicherte Zielgruppen mit **Einbeziehen** trifft nur auf Besucher zu, für die Upsurge bereits einen Verlauf hat. Neue Besucher passen erst dazu, wenn es einen Verlauf für sie gibt. In einem Shop mit wenig Aktivität erreicht das Overlay dann möglicherweise niemanden. Regeln mit **Ausschließen** haben diesen Effekt nicht: Ein Besucher ohne Verlauf gehört nie zu einer ausgeschlossenen Zielgruppe. Bei **Jede Regelgruppe** kann eine andere Regel, etwa eine Seitenregel, Besucher trotzdem zulassen.
+
+Solange eine solche Regel gesetzt ist, weist der Targeting-Editor darauf hin und bietet **Alle Zielgruppenregeln entfernen** an. Das entfernt diese Regeln und behält die übrigen. Wenn möglicherweise niemand das Overlay sieht, fragt der Editor nach, bevor Sie es aktivieren oder ein aktives Overlay speichern. Das gilt auch für **Aktivieren** in der Overlay-Liste:
+
+- **Dieses Overlay sieht möglicherweise noch niemand**: Die Reichweitenschätzung hat in den gewählten Zielgruppen keine Besucher gefunden, oder noch kein Besucher der Website gehört zu einem der gewählten Segmente.
+- **Dieses Overlay wird niemand sehen**: Eine Zielgruppenregel enthält nur Segmente, die Upsurge nicht berechnet.
+
+Wählen Sie **Bearbeiten Sie weiter**, **Alle Zielgruppenregeln entfernen** (oder **Diese Zielgruppen entfernen**, was nur die Segmente entfernt, die Upsurge nicht berechnet) oder **Trotzdem aktivieren** (**Trotzdem speichern**, wenn Sie ein aktives Overlay speichern). In der Overlay-Liste öffnet **Targeting bearbeiten** stattdessen das Overlay. Solange der Editor noch prüft, wer das Overlay sehen kann, warten **Aktivieren** und bei einem aktiven Overlay **Änderungen speichern** auf das Ergebnis. Keine der beiden Warnungen verhindert das Speichern.
+
+Manche älteren Kampagnen enthalten Zielgruppensegmente, die Upsurge nie für einen Shop berechnet hat, zum Beispiel **Neue Besucher**, **Wiederkehrende Kunden** oder **Auf der Suche nach Sneakern**. Der Editor kennzeichnet jedes davon als nicht von Upsurge berechnet und bietet an, es zu entfernen. Kein Besucher passt dazu. Wenn Sie Erstbesucher erreichen möchten, lassen Sie Zielgruppenregeln stattdessen weg.
+
+Profilvariablen haben die Form `{{profile.field_name}}`, zum Beispiel `{{profile.first_name}}` oder `{{profile.loyalty_tier}}`. Angezeigt werden nur Felder, die für Overlays erlaubt sind. Fehlende Werte bleiben leer.
+
+## Auslöser und Häufigkeit einrichten {#configure-triggers-and-frequency}
+
+Verfügbar sind die Auslöser **Sofort**, **Zeit auf der Seite**, **Scrolltiefe**, **Exit-Absicht**, **Inaktivität**, **Seitenanzahl** und **Elementklick** (ein CSS-Selektor). Wählen Sie **JEDER Auslöser (ODER)** oder **ALLE Trigger (UND)**:
+
+- **JEDER** startet, sobald der erste eingerichtete Auslöser zutrifft.
+- **ALLE** wartet, bis alle eingerichteten Auslöser eingetreten sind.
+
+**Exit-Absicht** braucht eine Maus. Besucher mit Smartphone oder Tablet lösen sie daher nie aus. Ist sie der einzige Auslöser oder unter ALLE erforderlich, warnt der Editor, dass diese Besucher das Overlay nicht sehen, es sei denn, die Geräteregel schließt sie aus. Fügen Sie einen weiteren Auslöser hinzu, etwa die Zeit auf der Seite, um sie zu erreichen.
+
+Alle Vorlagen von Upsurge mit Exit-Absicht und alle Kampagnen mit Exit-Absicht aus der Zieleinrichtung erscheinen zusätzlich nach 45 Sekunden auf der Seite. So sehen sie auch Besucher mit Smartphone oder Tablet. Am Desktop erscheint das Overlay bei dem Ereignis, das zuerst eintritt.
+
+**Elementklick** erwartet einen CSS-Selektor. Jedes passende Element funktioniert, auch solche, die die Seite erst später hinzufügt. Einen Selektor, den Ihr Browser ablehnt, können Sie nicht speichern, zum Beispiel einen mit nicht geschlossenen Klammern, `:contains` oder `:eq` aus jQuery oder eine ID, die mit einer Zahl beginnt (`#123`). Wurde ein solcher Selektor vor Einführung dieser Prüfung gespeichert, wird er übersprungen. So kann er Ihre anderen Overlays nicht blockieren.
+
+Häufigkeitslimits begrenzen die Anzeige **Pro Sitzung**, **Pro Tag** und **Pro Leben**, auf Wunsch mit einer Abklingzeit in Minuten. Wählen Sie die Werte bewusst, damit Vorschauen und wiederholte Testbesuche nicht wie Fehler beim Targeting aussehen. Mit **Zeitplan** (Start- und Enddatum) begrenzen Sie eine Kampagne zeitlich. **Priorität** entscheidet, welches Overlay zuerst erscheint, wenn mehrere gleichzeitig bereit sind. Die anderen warten, bis es geschlossen wird.
+
+Overlays folgen Besuchern, die ohne vollständiges Neuladen zwischen Seiten wechseln: Das Upsurge-Skript im Shop bemerkt den Seitenwechsel und prüft erneut, welche Overlays zur neuen Seite passen. Ein Overlay, das beim Seitenwechsel geöffnet ist, wird geschlossen.
+
+## Vorschau und Aktivierung {#preview-and-activate}
+
+1. Prüfen Sie die Layouts für Desktop und Mobilgeräte in der Vorschau.
+2. Probieren Sie jeden interaktiven Block, jede Möglichkeit zum Schließen sowie jedes Formular, jeden Gutschein, jeden Countdown, jeden Quizpfad und jede Ziel-URL aus.
+3. Prüfen Sie, ob die tatsächliche Zielseite zu den Regeln für Targeting und Auslöser passt.
+4. Aktivieren Sie die Kampagne.
+5. Laden Sie den Shop in einer neuen Sitzung und prüfen Sie, ob `/api/v1/overlays/config` die Kampagne zurückgibt.
+6. Prüfen Sie, ob `upsurge-overlays.min.js` erst geladen wird, wenn eine Kampagne passt.
+
+## Varianten testen {#test-variants}
+
+Erstellen Sie im Bereich **A/B-Testvarianten** des Editors bis zu vier Versionen eines Overlays und führen Sie sie dann als [Experiment](/experiments) aus. Während ein Experiment läuft, lassen sich Varianten nur eingeschränkt bearbeiten.
+
+## Übermittlungen und Messung {#submissions-and-measurement}
+
+Formularblöcke senden ihre Daten über `/api/v1/overlay-submissions`. Die Übermittlungen erscheinen unter **Dashboard → Leads**. Ein Formular mit eingeschaltetem **Lead-Datensatz erstellen** erzeugt Leads, die Sie an Mailchimp, Constant Contact oder SendGrid übergeben, erneut senden, exportieren oder löschen können. Ist die Option ausgeschaltet, speichert das Formular **Formularantworten**: Sie erscheinen gekennzeichnet in derselben Liste, und Sie können sie ansehen, exportieren oder löschen. Sie werden aber nie an einen anderen Dienst übergeben und zählen nicht als Leads. Siehe [Leads](/customers/leads). Fragen Sie keine Daten ab, die Sie nicht brauchen, und behandeln Sie erfasste Daten gemäß Ihren Richtlinien zu Einwilligung und Aufbewahrung.
+
+Die Overlay-Analysen unterscheiden:
+
+- `overlay_shown`
+- `overlay_clicked`
+- `overlay_dismissed`
+- `overlay_suppressed`, die Zahl **Nicht angezeigt** (siehe unten)
+- Quizantworten, Quizabschlüsse, Anzeigen von Ergebnissen und Klicks auf Ergebnisse
+
+Quizereignisse verwenden gleichbleibende IDs und werden getrennt von gewöhnlichen Overlay-Klicks gezählt. So treibt die Auswahl von Antworten die Klickrate nicht in die Höhe.
+
+### Nicht angezeigt {#didnt-show}
+
+In der Overlay-Liste steht unter den Eindrücken einer Kampagne eine graue Zeile „N nicht angezeigt“, wenn das Overlay in den letzten 30 Tagen bereit war, sein Häufigkeitslimit die Anzeige aber verhindert hat. Jede Kampagne wird höchstens einmal pro Besuchersitzung gezählt. Die Zahl steht also für Sitzungen, in denen das Limit das Overlay zurückgehalten hat, nicht für Seitenaufrufe. Die Zeile ist ausgeblendet, wenn die Zahl 0 ist oder die Analysen keine Daten liefern können. Bei einem Quiz-Overlay zeigt der Editor dieselbe Zahl neben dem Quiz-Trichter. Gezählt wird ab dem Tag, an dem diese Funktion veröffentlicht wurde. Frühere Sitzungen sind nicht enthalten. Eine hohe Zahl bedeutet, dass das Limit seine Aufgabe erfüllt. Wenn mehr Besucher das Overlay sehen sollten, erhöhen Sie das Limit auf dem Tab **Targeting**.
+
+## Fehlerbehebung {#troubleshooting}
+
+- **Konfiguration ist leer:** Prüfen Sie Site-ID, aktiven Status, Ziel-URL, Gerät und Standort, Zeitplan und ob die Kampagne archiviert ist.
+- **Konfiguration vorhanden, aber nichts erscheint:** Prüfen Sie die Anfrage für das Funktionspaket, die Validierung des Inhalts, den Zustand der Auslöser, die gespeicherten Häufigkeitsdaten und die Browserkonsole.
+- **Overlay mit Gutschein erscheint nie:** Ein importierter Gutschein, den es verwendet, ist nicht mehr verfügbar. Das Overlay wird zurückgehalten, bis Sie einen verfügbaren Code auswählen.
+- **Personalisierung bleibt leer:** Prüfen Sie die Einwilligung, den Kontext des erkannten Kunden oder Geräts, die für Overlays erlaubten Felder und die genauen Variablennamen.
+- **Vorschau weicht vom Shop ab:** Stellen Sie Fenstergröße, URL, Theme-CSS und Reihenfolge der Auslöser aus dem Shop nach. PNG-Vorschauen sind Miniaturbilder und kein Beleg für die Anzeige im Shop.
+- **Video ist nicht verfügbar:** Prüfen Sie, ob die Mediendatei noch vorhanden ist, der Browser ihren Codec unterstützt und die CSP des Shops ihren Ursprung in `media-src` erlaubt.

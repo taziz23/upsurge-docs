@@ -1,0 +1,89 @@
+---
+title: "Shop verbinden"
+description: "Registrieren Sie den Shop und initialisieren Sie das Browser-SDK mit der öffentlichen Site-ID."
+---
+
+Upsurge hostet das Browser-SDK für den Produktivbetrieb und die Plattform-APIs. Das SDK wird von `cdn.upsur.ge` geladen. Anfragen für Ereignisse, Konfiguration und Widgets gehen an die API unter `api.upsur.ge`. Registrieren Sie zuerst die Domain des Shops, damit Upsurge den Datenverkehr der richtigen Website zuordnen kann.
+
+## Site-ID abrufen {#get-the-site-id}
+
+Wählen Sie den Weg, der zum Stand Ihres Arbeitsbereichs passt.
+
+<Tabs>
+  <Tab title="Während der Einrichtung">
+
+Schließen Sie den Einrichtungsassistenten mit seinen fünf Schritten ab. Der Abschlussbildschirm zeigt die Site-ID und ein fertiges Code-Snippet zum Einfügen.
+
+  </Tab>
+  <Tab title="Weitere Website hinzufügen">
+
+Öffnen Sie **Dashboard → Websites**, wählen Sie **Site hinzufügen** und füllen Sie das Formular aus. Die neue Site-ID darf im Code des Shops stehen. Siehe [Websites und API-Schlüssel](/workspace/sites-and-api-keys).
+
+  </Tab>
+  <Tab title="API-Zugriff vom Server">
+
+Öffnen Sie **Dashboard → API-Schlüssel** nur für REST-Integrationen von Server zu Server. Das Browser-SDK verwendet diese Schlüssel nie.
+
+  </Tab>
+</Tabs>
+
+Die Site-ID ist öffentlich. Für Sicherheit im Browser sorgt ein kurzlebiges, an den Ursprung gebundenes Runtime-Token. Das SDK ruft es automatisch ab. Es hilft dagegen nicht, die Site-ID geheim zu halten oder sich auf CORS zu verlassen.
+
+## Browser-Skript hinzufügen {#add-the-browser-script}
+
+Ersetzen Sie `site_replace_me` durch die Site-ID aus dem Dashboard. Die Adressen des CDN und des Dashboards sind feste Adressen der Plattform.
+
+Für Shopify-Shops gibt es die [bebilderte Anleitung zur Shopify-App](/de/integrations/shopify). Damit installieren Sie die App und richten App-Embed und App-Blöcke im Theme ein, statt den Theme-Code zu bearbeiten. Für WooCommerce-Shops gibt es das WordPress-Plugin von Upsurge.
+
+Um Shopify ohne die App zu verbinden, wählen Sie beim Hinzufügen der Website **Shopify Manual Tag**. Upsurge zeigt Ihnen den Code und die Stelle in Ihrem Theme, an die er gehört. Siehe [Shopify ohne die App verbinden](/de/integrations/shopify-without-the-app). Die folgenden Schritte gelten für andere Plattformen.
+
+Fügen Sie diesen Code so weit oben wie möglich in den `<head>` des Shops ein:
+
+```html storefront.html
+<script>
+  window.UpsurgeQueue = window.UpsurgeQueue || [];
+  window.UpsurgeQueue.push([
+    'init',
+    {
+      siteId: 'site_replace_me',
+      conversionEventType: 'purchase',
+      respectDoNotTrack: true,
+    },
+  ]);
+</script>
+<script
+  async
+  src="https://cdn.upsur.ge/sdk/upsurge.min.js"
+></script>
+```
+
+Wenn der Shop eine Content Security Policy sendet, erlauben Sie die Ursprünge des CDN und der API wie unter [Content Security Policy](/developers/sdk/installation#content-security-policy) beschrieben.
+
+## Aufrufe einreihen, bevor das Skript geladen ist {#queue-calls-made-before-the-script-loads}
+
+Das Skript wird asynchron geladen. Fügen Sie frühe Aufrufe deshalb als Arrays hinzu:
+
+```html
+<script>
+  window.UpsurgeQueue.push([
+    'trackProductView',
+    {
+      product_id: 'SKU-TRAIL-123',
+      product_name: 'Trail Runner',
+      product_price: 129.0,
+      currency: 'USD',
+    },
+  ]);
+</script>
+```
+
+Nach der Initialisierung steht der Tracker als `window.upsurge` bereit, und Sie können seine Methoden direkt aufrufen.
+
+## Optionale Einstellungen bei der Initialisierung {#optional-initialization-choices}
+
+- `conversionEventType` kann `purchase` (Standard) oder `checkout_complete` sein.
+- `respectDoNotTrack` ist standardmäßig `false`. Aktivieren Sie die Option, wenn Ihre Einwilligungsrichtlinie verlangt, dass die DNT-Einstellung des Browsers das Tracking ausschaltet.
+- `enableFingerprinting` ist standardmäßig `false` und sollte ein Opt-in bleiben.
+- Der erste Seitenaufruf und Seitenwechsel in Single-Page-Apps werden standardmäßig automatisch erfasst.
+
+Weiter geht es mit [Das erste Ereignis senden und prüfen](/de/getting-started/first-event).

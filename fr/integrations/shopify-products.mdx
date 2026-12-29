@@ -1,0 +1,162 @@
+---
+title: "Importer les produits Shopify sans l’application"
+sidebarTitle: "Produits Shopify sans l’application"
+description: "Importez l’export de produits de Shopify, puis laissez vos propres webhooks Shopify tenir vos produits à jour dans Upsurge."
+keywords: ["Shopify","Shopify Manual Tag","produits","export de produits","CSV","webhooks","stock","devise"]
+---
+
+Si vous connectez Shopify avec [**Shopify Manual Tag**](/fr/integrations/shopify-without-the-app), vous importez vous-même vos produits. L’export de produits de Shopify apporte ce que vous avez maintenant. Ensuite, Shopify signale à Upsurge quand un produit change. Aucune application n’est requise, et Upsurge ne change rien dans votre boutique.
+
+Les recommandations, Smart Search, les superpositions et les chatbots utilisent les produits de votre [page Produits](/integrations/products).
+
+Si vous utilisez l’application Upsurge, ignorez cette page. L’application envoie vos produits. Consultez [Shopify](/fr/integrations/shopify).
+
+## Avant de commencer {#before-you-start}
+
+- Votre site utilise **Shopify Manual Tag** dans Upsurge. Pour vérifier, ouvrez **Tableau de bord → Sites**, modifiez le site et regardez **Mode de connexion à Shopify**.
+- Vous avez [connecté vos commandes](/fr/integrations/shopify-orders), au moins jusqu’au secret de signature. Vos produits utilisent la même adresse et le même secret.
+- Vous pouvez ouvrir **Paramètres** (Settings) et exporter des produits dans votre interface administrateur Shopify.
+
+## Importer vos produits {#bring-in-your-products}
+
+Dans Upsurge, ouvrez **Tableau de bord → Sites** et trouvez **Importez vos produits** sous **Connectez vos commandes**. Si vous avez plusieurs sites, la carte s’appelle **Importez les produits de**, suivi du nom du site.
+
+<Steps>
+  <Step title="Ajoutez trois webhooks dans Shopify">
+    Dans Shopify, ouvrez **Paramètres > Notifications > Webhooks** (Settings > Notifications > Webhooks). Ajoutez un webhook pour chaque événement, tous avec la même adresse que pour vos commandes. **Copier l’adresse**, sur la carte, permet de la copier.
+
+    | Événement | Ce qu’il signale à Upsurge |
+    | --- | --- |
+    | **Création de produit** (Product creation) | Vous avez ajouté un produit. |
+    | **Mise à jour du produit** (Product update) | Un produit a changé, par exemple son prix, ses photos ou son stock. |
+    | **Suppression de produit** (Product deletion) | Vous avez supprimé un produit. |
+
+    Pour chacun, choisissez le format **JSON** et la version **2026-10**. Les nouveaux webhooks commencent avec une autre version : changez-la donc à chaque fois. Ouvrez ensuite le menu de chaque webhook et cliquez sur **Envoyer un test** (Send test). La liste sur la carte indique quand il arrive. Le produit de test n’est pas enregistré.
+
+    Faites cela avant l’export. Ainsi, rien de ce que vous modifiez entre l’export et l’importation n’est perdu.
+  </Step>
+  <Step title="Exportez vos produits">
+    Dans Shopify, ouvrez **Produits > Exporter** (Products > Export). Choisissez **Tous les produits** (All products). Les deux types de fichier CSV conviennent. En général, Shopify vous envoie le fichier par e-mail, avec une copie au propriétaire de la boutique. Téléchargez-le le jour même. Laissez le fichier tel quel : ne le triez pas et ne l’enregistrez pas de nouveau dans Excel ou Numbers.
+  </Step>
+  <Step title="Importez le fichier le jour même">
+    Sur la carte, cliquez sur **Importer l’export** et choisissez le fichier. Upsurge vous montre les premiers produits qu’il contient. Vérifiez la devise sous **Les prix sont en**, puis cliquez sur **Télécharger et importer**.
+
+    Gardez l’onglet ouvert jusqu’à la fin de l’envoi. Vous pouvez ensuite quitter la page. La carte indique où en est l’importation et ce qu’elle a donné, et vous recevez une [notification](/workspace/notifications).
+  </Step>
+  <Step title="Facultatif : faites confirmer tous les produits par Shopify">
+    Dans Shopify, ouvrez **Produits**, sélectionnez tous les produits de la liste et ajoutez-leur une même balise, par exemple **upsurge**. Shopify envoie alors chaque produit à Upsurge. La balise peut rester.
+
+    Sans cette étape, Shopify confirme vos produits un par un, lorsqu’ils changent ou se vendent. La carte affiche l’étape une fois qu’une importation a réussi et qu’une mise à jour de produit est arrivée de Shopify. Celle envoyée par **Envoyer un test** suffit. L’étape disparaît quand tous les produits sont confirmés. Elle est masquée pendant la lecture d’un export, et tant que les mises à jour sont interrompues ou illisibles.
+  </Step>
+</Steps>
+
+Les produits en brouillon, archivés, non répertoriés ou non publiés dans votre boutique en ligne sont importés aussi, mais les visiteurs ne les voient pas.
+
+<Note>
+Vous pouvez aussi importer le fichier sur la [page Produits](/integrations/products) avec **Importer un fichier CSV**. Le fonctionnement est le même.
+</Note>
+
+## Ce que le fichier n’indique pas {#what-the-file-doesnt-say}
+
+| Absent du fichier | Ce que cela signifie |
+| --- | --- |
+| Le stock, si votre boutique a plusieurs emplacements de stock | Upsurge propose ces produits même s’ils sont épuisés, jusqu’à ce que Shopify envoie leur première mise à jour. Les chatbots ne disent pas qu’ils sont en stock. |
+| La devise | Vous la confirmez lors de l’importation. Elle devient la devise du site dans Upsurge et s’applique à tous les produits Shopify du site. Un lot à prix fixe dans une autre devise ne s’affiche plus. Avant l’envoi, la fenêtre d’importation vous indique ces lots. |
+| Les ID de vos produits dans Shopify | Vous ne pouvez pas utiliser un produit dans un lot tant que Shopify n’a pas envoyé sa première mise à jour. |
+| La date de l’export | Importez le fichier le jour de l’export. Un fichier plus ancien fait revenir les anciens prix des produits qui ont changé entre-temps. |
+
+Pour obtenir le stock et les ID de tous les produits en une fois, suivez l’étape facultative ci-dessus.
+
+## Les produits absents de votre fichier {#products-that-arent-in-your-file}
+
+Votre fichier ne contient peut-être qu’une partie de vos produits. Upsurge ne masque donc rien de lui-même. Après une importation, la carte indique combien de vos produits ne sont pas dans le fichier, et vous choisissez :
+
+- **Les masquer :** les visiteurs ne voient plus ces produits. Ne choisissez cette option que si ce seul fichier contient tous vos produits. Ils restent sur votre page Produits avec le statut **Inactif**. Un produit masqué retrouve son statut Shopify quand Shopify envoie une mise à jour à son sujet, ou quand un fichier plus récent le contient.
+- **Les garder :** rien ne change. Choisissez cette option si vous n’avez exporté qu’une partie de vos produits. Si vous avez exporté un grand catalogue en plusieurs fichiers, importez-les l’un après l’autre et choisissez cette option après chacun.
+
+Vous répondez une fois par importation. Quand vous importez un fichier plus récent, la question sur le précédent est close. Les produits pour lesquels Shopify a envoyé une mise à jour depuis la veille de l’enregistrement du fichier ne sont pas comptés.
+
+Vous avez déjà des produits issus du [format CSV d’Upsurge](/integrations/csv-import) ? Upsurge ne peut pas les rapprocher de ceux de Shopify : certains peuvent donc y figurer deux fois. La carte pose la question séparément pour ces produits. Si vous les masquez, ils restent masqués jusqu’à ce que vous changiez leur statut dans Upsurge. Dans les campagnes qui les utilisent, choisissez les nouveaux produits à la place.
+
+## Modifier vos produits dans Shopify {#change-your-products-in-shopify}
+
+Modifiez vos produits dans Shopify, pas dans Upsurge. À chaque mise à jour, Shopify envoie le produit entier : son nom, sa description, ses balises, ses prix, ses photos, ses variantes et son statut. Ces données remplacent ce que vous avez modifié dans Upsurge. Une nouvelle importation fait de même. Shopify envoie aussi une mise à jour quand un produit est commandé : une modification faite dans Upsurge peut donc ne pas durer longtemps.
+
+En général, Shopify envoie une mise à jour en quelques secondes, et Upsurge l’applique dès son arrivée. Si cela ne fonctionne pas tout de suite, Upsurge réessaie quelques minutes plus tard. Quand des milliers de produits changent en même temps, cela peut prendre une heure ou plus, surtout dans Smart Search.
+
+Les mises à jour qui arrivent avant votre première importation attendent celle-ci. Upsurge les applique ensuite peu à peu. En attendant son tour, un produit affiche ce qu’indique le fichier. Cela prend environ une heure pour 5 000 produits modifiés, et plus de huit heures pour 50 000.
+
+- **Pour masquer un produit,** mettez-le en brouillon ou annulez sa publication dans Shopify. Si vous le masquez seulement dans Upsurge, la prochaine mise à jour l’affiche de nouveau.
+- **Les catégories et les champs produit** que vous définissez dans Upsurge restent. Un produit garde aussi sa catégorie quand vous changez son type dans Shopify.
+- **Les nouveaux produits** arrivent d’eux-mêmes.
+- **Les produits supprimés** sont masqués dans Upsurge. Si Shopify n’avait encore jamais envoyé de mise à jour pour le produit, celui-ci peut rester jusqu’à votre prochaine importation. Choisissez alors **Les masquer**, si ce fichier contient tous vos produits.
+
+## Quand importer un nouvel export {#when-to-upload-a-fresh-export}
+
+- **Vous avez activé ou désactivé le suivi du stock dans Shopify.** Les mises à jour de Shopify n’indiquent pas si le stock d’un produit est suivi. Tant que vous n’avez pas importé un nouvel export, le stock dans Upsurge peut être faux. Par exemple, un produit dont vous ne suivez plus le stock peut sembler épuisé.
+- **Les mises à jour ne sont pas arrivées pendant un certain temps.** Shopify essaie de transmettre chacune pendant environ quatre heures, puis abandonne, et Upsurge ne peut pas la demander plus tard. Un nouvel export apporte ce qui a été manqué. Vérifiez d’abord vos webhooks, puis exportez et importez. Cliquez ensuite aussitôt sur **Envoyer un test** pour **Mise à jour du produit**, dans les quatre heures qui suivent l’export.
+- **Vous avez ajouté les webhooks après votre importation.** Ce qui a changé entre-temps manque, et Upsurge ne peut pas savoir de quoi il s’agit. Importez un nouvel export, puis cliquez sur **Envoyer un test** pour **Mise à jour du produit**.
+- **La devise était fausse.** Importez de nouveau l’export et choisissez la bonne.
+
+Si Shopify a envoyé une mise à jour d’un produit dans la journée qui a précédé l’enregistrement du fichier, ou plus tard, c’est cette mise à jour qui compte et non le fichier. Si un produit semble toujours faux après l’importation, faites-y n’importe quelle modification dans Shopify et enregistrez. Un fichier plus ancien que le dernier importé avec succès ne modifie aucun des produits que vous avez. Il ajoute seulement ceux que vous n’avez pas.
+
+## Ce que la carte vous indique {#what-the-card-tells-you}
+
+| La carte indique | Ce qu’il faut faire |
+| --- | --- |
+| **En attente :** il n’y a pas encore de produits | Suivez les étapes ci-dessus. Si une importation n’a pas abouti, importez de nouveau votre export. |
+| **En attente :** aucune mise à jour de produit n’est arrivée depuis que vous avez enregistré le secret de signature | Vérifiez que le webhook pour **Mise à jour du produit** existe, puis cliquez sur **Envoyer un test** pour celui-ci. Si vous l’ajoutez seulement maintenant, importez un nouvel export avant le test. |
+| **En cours :** vos produits sont en cours d’ajout | Rien. Si le fichier est toujours indiqué comme en cours d’envoi alors que l’envoi a été interrompu, annulez-le sur la page Produits et importez de nouveau votre export. |
+| **Fonctionne :** le nombre de vos produits et la date de la dernière modification | Rien, sauf si la carte demande aussi un nouvel export. |
+| **A besoin d'attention :** les modifications n’apparaissent pas tant qu’aucune importation n’a abouti | Importez de nouveau votre export. Certains produits sont là, mais l’importation ne s’est pas terminée. |
+| **A besoin d'attention :** le secret de signature ne correspond pas | Cliquez sur **Remplacer le secret** sous **Connectez vos commandes**, puis importez un nouvel export. |
+| **A besoin d'attention :** les messages viennent d’une autre boutique | Consultez [Connecter vos commandes](/fr/integrations/shopify-orders#when-something-is-wrong). |
+| **A besoin d'attention :** Shopify envoie les mises à jour de produits en XML | Passez le format de ce webhook à **JSON**, importez un nouvel export, puis cliquez aussitôt sur **Envoyer un test** pour **Mise à jour du produit**, dans les quatre heures qui suivent l’export. |
+| **A besoin d'attention :** vos commandes arrivent, mais pas les mises à jour de produits | Vérifiez que les trois webhooks de produits sont toujours là, importez un nouvel export, puis cliquez aussitôt sur **Envoyer un test** pour **Mise à jour du produit**, dans les quatre heures qui suivent l’export. |
+
+À côté de l’état, la carte peut afficher l’un de ces messages :
+
+- **Des mises à jour de produits ont été manquées pendant un certain temps.** Les mises à jour étaient interrompues ou arrivaient en XML, ou le secret de signature était faux ou a été remplacé. Shopify ne renvoie pas ces modifications. Exportez de nouveau tous les produits et importez le fichier. La carte le demande jusqu’à ce qu’un fichier plus récent ait été lu, même quand elle indique **Fonctionne**. Un fichier dont l’importation a échoué ou a été annulée, ou qui ne contenait aucun produit utilisable par Upsurge, ne compte pas.
+- **Vos commandes sont dans une autre devise que vos produits.** Importez de nouveau votre export et choisissez la devise de vos commandes.
+- **Une question reste ouverte sur un envoi précédent.** Votre dernière importation s’est arrêtée avant qu’un produit ne soit lu. Upsurge vous interroge donc encore sur les produits absents du fichier précédent. Répondez sur la [page Produits](/integrations/products).
+
+Nous vous [prévenons aussi](/workspace/notifications) quand le secret de signature ne correspond pas et quand vos commandes arrivent sans mises à jour de produits. Dans le second cas, nous attendons deux commandes à des jours différents, car une mise à jour isolée peut se perdre.
+
+## Quand une importation est refusée ou s’arrête {#when-an-upload-is-refused-or-stops}
+
+| Message | Ce qu’il faut faire |
+| --- | --- |
+| Le fichier a été enregistré avec des points-virgules ou des tabulations | Il a été enregistré par Excel ou Numbers. Importez l’export tel que Shopify l’a envoyé. |
+| Le fichier a été trié | Les lignes d’un même produit doivent rester ensemble. Importez l’export tel que Shopify l’a envoyé. |
+| Ce n’est pas l’export de produits de Shopify | Vérifiez que vous avez choisi le bon fichier. Ce doit être celui de **Produits > Exporter**, tel quel. |
+| Le fichier ne contient aucun produit | Exportez **Tous les produits** et importez le nouveau fichier. |
+| Le fichier est illisible | Importez l’export tel que Shopify l’a envoyé, ou exportez de nouveau vos produits. |
+| Une autre importation est encore en cours pour ce site | Attendez qu’elle se termine ou annulez-la sur la page Produits. |
+| Le site est associé à l’application Upsurge pour Shopify | Vous n’avez rien à importer. L’application envoie vos produits. |
+| Seuls les sites en **Shopify Manual Tag** acceptent l’export | Ouvrez **Modifier le site** et choisissez cette option sous **Mode de connexion à Shopify**. |
+| Vous ne pouvez pas importer de produits pour ce site | Demandez l’accès à un propriétaire ou à un administrateur du compte. |
+| Certains produits n’ont pas pu être ajoutés entièrement | Cliquez sur **Télécharger le rapport d’erreurs**, corrigez ces produits dans Shopify et importez un nouvel export. |
+
+Si la fenêtre affiche **Aperçu du CSV** au lieu de vos produits, le fichier est au [format CSV d’Upsurge](/integrations/csv-import).
+
+Si une importation échoue ou si vous l’annulez, les produits lus avant restent dans Upsurge. Tant qu’aucune importation n’a réussi, les modifications faites dans Shopify n’apparaissent pas.
+
+## Ce que cette méthode ne fait pas {#what-this-way-doesnt-do}
+
+- Les collections, les prix propres à certains marchés et les métachamps ne sont pas importés.
+- Upsurge sait si un produit est disponible, pas combien vous en avez.
+- Upsurge ne peut pas savoir qu’un produit est vendu uniquement par abonnement.
+- Un fichier peut contenir jusqu’à 50 000 produits, et un produit jusqu’à 1 000 variantes. Le rapport d’erreurs indique ce qui a été laissé de côté.
+- Si vous changez à la fois le nom et le handle d’un produit (la dernière partie de son adresse) avant que Shopify ait envoyé sa première mise à jour, le produit peut figurer deux fois. Importez un nouvel export qui contient tous vos produits dans un seul fichier et choisissez **Les masquer**. L’étape facultative évite ce problème.
+
+## Passer à l’application Upsurge {#move-to-the-upsurge-app}
+
+Vous pourrez passer à l’application Upsurge plus tard, [aux mêmes conditions que pour vos commandes](/fr/integrations/shopify-orders#move-to-the-upsurge-app). L’application reprend les produits que vous avez : les campagnes, les lots et les produits épinglés continuent donc de fonctionner.
+
+Une fois l’application associée :
+
+1. Dans l’application, ouvrez **Data sync** et cliquez sur **Import products**, ou sur **Import again** si vous les avez déjà importés. Les produits qu’elle ne trouve pas dans Shopify sont masqués à la fin de l’importation. Les produits issus du format CSV d’Upsurge restent.
+2. Supprimez les trois webhooks de produits dans Shopify. Les laisser ne pose aucun problème : Upsurge les ignore.
+3. Retirez le code Upsurge de votre thème et supprimez les webhooks de vos commandes, comme l’indique [la page sur les commandes](/fr/integrations/shopify-orders#move-to-the-upsurge-app).
+
+À partir de là, l’importation d’un export n’est plus possible pour ce site. L’application envoie vos produits.

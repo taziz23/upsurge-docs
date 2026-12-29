@@ -1,0 +1,220 @@
+---
+title: "Campagnes de superposition"
+sidebarTitle: "Overlays"
+description: "Créez et configurez une superposition à l’aide d’un guide illustré, puis prévisualisez, activez, ciblez et mesurez vos campagnes de fenêtres contextuelles et de contenus intégrés."
+keywords: ["overlays","superposition","popup","fenêtre contextuelle","campagne","ciblage","superposition intégrée","Shopify"]
+icon: "panels-top-left"
+"og:image": "/images/creating-overlays/block_write-message.png"
+---
+
+Les superpositions (overlays) affichent sur un site donné, au moyen du SDK pour navigateur, des fenêtres contextuelles, des panneaux coulissants, des bannières, des écrans complets, des notifications et des contenus intégrés à la page. Leur contenu se compose de blocs : formulaires, offres, quiz ou recommandations de produits, par exemple.
+
+Créez une fenêtre contextuelle de bienvenue qui présente votre collection et dirige les visiteurs vers une page existante de votre boutique. Cet exemple utilise un bloc de texte et un bouton, un court délai d’affichage et des limites de fréquence prudentes.
+
+## Avant de commencer {#before-you-start}
+
+- Vous avez besoin d’un site Upsurge connecté à la boutique que vous voulez utiliser, et de l’autorisation de créer des campagnes.
+- Installez le [script Upsurge de la boutique](/fr/getting-started/connect-storefront). Pour Shopify, suivez le [guide de configuration de Shopify](/fr/integrations/shopify) et activez l’intégration d’application Upsurge storefront dans le thème que vous allez tester, ou [ajoutez le code](/fr/integrations/shopify-without-the-app) si vous n’utilisez pas l’application.
+- Faites vos tests avec un visiteur qui a donné son [consentement à la fois à la personnalisation et au marketing](/developers/sdk/identity-and-privacy). L’installation seule ne suffit pas pour qu’une superposition puisse s’afficher.
+- Préparez l’adresse complète d’une collection publiée ou d’une autre page de destination. Remplacez l’adresse d’exemple par la vôtre.
+
+Les illustrations ci-dessous sont des exemples d’interface reconstitués à partir du code source, et non des captures d’écran prises en direct. La boutique et la campagne y sont fictives, et les commandes sont celles du tableau de bord actuel. Sélectionnez une illustration pour l’afficher en taille réelle.
+
+## Créer la campagne {#create-the-campaign}
+
+### 1. Commencer une campagne de fenêtre contextuelle {#1-start-a-popup-campaign}
+
+Ouvrez **Tableau de bord → Campagnes**, choisissez **Créer une campagne**, puis **Superposition**. Dans **Choisissez un type de superposition**, sélectionnez **Fenêtre contextuelle** et continuez ; les autres choix sont **Encastrable**, **Bannière**, **Plein écran**, **Notification** et **Intégré**. Le type est verrouillé après la création : pour en changer, créez une nouvelle campagne.
+
+### 2. Choisir votre site et la mise en page de départ {#2-choose-your-site-and-starting-layout}
+
+Dans **Site**, sélectionnez la boutique sous **Site Web** ; si un seul site est disponible, il est sélectionné automatiquement. Passez à **Modèle** et choisissez **Repartir de zéro** pour cet exemple, ou prenez un modèle qui correspond au type de superposition choisi. Si aucun site n’est disponible, utilisez d’abord **Créer un site**.
+
+### 3. Ajouter un message et un bouton de destination {#3-add-a-message-and-a-destination-button}
+
+Dans **Conception**, utilisez **Ajouter un bloc** pour ajouter un bloc **Texte** avec « Découvrez votre prochain coup de cœur », puis un bloc **Bouton** intitulé « Voir la collection ». Sélectionnez le bouton, choisissez **Ouvrir l'URL** sous **Action** et saisissez dans **URL** l’adresse complète de votre page de collection existante. Cet exemple ne propose pas de réduction et ne collecte pas d’adresse e-mail.
+
+![Ajouter un message et un bouton de destination](/images/creating-overlays/block_write-message.png)
+
+### 4. Vérifier la présentation sur ordinateur et sur mobile {#4-check-the-design-on-desktop-and-mobile}
+
+Utilisez **De base** pour les blocs de contenu et **Avancé** pour l’apparence de la superposition. Passez de **Aperçu du bureau** à **Mobile**, vérifiez les retours à la ligne et la taille du bouton, et gardez le bouton de fermeture facile à atteindre. Si vous utilisez plutôt un formulaire, terminez ses champs et ses réglages d’envoi, puis testez le message de remerciement avant le lancement.
+
+### 5. Choisir quand la fenêtre contextuelle apparaît {#5-choose-when-the-popup-appears}
+
+Dans **Déclencheurs**, ajoutez un déclencheur et choisissez **Immédiat**, puis réglez **Délai (ms, facultatif)** sur 3000 pour attendre trois secondes avant l’affichage. Si vous ajoutez d’autres déclencheurs, **TOUT déclencheur (OU)** signifie qu’un seul suffit, tandis que **TOUS les déclencheurs (ET)** les exige tous. Une campagne créée de zéro nécessite au moins un déclencheur avant son activation.
+
+### 6. Choisir où elle apparaît et limiter les répétitions {#6-choose-where-it-appears-and-limit-repeats}
+
+Dans **Ciblage**, commencez sans règle d’audience, de page ni d’appareil, afin que tout visiteur éligible par ailleurs puisse voir la campagne ; n’ajoutez des règles que pour une restriction précise. Laissez **Par séance** à 1, **Par jour** à 1, **Par vie** à 3 et **Temps de recharge (min)** à 5. Pour cet exemple, laissez vides les dates de **Calendrier**, afin que la campagne puisse s’afficher dès que vous l’activez.
+
+![Choisir où elle apparaît et limiter les répétitions](/images/creating-overlays/block_set-targeting.png)
+
+#### Quand il vous faut un ciblage plus précis {#when-you-need-narrower-targeting}
+
+- Utilisez « Page → Ajouter une règle de page », puis « Inclure des pages » ou « Exclure des pages », pour définir les URL concernées ; vérifiez une page qui correspond et une page qui ne correspond pas.
+- Dans un modèle de page, `*` remplace une partie du chemin et `**` un nombre quelconque de parties : `/products/*` couvre chaque page produit, et `/**` couvre toutes les pages. `/*` ne couvre que les pages de premier niveau, comme `/cart` ; les pages de produits et de collections en sont donc exclues.
+- Utilisez « Appareil → Ajouter une règle d’appareil » pour limiter les appareils, ou « Ajouter une règle d’audience » pour une audience enregistrée. Une règle d’audience ne montre la superposition qu’aux visiteurs qui font déjà partie de cette audience : les nouveaux visiteurs, et tous ceux pour lesquels Upsurge n’a pas encore d’historique, ne la verront pas (consultez [Les règles d’audience excluent les nouveaux visiteurs](#audience-rules-keep-out-new-visitors)).
+- « Le visiteur doit correspondre » combine les groupes de règles : « Tous les groupes de règles » exige que chaque groupe configuré corresponde, tandis que « N’importe quel groupe de règles » se contente d’un seul.
+- Si vous programmez une campagne, la date de fin doit être postérieure à la date de début. L’éditeur indique le fuseau horaire des dates (celui de votre navigateur) et vous avertit si la date de fin est déjà passée, car la campagne ne s’affiche alors jamais. Les limites de fréquence s’appliquent aussi pendant la période programmée.
+- Les règles de page utilisent des chemins comme `/products/*`, et non des adresses web complètes ; elles ignorent les paramètres d’URL et la partie après `#`. La correspondance ne tient compte ni des majuscules et minuscules, ni de la barre oblique finale, et un préfixe de langue comme `/fr/` ou `/en-ca/` est facultatif : `/products/*` couvre donc aussi `/fr/products/shirt`. Seul un code de langue compte comme préfixe : `/tv/products/shirt` n’est pas couvert. L’éditeur signale les modèles qui ne peuvent correspondre à aucune page.
+- Les limites de fréquence doivent être d’au moins 1. Pour qu’une campagne ne s’affiche plus, mettez-la en pause.
+
+### 7. Nommer la campagne et enregistrer un brouillon {#7-name-the-campaign-and-save-a-draft}
+
+Dans **Vérifier**, saisissez « Bienvenue : découvrez la collection » sous **Nom de la campagne** et confirmez **Site Web**. Laissez **Priorité** à 0 pour cet exemple. Quand plusieurs superpositions sont prêtes en même temps, celle dont la priorité est la plus élevée s’affiche en premier, et les autres attendent qu’elle soit fermée ; une superposition ouverte n’est jamais interrompue. L’éditeur vous indique aussi combien d’autres superpositions actives peuvent s’afficher sur le même site. Choisissez **Enregistrer le brouillon** pour garder la campagne inactive pendant que vous la vérifiez ; un brouillon peut être incomplet, mais il lui faut un site.
+
+![Nommer la campagne et enregistrer un brouillon](/images/creating-overlays/block_review-save.png)
+
+### 8. Activer la campagne lorsqu’elle est prête {#8-activate-when-the-campaign-is-ready}
+
+Après avoir enregistré un brouillon, rouvrez-le, terminez vos modifications et choisissez **Enregistrer les modifications** avant **Activer** ; l’activation reste indisponible tant que des modifications ne sont pas enregistrées. Si vous êtes encore à l’étape **Vérifier** d’une nouvelle campagne, utilisez plutôt **Enregistrer et activer**. Corrigez d’abord les messages de validation, et n’activez la campagne que si vous voulez vraiment la lancer : sans date de début future, elle peut s’afficher immédiatement.
+
+### 9. Vérifier le résultat sur la boutique {#9-verify-the-storefront-experience}
+
+Ouvrez une page éligible de la boutique sur un ordinateur et sur un vrai appareil mobile, donnez le consentement requis et attendez trois secondes. Vérifiez le message, le bouton de fermeture et le bouton de destination sur les deux appareils ; l’aperçu de l’éditeur sert à contrôler la présentation, tandis que cette visite contrôle l’affichage réel et la navigation. Si vous actualisez la page plusieurs fois, la fenêtre contextuelle peut ne plus s’afficher à cause des limites de fréquence.
+
+## Pour une superposition intégrée {#for-an-embedded-overlay}
+
+Choisissez **Intégré** à la création de la campagne lorsque le contenu doit se trouver dans la page au lieu de s’ouvrir par-dessus. Il faut alors un emplacement dans la boutique en plus d’une campagne active ; les règles de déclenchement et les limites de fréquence ne régissent pas l’affichage intégré, même si les champs de fréquence restent visibles dans l’éditeur. Les conditions d’audience, de page, d’appareil, de consentement et de calendrier déterminent toujours qui peut la voir.
+
+### Placer une superposition intégrée sur Shopify {#place-an-embedded-overlay-on-shopify}
+
+Laissez l’intégration d’application Upsurge storefront activée, puis ajoutez le bloc d’application **Upsurge embedded overlay** à une section compatible dans votre éditeur de thème. Saisissez l’ID d’une campagne intégrée active du même site Upsurge, enregistrez le thème et ouvrez la page qui contient le bloc. Le [guide de configuration de Shopify](/fr/integrations/shopify) explique l’installation et la configuration du thème ; l’intégration d’application ne place pas à elle seule le contenu intégré.
+
+Pour trouver l’ID de la campagne, ouvrez « Campagnes », filtrez « Produit » sur « Superposition » et copiez l’ID brut affiché sous le nom de la campagne.
+
+## Si la superposition n’apparaît pas {#if-the-overlay-does-not-appear}
+
+- Vérifiez que la campagne est active, qu’elle utilise le site connecté à cette boutique et que ses dates de calendrier sont respectées.
+- Vérifiez que le script Upsurge est installé sur la boutique ; sur Shopify, contrôlez l’intégration d’application Upsurge storefront dans le thème que vous regardez, ou [le code](/fr/integrations/shopify-without-the-app#see-that-it-works) si vous n’utilisez pas l’application.
+- Vérifiez le consentement à la personnalisation et au marketing. Un visiteur qui n’a pas donné les deux ne voit pas les superpositions de la boutique. Le consentement est requis par défaut dans l’UE, au Royaume-Uni, en Californie et partout où un visiteur ne peut pas être localisé : les visiteurs concernés qui refusent ou ignorent la bannière de cookies ne voient donc pas les superpositions. L’éditeur l’indique dans une note sous les règles d’audience.
+- Vérifiez les restrictions de page, d’audience et d’appareil, ainsi que les conditions de déclenchement ; une autre superposition de priorité plus élevée peut être ouverte en premier, et les autres attendent qu’elle soit fermée.
+- Tenez compte des limites « Par séance », « Par jour », « Par vie » et « Temps de recharge (min) ». Pour un test à neuf, utilisez un nouveau profil de navigateur et donnez de nouveau votre consentement ; actualiser la même page ne remet pas les limites à zéro.
+- Pour le type « Intégré », vérifiez que le bloc d’application se trouve sur la page que vous testez et qu’il utilise le bon ID de campagne.
+- Si l’activation échoue, revenez au bloc ou au réglage signalé et complétez-le. Un bouton qui ouvre une URL a besoin d’une destination ; une action de copie de code nécessite aussi un bloc de code promo.
+
+## Types de superposition {#overlay-types}
+
+| Type | Comportement |
+|---|---|
+| Fenêtre contextuelle, encastrable, bannière, plein écran, notification | Éléments flottants, ouverts par des déclencheurs et limités par les limites de fréquence. |
+| Intégré | Affiché dans un élément de la boutique avec `mountEmbeddedOverlay()`. Les déclencheurs et les limites de fréquence ne s’appliquent pas. |
+
+Le type de superposition ne peut pas être modifié après la création.
+
+## Blocs {#blocks}
+
+| Groupe | Blocs |
+|---|---|
+| Contenu | Texte, Image, Vidéo, HTML |
+| Commerce | Produit, Recommandations, Produits récents, Quiz |
+| Actions | Bouton, Coupon, Compte à rebours, Formulaire |
+| Disposition | Diviseur, Entretoise, Colonnes |
+
+Une superposition contient jusqu’à 12 blocs, avec un maximum de 6 par colonne. Les boutons peuvent ouvrir une URL, fermer la superposition ou copier un code. Le bloc **Formulaire** part d’un modèle prédéfini (inscription par e-mail, demande de contact, inscription à un événement ou avis) ou d’un ensemble de champs personnalisé. Un bloc **Coupon** peut utiliser un code saisi à la main ou un [coupon importé de la boutique](/integrations/store-coupons).
+
+Dupliquer une campagne crée un nouveau brouillon. Supprimer une campagne depuis l’interface marchand l’archive.
+
+Si votre espace de travail a accès à l’[Assistant du tableau de bord](/fr/getting-started/merchant-assistant), vous pouvez lui demander un brouillon ou une modification du contenu sélectionné sur le canevas. Les modifications de l’assistant restent dans l’éditeur, non enregistrées, et peuvent être annulées ; l’enregistrement et l’activation passent par les commandes manuelles existantes.
+
+Les blocs vidéo utilisent des fichiers MP4 ou WebM de la médiathèque. Ils affichent toujours les commandes de lecture et prennent en charge la lecture automatique sans le son, la lecture en boucle, les modes de cadrage contain, cover et fill, un libellé d’accessibilité obligatoire, une image d’affiche facultative et des sous-titres WebVTT facultatifs en HTTPS. La lecture automatique se fait sans le son pour rester compatible avec les navigateurs, et elle est désactivée si le visiteur préfère réduire les animations. Les origines des vidéos sous-titrées et des fichiers WebVTT doivent autoriser les requêtes anonymes entre origines. Vérifiez que la Content Security Policy de votre boutique autorise les deux origines de diffusion dans `media-src`.
+
+## Cibler l’audience {#target-the-audience}
+
+Les conditions de ciblage peuvent porter sur une audience enregistrée (consultez [Audiences](/customers/audiences)), une page ou une URL, un appareil, ainsi qu’un pays, une région ou une ville. Choisissez explicitement la logique **TOUS** ou **N’IMPORTE LEQUEL**. Lorsque vous ajoutez une règle de localisation, recherchez le pays, la région ou la ville de votre choix. Upsurge localise chaque visiteur côté serveur à partir de son adresse IP ; le SDK ne reçoit ni l’adresse IP ni la localisation du visiteur.
+
+Le ciblage par localisation est approximatif. Une adresse IP situe la plupart des visiteurs dans le bon pays, mais la ville est moins sûre : considérez les règles de ville comme une indication, sans garantie. Tant que la localisation d’un visiteur est inconnue, une règle de localisation qui inclut ne correspond pas, et ce visiteur ne voit donc pas la superposition ; une règle de localisation qui exclut ne l’écarte pas, et il la voit donc quand même. L’éditeur précise lequel de ces cas s’applique à chaque règle.
+
+Avec **N'importe quel groupe de règles**, une règle d’exclusion ne s’applique qu’à son propre groupe : les visiteurs qui correspondent à un autre groupe voient quand même la superposition. Choisissez **Tous les groupes de règles** pour toujours les exclure ; l’éditeur vous avertit lorsque vous combinez « N’importe quel groupe » avec une règle d’exclusion. Pour exiger plusieurs signaux d’intention, ajoutez des règles d’intention distinctes sous **Tous les groupes de règles** ; une règle d’intention avec plusieurs valeurs sélectionnées correspond aux visiteurs qui ont au moins l’une d’elles.
+
+Ce produit contient des données GeoLite créées par MaxMind, disponibles sur [https://www.maxmind.com](https://www.maxmind.com). Les chiffres de population des villes, qui servent à classer les résultats de recherche, proviennent de [GeoNames](https://www.geonames.org), sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Le ciblage par intention, facultatif, peut inclure ou exclure des caractéristiques de catégorie, d’étape d’achat, de marque, de gamme de prix, de produit et de segment d’audience. Prenez l’estimation de la portée comme un ordre de grandeur, puis validez-la sur une audience contrôlée.
+
+Les segments d’audience que vous pouvez choisir sont ceux qu’Upsurge construit à partir de l’activité de votre propre boutique, plus les audiences que vous avez synchronisées depuis un outil connecté :
+
+| Segment d’audience | Visiteurs concernés |
+|---|---|
+| **Visiteurs du site - 30 jours** | Vus sur votre boutique au cours des 30 derniers jours |
+| **Produit consulté - 30 jours** | Ont consulté un produit au cours des 30 derniers jours |
+| **Ajout au panier - 14 jours** | Ont ajouté un produit au panier au cours des 14 derniers jours |
+| **Paiement commencé - 14 jours** | Ont commencé le paiement au cours des 14 derniers jours |
+| **Clients ayant acheté - 180 jours** | Ont effectué un achat au cours des 180 derniers jours |
+| **Recherche sur le site - 30 jours** | Ont utilisé la recherche de votre boutique au cours des 30 derniers jours |
+
+Un visiteur n’entre dans ces segments qu’après avoir navigué en ayant consenti à la personnalisation. Une première page vue peut donc avoir lieu avant qu’il ne fasse partie de l’un d’eux.
+
+Une fois qu’un site est associé à la campagne, la liste des segments indique combien de visiteurs de ce site se trouvent dans chacun d’eux, par exemple **1 240 visiteurs**, avec le même mode de calcul que l’estimation de la portée. Pour protéger la vie privée des visiteurs, un segment de 1 à 19 visiteurs affiche **Moins de 20 visiteurs**. Un segment dans lequel aucun visiteur du site ne se trouve encore affiche **Aucun visiteur sur ce site pour l’instant**. Vous pouvez quand même le choisir, mais si tous les segments choisis sont vides, il se peut que personne ne voie la superposition. Lorsque les nombres ne peuvent pas être chargés, la liste n’en affiche aucun.
+
+### Les règles d’audience excluent les nouveaux visiteurs {#audience-rules-keep-out-new-visitors}
+
+Une règle d’intention **Inclure**, ou une règle **Inclure** portant sur une audience enregistrée, ne correspond qu’aux visiteurs pour lesquels Upsurge a déjà un historique. Les nouveaux visiteurs n’y correspondent pas tant qu’Upsurge n’a pas d’historique pour eux : sur une boutique peu active, la superposition peut donc ne toucher personne. Les règles **Exclure** n’ont pas cet effet : un visiteur sans historique ne fait jamais partie d’une audience exclue. Avec **N'importe quel groupe de règles**, une autre règle, par exemple une règle de page, peut quand même laisser entrer des visiteurs.
+
+Tant qu’une telle règle est définie, l’éditeur de ciblage le signale et propose **Retirer toutes les règles d’audience**, qui supprime ces règles et garde les autres. S’il se peut que personne ne voie la superposition, l’éditeur vous demande confirmation avant l’activation, ou avant l’enregistrement si elle est en ligne. **Activer**, dans la liste des superpositions, fait de même :
+
+- **Personne ne verra peut-être cette superposition pour l’instant** : l’estimation de la portée n’a trouvé aucun visiteur dans les audiences choisies, ou aucun visiteur du site ne fait encore partie des segments choisis.
+- **Personne ne verra cette superposition** : une règle d’audience ne contient que des segments qu’Upsurge ne calcule pas.
+
+Choisissez **Continuer à éditer**, **Retirer toutes les règles d’audience** (ou **Retirer ces audiences**, qui supprime uniquement les segments qu’Upsurge ne calcule pas) ou **Activer quand même** (**Enregistrer quand même** si vous enregistrez une superposition en ligne). Depuis la liste des superpositions, **Modifier le ciblage** ouvre la superposition. Tant que l’éditeur vérifie qui peut voir la superposition, **Activer**, ainsi que **Enregistrer les modifications** pour une superposition en ligne, attendent la fin de cette vérification. Aucun de ces deux avertissements n’empêche l’enregistrement.
+
+Certaines campagnes plus anciennes contiennent des segments d’audience qu’Upsurge n’a jamais calculés pour aucune boutique, comme **Nouveaux visiteurs**, **Clients récurrents** ou **À la recherche de sneakers**. L’éditeur indique pour chacun qu’il n’est pas calculé par Upsurge et propose de le retirer ; aucun visiteur n’y correspondra. Pour toucher les personnes qui visitent votre boutique pour la première fois, n’ajoutez pas de règle d’audience.
+
+Les variables de profil utilisent `{{profile.field_name}}`, par exemple `{{profile.first_name}}` ou `{{profile.loyalty_tier}}`. Seuls les champs autorisés pour les superpositions sont affichés ; les valeurs manquantes deviennent des chaînes vides.
+
+## Configurer les déclencheurs et la fréquence {#configure-triggers-and-frequency}
+
+Les déclencheurs disponibles sont **Immédiat**, **Temps passé sur la page**, **Profondeur de défilement**, **Intention de sortie**, **Inactivité**, **Nombre de pages** et **Clic sur l'élément** (un sélecteur CSS). Choisissez **TOUT déclencheur (OU)** ou **TOUS les déclencheurs (ET)** :
+
+- **OU** lance la superposition dès que le premier déclencheur configuré correspond.
+- **ET** attend que chaque règle de déclenchement configurée se soit déclenchée.
+
+**Intention de sortie** nécessite une souris : les visiteurs sur téléphone et tablette ne la déclenchent donc jamais. Lorsque c’est le seul déclencheur, ou qu’il est exigé avec ET, l’éditeur vous avertit que ces visiteurs ne verront pas la superposition, sauf si la règle d’appareil les exclut ; pour les toucher, ajoutez un autre déclencheur, comme le temps passé sur la page.
+
+Tous les modèles d’intention de sortie fournis par Upsurge, et toutes les campagnes d’intention de sortie créées par la configuration d’objectif (Goal Setup), s’affichent aussi après 45 secondes sur la page : les visiteurs sur téléphone et tablette les voient donc également. Sur ordinateur, la superposition apparaît au premier de ces deux moments.
+
+**Clic sur l'élément** prend un sélecteur CSS. Tous les éléments correspondants fonctionnent, y compris ceux que la page ajoute plus tard. Vous ne pouvez pas enregistrer un sélecteur que votre navigateur refuse, par exemple avec des crochets non fermés, avec `:contains` ou `:eq` de jQuery, ou avec un id qui commence par un chiffre (`#123`). Un sélecteur de ce type enregistré avant l’ajout de cette vérification est ignoré, et ne peut donc pas empêcher vos autres superpositions de s’afficher.
+
+Les limites de fréquence restreignent le nombre d’affichages **Par séance**, **Par jour** et **Par vie**, avec un temps de recharge facultatif en minutes. Réglez-les avec soin, pour que les aperçus et les visites de test répétées ne passent pas pour des erreurs de ciblage. Utilisez **Calendrier** (date de début et date de fin) pour limiter une campagne dans le temps. **Priorité** détermine quelle superposition s’affiche en premier lorsque plusieurs sont prêtes en même temps ; les autres attendent qu’elle soit fermée.
+
+Les superpositions suivent les visiteurs qui passent d’une page à l’autre sans rechargement complet : le script Upsurge de la boutique remarque le changement de page et vérifie de nouveau quelles superpositions s’appliquent à la nouvelle page. Une superposition ouverte au moment du changement de page se ferme.
+
+## Prévisualiser et activer {#preview-and-activate}
+
+1. Prévisualisez la mise en page sur ordinateur et sur mobile.
+2. Testez chaque bloc interactif, chaque façon de fermer la superposition, chaque formulaire, coupon, compte à rebours, branche de quiz et URL de destination.
+3. Vérifiez que la page cible réelle correspond aux règles de ciblage et de déclenchement.
+4. Activez la campagne.
+5. Chargez la boutique dans une session vierge et vérifiez que `/api/v1/overlays/config` renvoie la campagne.
+6. Vérifiez que `upsurge-overlays.min.js` ne se charge qu’après la correspondance d’une campagne.
+
+## Tester des variantes {#test-variants}
+
+Utilisez l’espace **Variantes du test A/B** de l’éditeur pour créer jusqu’à quatre versions d’une superposition, puis lancez-les dans une [expérience](/experiments). La modification des variantes est limitée pendant qu’une expérience est en cours.
+
+## Envois et mesure {#submissions-and-measurement}
+
+Les blocs de formulaire envoient leurs données par `/api/v1/overlay-submissions`. Les envois apparaissent dans **Tableau de bord → Prospects**. Un formulaire avec **Créer une fiche prospect** activé crée des prospects, que vous pouvez transmettre à Mailchimp, Constant Contact ou SendGrid, renvoyer en cas d’échec, exporter ou supprimer. Un formulaire où cette option est désactivée enregistre des **réponses de formulaire** : elles apparaissent dans la même liste, signalées comme telles, et vous pouvez les consulter, les exporter ou les supprimer, mais elles ne sont jamais transmises à un autre service et ne comptent pas comme des prospects. Consultez [Prospects](/customers/leads). Ne demandez pas de données dont vous n’avez pas besoin, et traitez les données collectées conformément à votre politique de consentement et de conservation.
+
+Les statistiques des superpositions distinguent :
+
+- `overlay_shown`
+- `overlay_clicked`
+- `overlay_dismissed`
+- `overlay_suppressed`, le nombre **Non affichée** (voir ci-dessous)
+- les réponses aux quiz, les quiz terminés, les affichages de résultats et les clics sur les résultats
+
+Les événements de quiz utilisent des identifiants stables et restent séparés des clics ordinaires sur la superposition, afin que le choix d’une réponse ne gonfle pas le taux de clics (CTR).
+
+### Non affichée {#didnt-show}
+
+La liste Overlays affiche une ligne discrète « N non affichées » sous les impressions d’une campagne lorsque, au cours des 30 derniers jours, la superposition était prête à s’afficher mais que sa limite de fréquence l’en a empêchée. Chaque campagne est comptée au plus une fois par session de visiteur : le nombre correspond donc aux sessions où la limite a retenu la superposition, et non aux pages vues. La ligne est masquée lorsque le nombre est 0 ou que les statistiques ne peuvent pas répondre. L’éditeur d’une superposition de quiz affiche le même nombre à côté de son entonnoir de quiz. Le décompte commence le jour où cette fonction a été lancée ; les sessions antérieures ne sont pas incluses. Un nombre élevé signifie que la limite joue son rôle. Si vous vous attendiez à ce que davantage de visiteurs voient la superposition, augmentez la limite dans l’onglet **Ciblage**.
+
+## Dépannage {#troubleshooting}
+
+- **La configuration est vide :** vérifiez l’identifiant du site, le statut actif, l’URL, l’appareil et la localisation ciblés, le calendrier et l’archivage éventuel de la campagne.
+- **La configuration existe, mais rien ne s’affiche :** vérifiez la requête du module de superposition, la validation du contenu, l’état des déclencheurs, les données de fréquence enregistrées et la console du navigateur.
+- **Une superposition avec coupon n’apparaît jamais :** un coupon importé qu’elle utilise n’est plus disponible ; elle ne s’affiche plus tant que vous n’avez pas sélectionné un code disponible.
+- **La personnalisation est vide :** vérifiez le consentement, le contexte d’identification ou d’appareil, les champs autorisés pour les superpositions et les noms exacts des variables.
+- **L’aperçu diffère de la version en ligne :** reproduisez la même taille d’écran, la même URL, le même CSS du thème et la même suite de déclencheurs ; les PNG d’aperçu sont des vignettes, et non une preuve du fonctionnement réel.
+- **La vidéo n’est pas disponible :** vérifiez que le fichier multimédia existe toujours, que le navigateur prend en charge son codec et que la CSP de la boutique autorise son origine dans `media-src`.

@@ -1,0 +1,107 @@
+---
+title: "Support-Posteingang"
+description: "Antworten Sie Besuchern, die über Ihren Chatbot mit einer Person sprechen möchten: direkt in ihrem Chat und per E-Mail, wenn sie ihn schon verlassen haben."
+icon: "inbox"
+---
+
+**Dashboard → Support-Posteingang** zeigt die Unterhaltungen, in denen ein Besucher über Ihren Chatbot mit einer Person sprechen wollte. Ihr Team liest den gesamten Verlauf und antwortet. Die Antwort erscheint im Chat des Besuchers auf Ihrer Website.
+
+## Einschalten {#turn-it-on}
+
+Im Posteingang landen Tickets aus Chatbot-Kampagnen, die an Ihr Team übergeben. Schalten Sie die Übergabe für jeden Chatbot einzeln ein:
+
+1. Öffnen Sie den Chatbot und gehen Sie zu **Aktionen**.
+2. Schalten Sie **An Ihr Team übergeben** ein und wählen Sie unter **Senden an** die Option **Ihr Team antwortet in diesem Chat (Support-Posteingang)**. Sie funktioniert auch zusammen mit Übergaben per E-Mail und Webhook.
+3. Geben Sie die **URL der Datenschutzerklärung** ein, eine Adresse mit `https://`. Der Chat verlinkt sie neben dem optionalen E-Mail-Feld, in dem Besucher eine Adresse für Antworten hinterlassen können. Solange diese Übergabe eingeschaltet ist, lässt sich der Chatbot ohne diese URL nicht speichern.
+
+Ab dann gilt:
+
+- Wenn ein Besucher mit einer Person sprechen möchte, eröffnet der Chatbot ein Ticket und teilt ihm mit, dass jemand aus dem Team im Chat antwortet.
+- Sobald es zu der Unterhaltung ein Ticket gibt, gehen die Nachrichten des Besuchers an Ihr Team statt an die KI. Das gilt auch, nachdem Sie das Ticket gelöst haben. Diese Nachrichten zählen nicht zu Ihren monatlichen KI-Nachrichten. Dafür ist das Chat-Widget ab SDK 3.0.6 nötig. Bei einem älteren Widget antwortet weiterhin die KI.
+- Wenn Sie die Übergabe später ausschalten, antwortet in der Unterhaltung wieder die KI.
+
+## Antworten {#reply}
+
+Wählen Sie ein Ticket aus, um die Unterhaltung zu lesen: die Nachrichten des Besuchers, die Antworten der KI und die Antworten Ihres Teams, die ältesten zuerst. Schreiben Sie eine Antwort und wählen Sie **Antwort senden**. Sie erscheint im Chat des Besuchers, solange er ihn geöffnet hat.
+
+Der Posteingang aktualisiert sich alle 15 Sekunden, solange er sichtbar ist. Mit den Filtern **Anzeigen** und **Website** grenzen Sie die Liste ein. Sie zeigt die 100 zuletzt aktualisierten Tickets. Ein Link zu einem Ticket öffnet es direkt.
+
+## Status, Priorität und Zuweisung {#statuses-priority-and-assignment}
+
+| Status | Bedeutung |
+| --- | --- |
+| **Offen** | Der Besucher wartet auf Ihr Team. Neue Tickets sind offen, ebenso jedes Ticket, in dem der Besucher wieder schreibt. |
+| **Wartet auf Besucher** | Ihr Team hat zuletzt geantwortet. |
+| **Gelöst** | Erledigt. Eine Nachricht des Besuchers öffnet das Ticket wieder. |
+
+Mit der **Priorität** (niedrig, normal, hoch oder dringend) kennzeichnen Sie, was zuerst Aufmerksamkeit braucht. Bei hoher und dringender Priorität ist das in der Liste zu sehen. **Mir zuweisen** kennzeichnet das Ticket als Ihres, **Zuweisung aufheben** gibt es wieder frei. Das Ticket zeigt, wem es zugewiesen ist.
+
+## E-Mail an Besucher, die den Chat verlassen haben {#email-to-visitors-who-have-left}
+
+Im Chat kann ein Besucher eine E-Mail-Adresse für Antworten hinterlassen. Wenn er eine Antwort nicht sieht, weil er den Chat geschlossen oder Ihre Website verlassen hat, schickt Upsurge sie ihm per E-Mail:
+
+- 60 Sekunden nach jeder Antwort, die er im Chat nicht gesehen hat, oder sobald er geht.
+- Wenn er geht, gehen alle nicht gesehenen Antworten in einer einzigen E-Mail hinaus. Eine Antwort, die er schon gesehen oder per E-Mail erhalten hat, wird nie noch einmal geschickt.
+- Die E-Mail kommt von „*Ihre Website* via Upsurge“ und bittet ihn, im Chat zu antworten. Antworten auf die E-Mail werden nicht gelesen.
+- Ist die Adresse nicht zustellbar, bleiben die Antworten im Chat, bis der Besucher eine andere Adresse angibt. Die unzustellbare Adresse wird für dieses Ticket nicht noch einmal angenommen. Nach drei unzustellbaren Adressen wird keine weitere angenommen.
+- Ein Besucher kann seine Adresse jederzeit entfernen, auch nachdem Sie das Ticket gelöst haben.
+
+Ein Ticket mit Adresse zeigt den Hinweis **Antworten, die der Besucher im Chat nicht sieht, erhält er zusätzlich per E-Mail**. Teammitglieder mit Zugriff auf den Support-Posteingang können die Antwortadresse im Ticket sehen.
+
+## Stattdessen in Zendesk oder Intercom antworten {#answer-in-zendesk-or-intercom-instead}
+
+Wenn Ihr Team bereits mit Zendesk oder Intercom arbeitet, können Chats dorthin gehen statt in den Support-Posteingang. Der Besucher bleibt im Chat Ihrer Website und bemerkt keinen Unterschied. Ihr Team antwortet im Helpdesk, und die Antworten erscheinen im Chat.
+
+1. Verbinden Sie Zendesk oder Intercom unter **Integrationen** ([Verbindungen zu Drittanbietern](/integrations/third-party-connections)).
+2. Öffnen Sie den Chatbot, gehen Sie zu **Aktionen** und schalten Sie **An Ihr Team übergeben** mit **Ihr Team antwortet in diesem Chat** ein.
+3. Wählen Sie unter **Wo Ihr Team antwortet** Ihr Zendesk- oder Intercom-Konto statt **Support-Posteingang** und speichern Sie. Alle Zendesk- und Intercom-Verbindungen sind aufgeführt. Eine Verbindung, die Sie neu herstellen müssen, ist ausgegraut, bis Sie das unter **Integrationen** getan haben. Wenn Sie noch keine haben, verlinkt der Editor auf **Integrationen**. Wird **Wo Ihr Team antwortet** nicht angezeigt, ist die Übergabe an den Helpdesk für Ihr Konto noch nicht verfügbar, und Chats gehen in den Support-Posteingang.
+
+Die URL der Datenschutzerklärung ist weiterhin erforderlich. Eine geänderte Auswahl gilt für neue Chats. Ein Chat, der schon in einem Helpdesk liegt, bleibt dort, solange die Unterhaltung aufbewahrt wird, ob gelöst oder nicht.
+
+Das sieht Ihr Team:
+
+- **Zendesk:** ein Ticket mit den Tags `upsurge` und `upsurge_chat`, angefragt von „Chat visitor“ plus vier Zeichen. Die bisherige Unterhaltung steht in einer privaten Notiz. Die Nachrichten des Besuchers sind öffentliche Kommentare dieses Anfragenden, und die öffentlichen Kommentare Ihrer Agenten gehen in den Chat. Private Notizen bleiben privat.
+- **Intercom:** eine Unterhaltung mit einem Lead namens „Chat visitor“ plus vier Zeichen. Sie beginnt mit der Nachricht des Besuchers, und eine Admin-Notiz enthält die bisherige Unterhaltung. Die Nachrichten des Besuchers sind Antworten des Leads, und die Antworten Ihrer Admins gehen in den Chat. Notizen, Bot-Antworten und Operator-Antworten gehen nicht in den Chat.
+- Besteht eine Antwort nur aus einem Anhang, sieht der Besucher den Hinweis, dass Ihr Team etwas gesendet hat, das sich nicht anzeigen lässt. Bitten Sie Ihre Agenten deshalb, den Inhalt in Worten zu beschreiben. Antworten mit mehr als 4.000 Zeichen werden gekürzt.
+- Wenn Sie das Zendesk-Ticket lösen oder die Intercom-Unterhaltung schließen, gilt der Chat als gelöst. Schreibt der Besucher wieder, wird der Chat im Helpdesk erneut geöffnet. In Zendesk nimmt ein geschlossenes Ticket keine Kommentare an. Die Nachricht des Besuchers eröffnet dann stattdessen ein Folgeticket.
+- Mit einem funktionierenden Webhook erreichen Antworten einen offenen Chat meist innerhalb von etwa 20 Sekunden. Sendet der Webhook keine Aktualisierungen mehr, kann es einige Minuten dauern.
+- Wenn ein Agent das Ticket mit einem anderen Zendesk-Ticket desselben Besuchers zusammenführt, folgt der Chat diesem Ticket. Gehört das andere Ticket zu einem weiteren offenen Chat des Besuchers, behält jener Chat die Unterhaltung, und dieser wird als gelöst markiert. Schreibt der Besucher hier wieder, antworten Sie im Support-Posteingang. Die Zusammenführung löst keine Meldung über einen Verbindungsfehler aus.
+
+Hinterlässt der Besucher eine E-Mail-Adresse für Antworten, bleibt sie bei Upsurge und wird nie an Ihren Helpdesk gesendet. So schreibt ihm Ihr Helpdesk nicht zusätzlich E-Mails: Upsurge schickt ihm die verpassten Antworten wie oben beschrieben, und die Benachrichtigungen Ihres Helpdesks haben keine Adresse, an die sie gehen könnten.
+
+Im Support-Posteingang bleiben diese Chats aufgeführt, mit **In Zendesk beantwortet** oder **In Intercom beantwortet** und einem Link zum Helpdesk. Im Posteingang sind sie schreibgeschützt, damit nur an einer Stelle geantwortet wird. Ihr Team erhält dafür keine Benachrichtigungen von Upsurge, weil Ihr Helpdesk seine Agenten selbst benachrichtigt.
+
+<span id="intercom-webhook" />
+
+### Intercom-Webhook einrichten {#set-up-the-intercom-webhook}
+
+Intercom meldet Upsurge eine Antwort nur dann sofort, wenn Ihre Intercom-App einen Webhook sendet. Für Zendesk müssen Sie nichts tun, denn das richtet Upsurge selbst ein.
+
+1. Öffnen Sie in Intercom unter **Developer Hub** die App, die Sie verbunden haben, und dann **Webhooks**.
+2. Tragen Sie als Endpunkt-URL die **Webhook-URL** ein, die bei Ihrer Intercom-Verbindung unter **Integrationen** steht (nutzen Sie **URL kopieren**).
+3. Abonnieren Sie diese Themen: `conversation.user.created`, `conversation.user.replied`, `conversation.admin.replied`, `conversation.admin.closed`, `conversation.admin.opened`, `contact.user.created` und `contact.user.updated`.
+4. Bei Verbindungen mit einem privaten Zugriffstoken müssen Sie zusätzlich das Client-Secret der App in der Verbindung hinterlegen. So kann Upsurge prüfen, ob jeder Webhook wirklich von Intercom kommt.
+5. Haben Sie die Verbindung hergestellt, bevor `conversation.admin.closed` und `conversation.admin.opened` dazukamen, ergänzen Sie auch diese beiden Themen. Sonst dauert es einige Minuten, bis das Schließen und Wiederöffnen einer Unterhaltung im Chat ankommt.
+
+Der Editor zeigt unter einem Intercom-Konto eine Warnung, bis Upsurge in den letzten 30 Tagen einen Webhook davon erhalten hat. Senden Sie in einem Chat eine Testantwort, damit sie verschwindet. Bis dahin funktioniert der Chat trotzdem, nur langsamer.
+
+### Wenn der Helpdesk nicht erreichbar ist {#if-the-helpdesk-cant-be-reached}
+
+Der Besucher wartet nie vergeblich. Der Chat wechselt als gewöhnliches Ticket in den Support-Posteingang, wenn Upsurge das Ticket oder die Unterhaltung nicht erstellen kann, eine Nachricht 10 Minuten lang nicht senden kann, das Ticket oder die Unterhaltung gelöscht vorfindet oder Ihre Verbindung getrennt oder abgelehnt wurde. Sie erhalten die Meldung **Übergabe an den Helpdesk fehlgeschlagen** (höchstens eine pro Verbindung und Tag), Ihr Team erhält die übliche Meldung über ein neues Ticket, und der Posteingang nennt den Grund über der Unterhaltung. War der Helpdesk 10 Minuten lang nicht erreichbar, versucht Upsurge außerdem, dort eine private Notiz über den Wechsel zu hinterlassen. Der Wechsel geht nur in eine Richtung: Der Chat kehrt nicht zum Helpdesk zurück. Die nächste Unterhaltung des Besuchers wird wieder normal verknüpft, sobald Sie die Verbindung erneuert haben. Das tun Sie unter **Integrationen**.
+
+### Datenschutz und Löschung {#privacy-and-erasure}
+
+Alles, was der Helpdesk erhält, wird genauso geschwärzt wie in Ihrem Support-Posteingang und auf Ihre Anweisung an Ihr eigenes Zendesk- oder Intercom-Konto gesendet. Der Besucher erscheint dort nur als „Chat visitor“ mit einer ID, die nichts über ihn verrät, ohne Namen und E-Mail-Adresse.
+
+Wenn ein Kunde in Upsurge gelöscht wird, werden seine Unterhaltung und deren Verknüpfung mit dem Helpdesk hier gelöscht. Das Ticket oder die Unterhaltung, die schon in Ihrem Helpdesk liegt, gehört Ihnen: Löschen Sie sie dort. Dasselbe gilt für Chats, die Sie per E-Mail oder Webhook erhalten haben.
+
+## Berechtigungen {#permissions}
+
+Eine eigene Rolle kann den Bereich **Support-Posteingang** auf einer von zwei Stufen erhalten:
+
+| Stufe | Erlaubt |
+| --- | --- |
+| **Nur lesen** | Tickets und Unterhaltungen ansehen |
+| **Lesen und schreiben** | Außerdem antworten sowie Status, Priorität und Zuweisung ändern |
+
+Inhaber und Administratoren können all das. Wählen Sie **Nur lesen**, wenn jemand die Unterhaltungen lediglich verfolgen soll. Siehe [Team und Rollen](/workspace/team-and-roles).

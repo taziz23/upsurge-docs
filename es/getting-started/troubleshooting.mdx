@@ -1,0 +1,80 @@
+---
+title: "Solucionar problemas de la primera instalación"
+sidebarTitle: "Solución de problemas"
+description: "Diagnostique problemas de carga del SDK para navegador, autenticación, validación, CORS y visibilidad en la analítica."
+---
+
+Empiece por las herramientas para desarrolladores del navegador. La consola muestra los problemas de inicialización; el panel Red permite distinguir los fallos de carga del script, de autenticación, de validación y de ingesta.
+
+## `window.upsurge` no existe {#no-windowupsurge}
+
+Revise la solicitud de `https://cdn.upsur.ge/sdk/upsurge.min.js`.
+
+- Un `404` suele indicar que se cambió el nombre de host de la CDN o la ruta del SDK en el fragmento. Si fijó una versión con `/sdk/<version>/upsurge.min.js`, compruebe que ese número de versión existe.
+- Un error de política de seguridad de contenido significa que la tienda debe permitir `https://cdn.upsur.ge` en `script-src`, `style-src` y `font-src`, y `https://api.upsur.ge` en `connect-src`. Consulte [Content Security Policy](/developers/sdk/installation#content-security-policy).
+- Defina `window.UpsurgeQueue` antes de la etiqueta del script asíncrono.
+- Ponga las llamadas en cola como arrays, por ejemplo `['init', {...}]`.
+
+## Los paquetes de funciones o las fuentes se cargan desde `api.upsur.ge` {#feature-bundles-or-fonts-load-from-apiupsurge}
+
+El panel Red muestra que `upsurge-overlays.min.js`, `overlay-fonts.css` u otro archivo del SDK llega desde `https://api.upsur.ge/sdk/`, aunque el fragmento carga el script principal desde `cdn.upsur.ge`. Un cargador de scripts, como Cloudflare Rocket Loader o Partytown, ocultó la URL del script principal, y el SDK recurrió a la API. Los archivos siguen funcionando, pero una Content Security Policy escrita para la CDN los bloquea.
+
+Aplique una de estas soluciones:
+
+- Excluya del cargador todas las etiquetas de script de Upsurge: el fragmento en línea, el script principal y, si lo usa, Smart Search. En Rocket Loader, añada `data-cfasync="false"` a cada etiqueta.
+- Fije la versión del script principal y defina `assetBaseUrl` con la carpeta de esa misma versión. Consulte [Fijar una versión](/developers/sdk/installation#pin-a-version).
+- Permita también `https://api.upsur.ge` en `script-src`, `style-src` y `font-src`.
+
+## `401 Unauthorized` {#401-unauthorized}
+
+- Confirme que `siteId` es el ID público que aparece en la página Sitios.
+- Confirme que el host exacto de la tienda, o un subdominio válido, está registrado para ese sitio.
+- Revise `/api/v1/sdk/bootstrap`; si se deniega ese inicio, no se emite ningún token de ejecución.
+
+## El navegador informa de un error de CORS {#browser-reports-a-cors-failure}
+
+- Haga la prueba desde el origen exacto registrado para el sitio, incluido el subdominio de pruebas.
+- Confirme que la solicitud se envía a la implementación de Upsurge esperada.
+- Si el origen registrado es correcto, pida a quien administre el espacio de trabajo o la plataforma que confirme que la implementación lo permite.
+
+## `400` o un `207` parcialmente correcto {#400-or-a-partially-successful-207}
+
+Abra la respuesta JSON y revise los detalles de validación o el array `results`, que incluye un resultado por evento.
+
+Entre las causas habituales están:
+
+- falta `product_id` en los eventos de producto y de carrito;
+- faltan `transaction_id`, `total_amount`, `currency` o los productos en las compras;
+- un nombre de evento no admitido;
+- eventos personalizados sin `event_name`;
+- más de 100 eventos en un lote.
+
+## No aparecen eventos en Analítica {#no-events-appear-in-analytics}
+
+Si la solicitud de eventos se completa, pero no ve ningún evento en Analítica:
+
+1. Llame a `await window.upsurge.flush()` o espere el intervalo de envío predeterminado de 10 segundos.
+2. Seleccione un rango de fechas que incluya la hora del evento.
+3. Compruebe los filtros de sitio y de fuente de datos.
+4. Actualice la página tras una breve espera de procesamiento.
+5. Busque `deduplicated: true` en `results`; los eventos reenviados pueden aceptarse sin aumentar los recuentos.
+
+## El seguimiento está desactivado a propósito {#tracking-is-intentionally-disabled}
+
+Si `respectDoNotTrack` es `true`, la preferencia DNT del navegador desactiva el seguimiento. La identificación del navegador (fingerprinting) es independiente y permanece desactivada salvo que `enableFingerprinting` se active de forma explícita.
+
+## Activar el registro de diagnóstico {#enable-diagnostic-logging}
+
+Inicialice temporalmente con `debug: true`:
+
+```js
+window.UpsurgeQueue.push([
+  'init',
+  {
+    siteId: 'site_replace_me',
+    debug: true,
+  },
+]);
+```
+
+Quite el registro de depuración después de la validación. Si la instalación sigue fallando, conserve la URL del script, la URL de la solicitud, el estado HTTP, el cuerpo de la respuesta y el error de la consola para incluirlos al escalar el problema.

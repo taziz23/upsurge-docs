@@ -1,0 +1,243 @@
+---
+title: "Créer un chatbot IA et ajouter un persona"
+sidebarTitle: "Chatbots"
+description: "Créez un chatbot IA, choisissez ou créez un persona, testez sa voix et vérifiez de vraies réponses sur votre boutique."
+keywords: ["chat IA","chatbot","persona","voix","appels vidéo","assistant d’achat","ciblage"]
+icon: "message-square"
+"og:image": "/images/creating-chat-campaign/block_persona.png"
+---
+
+Créez un assistant d’achat qui aide les clients à choisir un sac à dos de randonnée et répond aux questions sur les retours. Dans cet exemple, Northline Outdoors donne à son assistant un visage, un nom et une voix en créant un **persona** nommé Rowan. Suivez les étapes avec vos propres produits. Vous pouvez aussi vous passer de persona et utiliser le chat écrit.
+
+## Avant de commencer {#before-you-start}
+
+- Connectez votre site à Upsurge et installez l’[intégration de la boutique](/fr/getting-started/connect-storefront). Sur Shopify, [activez l’intégration d’application Upsurge](/fr/integrations/shopify) dans le thème que vous allez tester, ou [ajoutez le code](/fr/integrations/shopify-without-the-app) si vous n’utilisez pas l’application.
+- Vérifiez que votre catalogue et les pages de vos conditions sont à jour. L’exemple s’appuie sur les deux pour répondre aux clients.
+- **Persona** nécessite un forfait Scale ou Enterprise actif et l’accès à la fonctionnalité. Si la section est absente ou affiche un message sur le forfait, continuez avec **Réponses**. Vous pourrez ajouter un persona plus tard.
+
+Les illustrations reproduisent l’éditeur avec des données fictives. Sélectionnez une image pour l’agrandir.
+
+## Créer la campagne {#create-the-campaign}
+
+### 1. Choisir votre site et créer un brouillon {#1-choose-your-website-and-create-a-draft}
+
+Ouvrez **Chatbot** et sélectionnez **Créer une campagne**. Sous **Site Web**, choisissez votre boutique. Sélectionnez **Conseiller produits** sous **Modèle**, vérifiez **Les clients verront**, puis sélectionnez **Créer le chatbot**. Le brouillon s’ouvre dans **Accueil**.
+
+![L’écran de création d’un chatbot, avec Northline Outdoors et Conseiller produits sélectionnés](/images/creating-chat-campaign/block_start.png)
+
+**Conseiller produits** comprend dès le départ la recherche de produits, les recommandations, votre catalogue et les pages de votre site. Si vous choisissez **Partir de zéro**, vous devrez configurer vous-même les mêmes options et la règle de lancement.
+
+### 2. Nommer votre assistant et accueillir les clients {#2-name-your-assistant-and-welcome-shoppers}
+
+Utilisez le crayon à côté du nom de la campagne pour renommer le brouillon « Trouver un sac de randonnée », ou gardez « Conseiller produits » comme ci-dessous. Dans **Accueil**, écrivez une **Salutation** qui invite à répondre précisément.
+
+> Où partez-vous en randonnée ? Je peux vous aider à choisir un sac à dos.
+
+Sous **Réponses suggérées**, choisissez **Seulement les vôtres**. Sélectionnez **Ajouter une réponse** pour chaque raccourci, par exemple « Trouver un sac pour la journée » et « Quelles sont vos conditions de retour ? ». Les clients peuvent toucher l’un ou l’autre pour l’envoyer comme premier message.
+
+### Ajouter un persona (facultatif) {#add-a-persona-optional}
+
+Ouvrez **Persona** et activez **Utiliser un persona** si l’option est désactivée. Il se peut que le modèle ait déjà sélectionné **Maya**. Sous **Choisissez un persona**, sélectionnez un persona de départ pour aller au plus vite, réutilisez l’un des vôtres ou choisissez **Décrivez le vôtre** pour créer Rowan.
+
+![La section Persona avec l’option Utiliser un persona activée, les portraits de départ et Décrivez le vôtre](/images/creating-chat-campaign/block_persona.png)
+
+**Pour créer Rowan**, suivez ces étapes dans **Nouveau persona**.
+
+![La fenêtre Nouveau persona avant la génération, avec la description du guide de randonnée et le bouton Générer des visages](/images/creating-chat-campaign/block_custom.png)
+
+1. Dans **Décrivez votre persona**, saisissez « Un guide de randonnée aimable, en polaire verte, qui parle calmement et donne des conseils pratiques. »
+2. Sélectionnez **Générer des visages** et choisissez l’un des quatre portraits. Chaque génération utilise quatre images de votre quota mensuel, y compris avec **Réessayez**.
+3. Réglez **Nom** sur « Rowan », écoutez les extraits de **Voix** et choisissez-en une. Sous **Personnalité**, essayez « Parlez comme un guide de randonnée patient. Expliquez simplement les termes techniques peu connus. »
+4. Sélectionnez **Enregistrer le persona**. Upsurge ajoute Rowan à la liste et sélectionne le nouveau persona pour ce brouillon. Vous pouvez continuer à configurer le chat écrit pendant qu’Upsurge prépare l’avatar vidéo.
+
+Avant de modifier Rowan, vérifiez quels chatbots seront concernés.
+
+| Ce que vous voulez changer | Où le changer | Qui voit le changement |
+| --- | --- | --- |
+| Le nom, la voix ou la façon de parler de Rowan | **Nom affiché aux clients**, **Voix** ou **Comment Rowan s’exprime**, puis **Enregistrer le persona** | Tous les chatbots qui utilisent Rowan. Les personas de départ ne peuvent pas être modifiés. |
+| La façon dont Rowan aide les clients à choisir un sac | **Instructions pour ce chatbot** | Uniquement cette campagne. Utilisez **Enregistrer le brouillon** pour garder ces instructions et le persona sélectionné. |
+
+Dans **Instructions pour ce chatbot**, essayez « Demandez la durée de la randonnée avant de suggérer un sac. Comparez deux options au maximum et expliquez pourquoi chacune convient à la sortie. »
+
+La salutation que vous écrivez a priorité sur la présentation automatique. Sur une page produit, dans le panier ou après une commande récente, les clients voient à la place de l’une ou de l’autre une salutation à ce sujet. Pour toujours utiliser la vôtre, désactivez **Saluer les clients selon ce qu’ils font** dans **Accueil**. Pour présenter Rowan par son nom, revenez à **Accueil** et remplacez la salutation par « Bonjour, je suis Rowan, votre guide de randonnée IA. Où partez-vous en randonnée ? » Mettez-la à jour si vous changez de persona.
+
+**Pour les appels**, laissez **Libellé du bouton d’appel** vide pour afficher « Parler à Rowan », ou saisissez jusqu’à 40 caractères. **Appel le plus long** accepte de 1 à 30 minutes, en nombres entiers, et vaut 15 si le champ est vide. Consultez **Crédits de persona** pour connaître votre quota mensuel. Les clients peuvent toujours écrire lorsque les appels ne sont pas disponibles.
+
+### 3. Donner des connaissances utiles à l’assistant {#3-give-the-assistant-useful-knowledge}
+
+Dans **Réponses**, sous **Ce qu’il sait**, vérifiez que **Les pages de votre site** et **Votre catalogue produits** sont activés. Utilisez **Choisir les pages** pour limiter les pages que lit le chatbot. Incluez vos conditions de retour, afin que le chatbot puisse répondre de façon fiable à la deuxième réponse suggérée.
+
+Saisissez un chemin par ligne. Laissez **Lire uniquement ces pages** vide pour autoriser tout le site, puis utilisez **Ne jamais lire ces pages** pour les exclusions. Attendez la fin du traitement de vos sources avant d’évaluer les réponses.
+
+### 4. Garder un style de réponse simple {#4-keep-the-answer-style-simple}
+
+Dans **Réponses**, choisissez **Aimable et concis** pour **Ton** et **Équilibré** pour **Longueur des réponses**. Dans **Instructions supplémentaires**, essayez « Utilisez les prix du catalogue. S’il manque une taille, demandez au client celle qu’il lui faut. » Si vous n’avez pas ajouté de persona, complétez avec « Demandez la durée de la randonnée avant de suggérer un sac. Comparez deux options au maximum. »
+
+Dans **Quand il ne sait pas**, indiquez une étape suivante utile, par exemple « Je n’ai pas cette information. Contactez notre équipe depuis la page de contact de la boutique. »
+
+### 5. N’activer que les actions que vous pouvez assurer {#5-turn-on-only-the-actions-you-can-support}
+
+Dans **Actions**, laissez **Trouver des produits** et **Recommander des produits** activés. Pour cet exemple, laissez **Consulter les commandes**, **Proposer des réductions** et **Transmettre à votre équipe** désactivés. La consultation des commandes nécessite la personnalisation, les réductions nécessitent des offres valides et des limites, et le transfert nécessite une destination pour votre équipe.
+
+### 6. Vérifier les données des clients et l’apparence {#6-check-customer-data-and-appearance}
+
+Cet assistant fonctionne avec **Personnaliser pour les clients identifiés** désactivé dans **Données des clients**. Un persona donne une identité à l’assistant. La personnalisation détermine les informations sur les clients que l’assistant peut utiliser.
+
+Dans **Apparence**, choisissez **Bouton avec libellé**, saisissez « Trouver un sac » dans **Libellé** et choisissez sous **Poste** un emplacement qui ne gêne pas le bouton du panier. Avec un persona, le bouton du chat affiche sur ordinateur le portrait, le badge IA et le libellé. Sur téléphone, il n’affiche que le portrait et le badge IA.
+
+### 7. Commencer par une règle de lancement simple {#7-start-with-a-simple-launch-rule}
+
+Dans **Déclencheurs et ciblage**, gardez le déclencheur **Temps passé sur la page** du modèle, réglé sur huit secondes. Laissez **Ouvrir le chat quand il apparaît** désactivé, pour que les clients l’ouvrent quand ils le souhaitent. Vérifiez que la page et l’appareil de votre test correspondent à votre ciblage.
+
+Si vous ajoutez d’autres déclencheurs, **TOUT déclencheur (OU)** se contente d’une seule correspondance. **TOUS les déclencheurs (ET)** attend que toutes les conditions soient remplies.
+
+### 8. Vérifier l’aperçu et enregistrer votre brouillon {#8-review-the-preview-and-save-your-draft}
+
+Dans **Apparence**, comparez **Fermé** et **Ouvert** sur **Bureau** et sur **Téléphone**. Sur un écran étroit, sélectionnez **Aperçu**. Vérifiez le bouton du chat, le nom, la salutation et les deux raccourcis. Dans **Accueil**, comparez **Nouveau visiteur**, **Client fidèle** et **Panier rempli**. La conversation fictive montre la présentation. Vous testerez de vraies réponses écrites sur une boutique connectée.
+
+Sélectionnez **Enregistrer le brouillon**. La campagne est enregistrée sans être publiée.
+
+**Pour entendre Rowan avant la publication**, ouvrez **Persona** et sélectionnez **Appel test** lorsque l’avatar est prêt. Autorisez l’accès au micro, demandez un sac pour la journée et sélectionnez **Terminer l’appel test** quand vous avez fini. Un appel test utilise le nom, la voix et la personnalité enregistrés du persona, ainsi que les réglages actuels du chatbot, y compris les instructions non enregistrées. Si vous avez changé la voix, utilisez d’abord **Enregistrer le persona**. Vous disposez de 10 appels test par jour au maximum pour toute votre boutique, sans utiliser vos crédits de persona mensuels.
+
+**Essayez une photo pendant un appel.** Enregistrez le chatbot avec **Regarder les photos** activé. Une fois l’appel connecté, ouvrez **Chat** si la vidéo occupe tout l’écran. Sélectionnez **Ajouter une photo**, choisissez une image, saisissez une question si vous le souhaitez, puis sélectionnez **Envoyer**. Par exemple, montrez une veste à Rowan et demandez quel sac pour la journée va avec. Rowan répond à voix haute. Vous pouvez retirer l’image avant l’envoi.
+
+Un appel test traite l’image sans l’enregistrer dans votre boutique. L’aperçu s’efface lorsque vous raccrochez. Dans un vrai chat sur la boutique, l’image reste dans la conversation, selon la règle habituelle de 30 jours pour les photos. Aucun de ces deux appels n’active de caméra en direct.
+
+### 9. Publier, puis tester de vraies réponses {#9-publish-then-test-real-answers}
+
+Utilisez une boutique de test connectée si vous voulez faire un essai privé. Sélectionnez **Publier** pour mettre le chatbot à la disposition des visiteurs qui correspondent au ciblage. Sur ordinateur, sélectionnez **Ouvrir sur votre site** ou rendez-vous directement sur la boutique. Utilisez une session avec le consentement à la personnalisation et au marketing, ouvrez une page produit qui correspond au ciblage et attendez huit secondes.
+
+| À essayer en tant que client | À vérifier |
+| --- | --- |
+| « Il me faut un sac à dos. » | L’assistant demande la durée de la randonnée avant de suggérer des produits. |
+| « C’est une randonnée à la journée. Que me conseillez-vous ? » | Comparez les suggestions, deux au maximum, avec votre catalogue. Vérifiez les liens, les prix et les détails des produits. |
+| « Quelles sont vos conditions de retour ? » | La réponse correspond aux conditions publiées, exceptions comprises. |
+| « Pouvez-vous garantir qu’il fera beau samedi ? » | L’assistant ne promet rien sur la météo et propose une aide pertinente. |
+| Si les appels sont disponibles, sélectionnez **Parler à Rowan**, puis terminez l’appel. | Vérifiez la voix et assurez-vous que vous pouvez continuer par écrit. Les appels sur la boutique utilisent des crédits de persona. |
+
+Vérifiez aussi le bouton du chat sur un téléphone et, si vous avez défini des filtres de page, sur une page exclue. Pour mettre à jour un chatbot en ligne, choisissez **Enregistrer les modifications**. Utilisez **Pause** pour l’arrêter et **Reprendre** pour le rendre de nouveau disponible.
+
+## Message d’accueil et réponses suggérées {#welcome-message-and-suggested-replies}
+
+L’accueil est ce que voit un client lorsqu’il ouvre le chat. Upsurge le rédige à partir de vos réglages à l’ouverture du chat, dans la langue de la page de votre boutique (anglais, espagnol, français ou allemand), sans faire appel au modèle d’IA.
+
+- **Salutation :** votre phrase d’ouverture.
+- **Salutation des clients récurrents** (facultatif) : remplace la salutation pour les clients que votre boutique a identifiés. Laissez-la vide pour saluer tout le monde de la même façon. Son bouton **Insérer le prénom** ajoute `{{ profile.first_name | there }}` : les clients identifiés éligibles voient leur prénom, et toutes les autres personnes voient le mot placé après la barre (`there`), que vous pouvez changer.
+- **Saluer les clients selon ce qu’ils font :** une salutation qui remplace les deux précédentes, de sorte que les clients n’en voient toujours qu’une seule. Elle porte sur le produit d’une page produit (« Bonjour ! Vous regardez Ethiopia Guji ? Posez-moi vos questions sur ce produit, la livraison ou les retours. »), sur les articles du panier dans les pages de panier et de paiement, ou sur une commande récente d’un client identifié si le chatbot peut consulter les commandes. Désactivez-la pour toujours utiliser votre propre salutation.
+- **Réponses suggérées :** jusqu’à quatre boutons sous l’accueil. Lorsqu’un client touche un bouton, son texte est envoyé comme message du client.
+  - **Automatiques et les vôtres :** Upsurge choisit des réponses adaptées à la page (par exemple « En savoir plus sur… », « Livraison et retours », « Où en est ma commande ? ») et ajoute jusqu’à deux des vôtres.
+  - **Seulement les vôtres :** uniquement vos réponses.
+  - **Désactivé :** aucun bouton.
+  - Ajoutez jusqu’à six réponses de votre choix, chacune affichée sur toutes les pages ou seulement sur les types de pages que vous choisissez (accueil, produit, collection, panier, recherche, autre).
+  - Les réponses ne proposent que ce que le chatbot peut faire : « Contacter l’équipe » n’apparaît que si un transfert est configuré, les réponses sur les offres que si les réductions sont activées et que vous avez une offre, et les réponses sur les produits qu’avec la recherche de produits.
+
+Un client n’est salué par son prénom que si toutes ces conditions sont remplies :
+- votre boutique identifie le client connecté avec un [jeton de profil](/developers/sdk/identity-and-privacy#signed-in-customers) ;
+- le client a donné son consentement ;
+- **Personnaliser pour les clients identifiés** et **Prénom** sont activés sous **Données des clients**.
+
+Toutes les autres personnes voient le mot de remplacement. Les boutiques qui utilisent un SDK plus ancien affichent votre salutation avec le mot de remplacement, sans boutons.
+
+Le SDK détermine le produit de la page à partir d’une URL de produit Shopify ou WooCommerce, de `<meta name="upsurge:product">` ou d’un élément doté d’un attribut `data-product-id`. Consultez [Ce que le widget de chat lit sur la page](/developers/sdk/configuration#what-the-chat-widget-reads-from-the-page) si vos pages produit en ont besoin.
+
+Les fiches produit peuvent s’afficher en grille empilée ou en carrousel horizontal. Chaque fiche a un seul bouton. Sous **Apparence**, **Bouton de la carte** permet de choisir « Ajouter au panier » ou « Voir le produit » pour les produits qui peuvent être ajoutés au panier ; toutes les autres fiches affichent « Voir le produit ». Le chatbot utilise les métadonnées de disponibilité du catalogue : `stock` fait autorité lorsqu’il est présent, et `quantity` ne sert que de solution de repli. Pour les produits Shopify, le chatbot sait seulement si un produit est en stock, et non combien il en reste : il n’annonce donc jamais de quantité restante.
+
+## Connaissances et instructions {#knowledge-and-prompts}
+
+L’éditeur **Réponses** actuel vous permet d’activer **Les pages de votre site** et **Votre catalogue produits**. Le système de connaissances prend aussi en charge les documents importés, mais cet éditeur ne propose pas de commande d’importation. L’ingestion est asynchrone. Attendez que les sources soient prêtes avant d’évaluer les réponses. Testez la recherche d’informations avec des questions qui doivent citer la source, et avec des questions voisines qui ne doivent pas donner lieu à une réponse inventée.
+
+Les réglages d’IA par défaut de la plateforme peuvent définir le modèle, le nombre de tentatives de génération, la limite de tours d’outils, la limite de recherche d’informations et le seuil de similarité. Les garde-fous et les réglages de connaissances de la campagne sont prioritaires lorsqu’ils sont configurés.
+
+L’état de la conversation est conservé pour chaque session de chatbot. À chaque tour, le système actualise le préambule masqué des instructions et garde le reste de l’historique.
+
+## Ciblage et déclencheurs de lancement {#targeting-and-launch-triggers}
+
+Les chatbots utilisent le même modèle de ciblage que les superpositions : audience enregistrée, page, appareil, localisation, intention et logique TOUS ou N’IMPORTE LEQUEL. La correspondance approximative de la localisation et ses mentions de source s’appliquent aussi (consultez [Overlays](/fr/overlays)). Une règle **Inclure** portant sur une intention ou une audience enregistrée ne montre le chatbot qu’aux visiteurs qui font déjà partie de cette audience : les nouveaux visiteurs ne le voient pas tant qu’Upsurge n’a pas d’historique pour eux. **Déclencheurs et ciblage** le signale tant qu’une telle règle est définie et propose **Retirer toutes les règles d’audience**. Si l’estimation de la portée ne trouve personne dans les audiences, ou si une règle d’audience ne contient que des segments qu’Upsurge ne calcule pas, l’éditeur vous demande confirmation avant de publier le chatbot, de l’enregistrer s’il est en ligne ou de le reprendre. **Reprendre**, dans la liste des chatbots, fait de même (consultez [Les règles d’audience excluent les nouveaux visiteurs](/fr/overlays#audience-rules-keep-out-new-visitors)). Le contexte géographique est déterminé côté serveur et lié à un jeton de ciblage de courte durée. Les points de terminaison des messages et des sessions vérifient le jeton d’exécution, l’origine, le périmètre de la campagne et du site, le jeton de ciblage et le contexte géographique.
+
+Les déclencheurs de lancement sont ceux des superpositions (**Immédiat**, **Temps passé sur la page**, **Profondeur de défilement**, **Intention de sortie**, **Inactivité**, **Nombre de pages**, **Clic sur l'élément**), plus **Correspondance d'URL**, dont les modèles de chemin fonctionnent comme les règles de page (`*` pour une partie du chemin, `**` pour un nombre quelconque de parties). La correspondance des déclencheurs peut être **OU** ou **ET**. **Intention de sortie** nécessite une souris : les visiteurs sur téléphone et tablette ne la déclenchent donc jamais. L’éditeur vous avertit lorsque c’est le seul déclencheur, ou qu’il est exigé avec ET, sans règle d’appareil qui exclut les deux. Le modèle **Conclusion avec réduction** associe Intention de sortie à un déclencheur Temps passé sur la page de 45 secondes, avec OU, pour que les téléphones le voient aussi. **Clic sur l'élément** fonctionne comme pour les superpositions : tous les éléments correspondants comptent, un sélecteur que votre navigateur refuse ne peut être ni enregistré ni publié, et un sélecteur de ce type enregistré avant l’ajout de cette vérification est ignoré. Un ensemble de déclencheurs d’URL impossible à satisfaire avec ET est refusé lors de la validation de la campagne.
+
+## Quel chatbot s’affiche {#which-chatbot-shows}
+
+Un seul chatbot s’affiche par page. Le premier chatbot déclenché reste sur la page, même si un autre se déclenche plus tard.
+
+Si plusieurs chatbots sont prêts en même temps, celui dont la **Priorité** est la plus élevée s’affiche. Définissez un nombre entier de 0 à 1 000 sous **Déclencheurs et ciblage**. Par exemple, donnez 20 à votre aide au paiement et 10 à votre assistant général, afin que le premier s’affiche lorsque les deux correspondent au chargement de la page.
+
+La priorité est de 0 par défaut, y compris pour les campagnes existantes. À priorité égale, l’ID de campagne le plus petit l’emporte. L’éditeur indique quel chatbot l’emporterait si tous étaient prêts en même temps. Triez la colonne **Priorité** de la page Chatbot pour comparer les campagnes.
+
+## Avant que les visiteurs puissent le voir {#before-visitors-can-see-it}
+
+- **Consentement.** Seuls les visiteurs qui ont autorisé les cookies de personnalisation et de marketing voient un chatbot. Le consentement est requis par défaut dans l’UE, au Royaume-Uni, en Californie et partout où un visiteur ne peut pas être localisé : les visiteurs concernés qui refusent ou ignorent la bannière de cookies ne le voient donc pas. L’éditeur l’indique dans une note.
+- **Visiteurs non localisés.** Une règle de localisation qui inclut masque le chatbot aux visiteurs qu’Upsurge ne peut pas localiser ; une règle de localisation qui exclut le leur montre quand même. Si un tel visiteur est ensuite localisé dans un lieu exclu, ses messages peuvent être refusés.
+- **Changements de page.** Lorsqu’un visiteur passe d’une page à l’autre sans rechargement complet, le script Upsurge de la boutique vérifie de nouveau les règles de page. Un chatbot déjà affiché reste à l’écran.
+- **Appareils.** L’appareil est lu au chargement du chatbot. Il n’est pas vérifié de nouveau pour les messages du chat.
+
+## Réponses structurées {#structured-responses}
+
+Le système peut renvoyer des composants déterministes :
+
+- des recommandations de produits issues des résultats fiables de l’outil de produits ;
+- des formulaires de questions ciblées, créés par génération structurée ;
+- des états d’offres de réduction issus des résultats réels de l’outil de réduction.
+
+## Outils et réductions {#tools-and-discounts}
+
+Les outils de lecture permettent à l’assistant de consulter les produits, les recommandations, le contexte de la campagne, les conditions de la boutique, le profil et les commandes du client (avec son consentement) et l’état du panier. Les outils d’action comprennent **Create Coupon Code**, **Apply Discount Action**, **Create Support Escalation**, **Emit Workflow Event**, **Send Webhook Handoff** et **Send Email Handoff**.
+
+Sous **Actions → Proposer des réductions**, les codes d’offre proviennent de deux sources :
+
+- **Codes ajoutés ici**, chacun avec son type d’offre et son pourcentage ou son montant ;
+- jusqu’à 20 [coupons importés de la boutique](/integrations/store-coupons), vérifiés de nouveau à chaque message.
+
+Définissez **Réduction maximale** et **Demander à un collègue au-delà de**, tous deux en pourcentage, pour que les offres respectent vos règles. Pour activer les coupons ou les réductions, il faut au moins une offre.
+
+**Create Coupon Code** donne toujours l’un de ces codes existants ; Upsurge ne crée et ne modifie jamais de réductions dans votre boutique. **Apply Discount Action** ne peut pas appliquer automatiquement une réduction sur les sites Shopify ou WooCommerce ; l’outil signale que le connecteur n’est pas pris en charge. Sur les sites installés avec une balise manuelle, il se comporte comme **Create Coupon Code** et donne un code existant.
+
+Les réponses aux questions passent par le point de terminaison habituel des messages. Les composants de produits et de réductions ne sont jamais acceptés directement à partir de données de composants rédigées par le modèle.
+
+## Personnalisation et transfert {#personalization-and-handoff}
+
+Lorsque **Personnaliser pour les clients identifiés** est activé pour la campagne et que le SDK fournit un utilisateur identifié ou un identifiant d’appareil, le système peut lire les champs consentis et autorisés pour le chatbot, ainsi que les centres d’intérêt du client et, pour les clients connectés, leur historique de commandes. Si l’option est désactivée, l’assistant n’utilise aucune de ces informations sur le client. Un contexte masqué peut contenir des préférences pertinentes, mais il est retiré avant l’enregistrement de la transcription ; le nom du client n’est utilisé que selon les règles décrites dans [Message d’accueil et réponses suggérées](#welcome-message-and-suggested-replies). La configuration publique n’expose jamais les valeurs du profil. Les informations personnelles telles que les adresses e-mail, les numéros de téléphone et les numéros de carte sont toujours masquées dans les transcriptions.
+
+Un transfert peut aller vers votre [Boîte de réception du support](/fr/support-inbox), un **Flux de travail**, un **Webhook** ou un **Courriel**. Un transfert par workflow exécute un workflow publié au moyen de son déclencheur de campagne.
+- **Boîte de réception du support :** sous **Transmettre à votre équipe**, sélectionnez **Votre équipe répond dans ce chat (Boîte de réception du support)** et saisissez l’**URL de la politique de confidentialité** (`https://`, obligatoire tant que l’option est activée). Votre équipe répond dans le chat du client, et le chat affiche un lien vers la politique de confidentialité à côté du champ facultatif d’e-mail pour les réponses.
+- **Moment de l’envoi :** les transferts partent une fois que le client a reçu sa réponse ; une destination lente ne retarde donc jamais le chat. Chaque destination reçoit au plus un transfert par conversation sur une période de 10 minutes, quelle que soit la formulation du client. Un transfert qu’Upsurge envoie de lui-même, par exemple lorsqu’une demande de réduction dépasse vos limites, n’empêche pas le client de demander ensuite à parler à votre équipe.
+- **URL de webhook :** ce doivent être des adresses `https` publiques. Les adresses privées et locales, ainsi que les redirections, sont refusées.
+- **Délais d’attente :** chaque envoi attend 5 secondes au maximum et est enregistré comme envoyé ou échoué.
+
+Validez la destination, les données envoyées, le consentement et la réponse en cas d’échec dans un environnement de préproduction avant d’activer la campagne.
+
+## Expériences {#experiments}
+
+Comparez des campagnes de chatbot complètes à la campagne actuelle avec [Expériences](/experiments). Chaque variante est une campagne de chatbot complète ; la campagne source sert de référence.
+
+## Liste de contrôle avant le lancement {#release-checklist}
+
+- Posez des questions prises en charge sur le catalogue et les conditions.
+- Posez une question hors sujet et vérifiez la réponse de sécurité.
+- Testez une information manquante, des produits indisponibles, l’échec d’un outil et un long historique de conversation.
+- Vérifiez les formulaires de questions, la présentation des produits, les états de réduction et le comportement sur mobile.
+- Vérifiez l’accueil et les réponses suggérées avec **Aperçu en tant que**, puis sur une page produit, dans le panier et en tant que client connecté.
+- Vérifiez le ciblage par localisation, page et appareil dans une session vierge.
+- Vérifiez que les événements de transfert et de réduction ne se déclenchent que pour des résultats réels.
+
+## Mesurer {#measure}
+
+La liste des chatbots comporte une colonne **Non affichée** pour les 30 derniers jours. Elle compte les fois où un chatbot était prêt alors qu’un autre était déjà affiché sur la page, au plus une fois par session de visiteur. Elle affiche 0 si cela ne s’est jamais produit, et un tiret si les statistiques ne peuvent pas répondre. Le décompte commence le jour où cette fonction a été lancée. Un chatbot dont le nombre est élevé perd régulièrement face à un autre ; mettez l’autre en pause, ou faites en sorte que leurs règles ne se chevauchent pas (consultez [Quel chatbot s’affiche](#which-chatbot-shows)).
+
+Suivez les ouvertures, les messages, les variantes d’instructions, les réponses affichées, les appels d’outils avec leurs réussites et leurs échecs, les demandes de transfert, les objectifs et les réductions accordées. L’observabilité du système enregistre aussi le modèle, l’identifiant, la variante et la version des instructions, le nombre d’informations récupérées, le résultat et le statut du transfert, pour une analyse encadrée.
+
+## Dépannage {#troubleshooting}
+
+- **Vous ne pouvez pas enregistrer ou publier ?** Suivez les champs signalés. Vérifiez le site, le nom de la campagne et la salutation. Prévoyez au moins une source de connaissances, une action et un déclencheur. Si le persona sélectionné a été supprimé, choisissez-en un autre ou désactivez **Utiliser un persona**.
+- **Pas de bouton du chat ?** Vérifiez le statut de la campagne, l’installation sur la boutique, les deux catégories de consentement, le ciblage et le délai du déclencheur. Un brouillon reste privé. Une règle d’audience masque le chatbot aux nouveaux visiteurs tant qu’Upsurge n’a pas d’historique pour eux : dans une nouvelle session, vous ne le verrez peut-être pas tout de suite.
+- **Le texte fonctionne, mais pas les appels ?** Vérifiez l’état de l’avatar et **Crédits de persona**. Si votre propre avatar a échoué, sélectionnez **Réessayer**. Pour un persona de départ en échec, choisissez un autre persona. Si un appel ne se connecte pas, vérifiez l’accès au micro dans le navigateur.
+- **Mauvaise voix ou mauvais nom ?** Enregistrez le persona, puis vérifiez le persona sélectionné dans la campagne et la salutation écrite. Enregistrez la campagne séparément.
+- **Réponses peu convaincantes ?** Vérifiez que le catalogue et les pages de vos conditions sont prêts, et que vos règles de page autorisent la source concernée. Posez de nouveau la question sur la boutique.
+- **Conflit d’enregistrement ?** Copiez vos modifications avant de recharger la dernière version, puis appliquez-les de nouveau.
+
+Pour le diagnostic par un développeur :
+
+- **Widget absent :** examinez `/chatbots/config`, le statut de la campagne, le jeton de ciblage, le déclencheur et la requête du module chargé à la demande.
+- **Message refusé :** vérifiez le jeton d’exécution, l’origine, le jeton de ciblage, la session et le périmètre de la campagne et du site.
+- **Réponses peu convaincantes :** vérifiez l’état des sources, le seuil de recherche d’informations, la portée des instructions, les citations et la disponibilité des produits.
+- **Aucun transfert :** vérifiez que la destination du transfert est configurée et, pour les workflows, que le workflow est publié.

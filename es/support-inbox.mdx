@@ -1,0 +1,107 @@
+---
+title: "Bandeja de entrada de soporte"
+description: "Responda a los visitantes que piden a su chatbot hablar con una persona, en su propio chat y, si ya se han ido, por correo electrónico."
+icon: "inbox"
+---
+
+**Panel → Bandeja de entrada de soporte** muestra las conversaciones en las que un visitante pidió a su chatbot hablar con una persona. Su equipo lee toda la conversación y responde, y la respuesta aparece en el chat del visitante en su sitio.
+
+## Activarla {#turn-it-on}
+
+La bandeja recibe tickets de las campañas de chatbot que pasan conversaciones a su equipo. Actívela en cada chatbot:
+
+1. Abra el chatbot y vaya a **Acciones**.
+2. Active **Pasar a su equipo** y, en **Enviarlo a**, seleccione **Su equipo responde en este chat (Bandeja de entrada de soporte)**. Funciona junto con los traspasos por correo electrónico y webhook.
+3. Introduzca la **URL de la política de privacidad**, una dirección `https://`. El chat la enlaza junto al campo de correo opcional en el que un visitante puede dejar una dirección para recibir respuestas. Mientras este traspaso esté activado, el chatbot no se puede guardar sin ella.
+
+A partir de ese momento:
+
+- Cuando un visitante pide hablar con una persona, el chatbot abre un ticket y le indica que alguien del equipo responderá en el chat.
+- Una vez que la conversación tiene un ticket, los mensajes del visitante llegan a su equipo en lugar de a la IA, incluso después de resolverlo, y no cuentan para sus mensajes de IA mensuales. Esto requiere el widget de chat del SDK 3.0.6; con un widget anterior, la IA sigue respondiendo.
+- Si más adelante desactiva el traspaso, la IA vuelve a responder en la conversación.
+
+## Responder {#reply}
+
+Seleccione un ticket para leer la conversación: los mensajes del visitante, las respuestas de la IA y las de su equipo, de la más antigua a la más reciente. Escriba una respuesta y seleccione **Enviar respuesta**. Aparece en el chat del visitante mientras lo tenga abierto.
+
+La bandeja se actualiza cada 15 segundos mientras está a la vista. Use los filtros **Mostrar** y **Sitio web** para acotar la lista; se muestran los 100 tickets actualizados más recientemente. El enlace a un ticket lo abre directamente.
+
+## Estados, prioridad y asignación {#statuses-priority-and-assignment}
+
+| Estado | Significado |
+| --- | --- |
+| **Abierto** | El visitante espera a su equipo. Todo ticket nuevo está abierto, y también cualquier ticket en el que el visitante vuelva a escribir. |
+| **Esperando al visitante** | Su equipo fue el último en responder. |
+| **Resuelto** | Terminado. Un mensaje del visitante lo vuelve a abrir. |
+
+Defina la **Prioridad** (baja, normal, alta o urgente) para señalar lo que necesita atención primero; los tickets de prioridad alta y urgente la muestran en la lista. **Asignarme** marca el ticket como suyo y **Quitar asignación** lo libera. El ticket muestra a quién está asignado.
+
+## Correos a los visitantes que se han ido {#email-to-visitors-who-have-left}
+
+En el chat, un visitante puede dejar una dirección de correo electrónico para recibir respuestas. Cuando no ve una respuesta, porque cerró el chat o salió de su sitio, Upsurge se la envía por correo:
+
+- 60 segundos después de cada respuesta que no haya visto en el chat, o en cuanto se vaya.
+- Cuando se va, todas las respuestas que no ha visto se envían en un solo correo. Una respuesta que ya vio, o que ya recibió por correo, nunca se vuelve a enviar.
+- El correo llega de “*Su sitio* via Upsurge” y pide al visitante que responda en el chat. Las respuestas a ese correo no se leen.
+- Si la dirección rechaza el correo, las respuestas se quedan en el chat hasta que el visitante indique otra. La dirección rechazada no se vuelve a aceptar en ese ticket y, después de tres direcciones rechazadas, no se acepta ninguna más.
+- Un visitante puede quitar su dirección en cualquier momento, también después de que usted resuelva el ticket.
+
+Un ticket con dirección muestra **Las respuestas que el visitante no vea en el chat también se le envían por correo electrónico**. Las personas del equipo con acceso a la Bandeja de entrada de soporte pueden ver en el ticket la dirección para respuestas.
+
+## Responder desde Zendesk o Intercom {#answer-in-zendesk-or-intercom-instead}
+
+Si su equipo ya trabaja en Zendesk o Intercom, los chats pueden llegar allí en lugar de a la Bandeja de entrada de soporte. El visitante sigue en el chat de su sitio y no nota ninguna diferencia. Su equipo responde en el servicio de ayuda y sus respuestas aparecen en el chat.
+
+1. Conecte Zendesk o Intercom en **Integraciones** ([Conexiones con terceros](/integrations/third-party-connections)).
+2. Abra el chatbot, vaya a **Acciones** y active **Pasar a su equipo** con **Su equipo responde en este chat**.
+3. En **Dónde responde su equipo**, elija su cuenta de Zendesk o Intercom en lugar de **Bandeja de entrada de soporte** y guarde. Se muestran todas las conexiones de Zendesk e Intercom; si una necesita reconectarse, aparece atenuada hasta que usted la reconecte en **Integraciones**. Si no tiene ninguna, el editor incluye un enlace a **Integraciones**. Si no aparece **Dónde responde su equipo**, el traspaso al servicio de ayuda aún no está disponible en su cuenta y los chats van a la Bandeja de entrada de soporte.
+
+La URL de la política de privacidad sigue siendo obligatoria. Si cambia la opción, el cambio se aplica a los chats nuevos; un chat que ya está en un servicio de ayuda permanece allí mientras se conserve la conversación, esté resuelta o no.
+
+Lo que ve su equipo:
+
+- **Zendesk:** un ticket con las etiquetas `upsurge` y `upsurge_chat`, cuyo solicitante es “Chat visitor” más cuatro caracteres. La conversación hasta ese momento es una nota privada. Los mensajes del visitante son comentarios públicos de ese solicitante, y los comentarios públicos de sus agentes van al chat. Las notas privadas siguen siendo privadas.
+- **Intercom:** una conversación de un contacto (lead) llamado “Chat visitor” más cuatro caracteres. Empieza con el mensaje del visitante, y una nota de administrador contiene la conversación hasta ese momento. Los mensajes del visitante son respuestas de ese contacto, y las respuestas de sus administradores van al chat. Las notas, las respuestas de bots y las del operador no se envían.
+- Si una respuesta solo contiene un archivo adjunto, el visitante ve un aviso de que su equipo envió algo que no se puede mostrar. Pida a sus agentes que lo describan con texto. Las respuestas de más de 4000 caracteres se recortan.
+- Al resolver el ticket de Zendesk o cerrar la conversación de Intercom, el chat se marca como resuelto. Si el visitante vuelve a escribir, se reabre en el servicio de ayuda. En Zendesk, un ticket cerrado no admite comentarios, así que el mensaje del visitante abre un ticket de seguimiento.
+- Con un webhook que funcione, las respuestas suelen llegar a un chat abierto en unos 20 segundos. Si el webhook deja de enviar actualizaciones, pueden tardar unos minutos.
+- Si un agente fusiona el ticket con otro ticket de Zendesk del mismo visitante, el chat lo sigue. Cuando el otro ticket pertenece a otro chat abierto del visitante, ese chat conserva la conversación y este se marca como resuelto. Si el visitante vuelve a escribir aquí, responda en la Bandeja de entrada de soporte. La fusión no genera un aviso de error de conexión.
+
+Si el visitante deja una dirección de correo para recibir respuestas, esta se queda en Upsurge y nunca se envía a su servicio de ayuda. Así se evita que su servicio de ayuda también le escriba: Upsurge le envía por correo las respuestas que no vio, como se describe arriba, y las notificaciones propias de su servicio de ayuda no tienen ninguna dirección a la que enviarse.
+
+En la Bandeja de entrada de soporte, estos chats siguen en la lista con **Respondido en Zendesk** o **Respondido en Intercom** y un enlace al servicio de ayuda. Allí son de solo lectura, para que se responda desde un único lugar. Su equipo no recibe avisos de Upsurge sobre ellos, porque su servicio de ayuda avisa a sus propios agentes.
+
+<span id="intercom-webhook" />
+
+### Configurar el webhook de Intercom {#set-up-the-intercom-webhook}
+
+Intercom solo avisa a Upsurge de una respuesta al instante si su app de Intercom le envía un webhook. Zendesk no necesita nada: Upsurge lo configura por su cuenta.
+
+1. En Intercom, abra la app que conectó en **Developer Hub** y vaya a **Webhooks**.
+2. Como URL del endpoint, indique la **URL de webhook** que aparece en su conexión de Intercom en **Integraciones** (use **Copiar URL**).
+3. Suscríbase a estos temas: `conversation.user.created`, `conversation.user.replied`, `conversation.admin.replied`, `conversation.admin.closed`, `conversation.admin.opened`, `contact.user.created` y `contact.user.updated`.
+4. Las conexiones creadas con un token de acceso privado también necesitan el secreto de cliente (client secret) de la app en la conexión, para que Upsurge pueda comprobar que cada webhook es realmente de Intercom.
+5. Si hizo la conexión antes de que se añadieran `conversation.admin.closed` y `conversation.admin.opened`, añada también esos dos temas. De lo contrario, el cierre y la reapertura de una conversación tardan unos minutos en llegar al chat.
+
+El editor muestra una advertencia debajo de una cuenta de Intercom mientras Upsurge no haya recibido de ella ningún webhook en los últimos 30 días. Envíe una respuesta de prueba en un chat para quitarla. Hasta entonces el chat funciona igualmente, solo que más despacio.
+
+### Si no se puede contactar con el servicio de ayuda {#if-the-helpdesk-cant-be-reached}
+
+El visitante nunca se queda esperando. El chat pasa a la Bandeja de entrada de soporte como un ticket normal si Upsurge no puede crear el ticket o la conversación, no puede enviar un mensaje durante 10 minutos o descubre que el ticket o la conversación se eliminó, o si su conexión se desconecta o se rechaza. Usted recibe un aviso **Falló el traspaso al servicio de ayuda** (como máximo uno por conexión y día), su equipo recibe el aviso habitual de ticket nuevo y la bandeja muestra el motivo encima de la conversación. Si la causa fue que no se pudo contactar con el servicio de ayuda durante 10 minutos, Upsurge también intenta dejar allí una nota privada para indicar que el chat se trasladó. El traslado va en un solo sentido: el chat no vuelve al servicio de ayuda, y la siguiente conversación del visitante se vincula con normalidad cuando usted restablece la conexión. Vuelva a conectar en **Integraciones**.
+
+### Privacidad y eliminación de datos {#privacy-and-erasure}
+
+En todo lo que recibe el servicio de ayuda se ocultan los mismos datos que en su Bandeja de entrada de soporte, y se envía a su propia cuenta de Zendesk o Intercom siguiendo sus instrucciones. El visitante aparece allí solo como “Chat visitor” con un identificador opaco, sin nombre ni correo electrónico.
+
+Cuando se eliminan los datos de un cliente en Upsurge, aquí se borran su conversación y el vínculo con el servicio de ayuda. El ticket o la conversación que ya está en su servicio de ayuda es suyo: elimínelo allí. Lo mismo ocurre con los chats que recibe por correo electrónico o webhook.
+
+## Permisos {#permissions}
+
+Un rol personalizado puede tener el área **Bandeja de entrada de soporte** en uno de dos niveles:
+
+| Nivel | Permite |
+| --- | --- |
+| **Sólo lectura** | Ver tickets y conversaciones |
+| **Leer y escribir** | También responder y cambiar el estado, la prioridad y la asignación |
+
+Los propietarios y administradores pueden hacer todo esto. Elija **Sólo lectura** si la persona únicamente debe seguir las conversaciones. Consulte [Equipo y roles](/workspace/team-and-roles).

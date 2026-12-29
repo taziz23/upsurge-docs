@@ -1,0 +1,105 @@
+---
+title: "Shopify-Bestellungen ohne die App verbinden"
+sidebarTitle: "Shopify-Bestellungen ohne die App"
+description: "Senden Sie bezahlte Bestellungen, Erstattungen und Stornierungen über Ihre eigenen Shopify-Webhooks an Upsurge, damit sie in Ihren Analysen zählen."
+keywords: ["Shopify","Shopify Manual Tag","Webhooks","Bestellungen","Erstattungen","Signaturgeheimnis","Umsatz","Einnahmen","Konversionen"]
+---
+
+Wenn Sie Shopify über [**Shopify Manual Tag**](/de/integrations/shopify-without-the-app) verbinden, meldet Shopify selbst Ihre Bestellungen an Upsurge. Sie legen drei Webhooks in Ihrem Shopify-Adminbereich an und fügen ein Signaturgeheimnis in Upsurge ein. Sie brauchen keine App.
+
+Wenn Sie die Upsurge App nutzen, überspringen Sie diese Seite. Die App sendet Ihre Bestellungen. Siehe [Shopify](/de/integrations/shopify).
+
+## Bevor Sie beginnen {#before-you-start}
+
+- Ihre Website in Upsurge verwendet **Shopify Manual Tag**. Um das zu prüfen, öffnen Sie **Dashboard → Websites**, bearbeiten Sie die Website und sehen Sie unter **Verbindung mit Shopify** nach.
+- Der Upsurge-Code ist in Ihrem Theme. Auf der Seite „Websites“ zeigt **Code in Ihr Theme einfügen** den Code und wohin er gehört. Siehe [Code einfügen](/de/integrations/shopify-without-the-app#add-the-code).
+- Sie können in Ihrem Shopify-Adminbereich die **Einstellungen** (Settings) öffnen.
+
+## Bestellungen verbinden {#connect-your-orders}
+
+<Steps>
+  <Step title="Adresse erstellen">
+    Öffnen Sie in Upsurge **Dashboard → Websites**. Unter Ihrer Shopify-Website finden Sie **Bestellungen verbinden**. Bei mehreren Websites steht auch der Name der Website im Titel: **Bestellungen von … verbinden**. Klicken Sie auf **Adresse erstellen** und dann auf **Adresse kopieren**. Geben Sie diese Adresse nicht weiter. Sie gehört nur zu dieser Website.
+  </Step>
+  <Step title="Drei Webhooks in Shopify anlegen">
+    Öffnen Sie in Shopify **Einstellungen > Benachrichtigungen > Webhooks** (Settings > Notifications > Webhooks). Legen Sie für jedes Ereignis einen Webhook an, alle mit der kopierten Adresse:
+
+    | Ereignis | Was es Upsurge meldet |
+    | --- | --- |
+    | **Order payment** | Eine Bestellung wurde bezahlt. |
+    | **Refund create** | Eine Bestellung wurde ganz oder teilweise erstattet. |
+    | **Order cancellation** | Eine Bestellung wurde storniert. |
+
+    Wählen Sie jeweils das Format **JSON** und die Version **2026-10**. Neue Webhooks beginnen mit einer anderen Version, ändern Sie sie also jedes Mal.
+  </Step>
+  <Step title="Signaturgeheimnis einfügen">
+    Kopieren Sie das Signaturgeheimnis von derselben Seite in Shopify. Fügen Sie es in Upsurge unter **Bestellungen verbinden** ein und klicken Sie auf **Geheimnis speichern**. Wir speichern es verschlüsselt und zeigen es nie wieder an. Mit dem Speichern wird auch die Umsatzzuordnung für die Website eingeschaltet.
+  </Step>
+  <Step title="Test senden">
+    Öffnen Sie in Shopify das Menü jedes Webhooks und wählen Sie **Send test**. Die Liste in Upsurge zeigt, wann der Test ankommt. Tests zählen nie als Verkäufe.
+  </Step>
+</Steps>
+
+Bestellungen zählen ab dem Moment, in dem Sie fertig sind. Frühere Bestellungen werden nicht importiert.
+
+[Übernehmen Sie als Nächstes Ihre Produkte](/de/integrations/shopify-products). Sie verwenden dieselbe Adresse und dasselbe Signaturgeheimnis.
+
+<Note>
+Senden Sie Käufe schon selbst an Upsurge, mit dem SDK oder von Ihrem eigenen Server? Beenden Sie das, wenn Sie Ihre Bestellungen verbinden. Sonst zählt jede Bestellung doppelt in **Einnahmen**.
+</Note>
+
+## Was als Verkauf zählt {#what-counts-as-a-sale}
+
+- Eine Bestellung zählt, wenn sie bezahlt ist, und zwar einmal, egal wie oft Shopify sie sendet.
+- Erstattungen und Stornierungen verringern den Wert, der den Kampagnen einer Bestellung zugerechnet wird, auch wenn sie in anderer Reihenfolge ankommen.
+- Hat ein Kunde in einer anderen Währung bezahlt, erscheinen die Beträge in der Währung Ihres Shops, zum Kurs dieser Bestellung.
+- Änderungen an einer Bestellung nach der Bezahlung werden nicht verfolgt, außer Erstattungen und Stornierung.
+
+## Wo Sie Ihre Bestellungen sehen {#where-you-see-your-orders}
+
+- **Dashboard → Analysen:** Bezahlte Bestellungen zählen in **Einnahmen**, **Konversionen** und **Conversion-Rate** und in den Diagrammen.
+- **Dashboard → Konversionen:** Hier steht jede Bestellung mit ihrem Wert und den Kampagnen, die dazu beigetragen haben. Die angezeigte Nummer ist die interne Bestell-ID von Shopify, nicht die kurze Nummer wie #1001.
+
+**Einnahmen** zeigt, was Bestellungen wert waren, als sie bezahlt wurden. Der Wert sinkt nach einer Erstattung oder Stornierung nicht.
+
+Verkäufe in Ihrem Ladengeschäft mit Shopify POS zählen hier nicht, denn bei diesen Zahlen geht es um Ihre Website.
+
+Bestellungen verraten nicht, wer der Kunde war. Wenn Sie nach Land, Gerät oder Traffic-Quelle filtern, sind sie nicht enthalten.
+
+## Wenn etwas nicht stimmt {#when-something-is-wrong}
+
+**Bestellungen verbinden** auf der Seite „Websites“ meldet, was es feststellt. Wir [benachrichtigen Sie](/workspace/notifications) auch, wenn das Signaturgeheimnis nicht passt und wenn keine Bestellungen mehr ankommen.
+
+| Meldung | Das ist zu tun |
+| --- | --- |
+| Das Signaturgeheimnis passt nicht | Kopieren Sie das Geheimnis noch einmal aus Shopify und klicken Sie auf **Geheimnis ersetzen**. Shopify erstellt ein neues, wenn dort jemand auf **Create new secret** klickt. |
+| Shopify sendet dies als XML | Ändern Sie das Format dieses Webhooks in **JSON**. |
+| Nachrichten kommen von einem anderen Shop | Wenn Sie zu diesem Shop gewechselt sind, speichern Sie dessen Signaturgeheimnis hier noch einmal. Jeder Shop hat sein eigenes. |
+| Bestellungen werden nicht gezählt | Die Umsatzzuordnung ist für diese Website ausgeschaltet. Schalten Sie sie unter **Website bearbeiten** ein. Bestellungen, die ankommen, solange sie ausgeschaltet ist, werden auch später nicht gezählt. |
+| Keine Bestellungen seit einem bestimmten Datum | Wenn Sie seitdem Bestellungen hatten, prüfen Sie, ob alle drei Bestell-Webhooks noch in Shopify sind und die richtige Adresse haben. Senden Sie dann für jeden einen Test. |
+
+<Warning>
+Shopify versucht etwa vier Stunden lang, jede Nachricht zuzustellen, und gibt dann auf, ohne eine Warnung in Ihrem Adminbereich. Schlagen Zustellungen immer wieder fehl, kann Shopify den Webhook auch löschen. Upsurge kann diese Bestellungen später nicht anfordern. Wenn Sie von uns hören, dass keine Bestellungen mehr ankommen, prüfen Sie Ihre Webhooks bald.
+</Warning>
+
+Wie lange wir warten, bis wir Ihnen Bescheid geben, hängt von Ihrem Shop ab: dreimal so lange wie der größte Abstand zwischen Ihren letzten Bestellungen, mindestens aber zwei Tage. Bei einem neuen Shop sind es mindestens zwei Wochen.
+
+## Was wir nicht behalten {#what-we-dont-keep}
+
+Die Nachrichten von Shopify enthalten Angaben über Ihre Kunden. Namen, E-Mail-Adressen, Telefonnummern, Anschriften, Kunden-IDs, Notizen und IP-Adressen verwerfen wir, bevor etwas gespeichert wird. Rabattcodes werden abgeglichen und dann entfernt. Wir behalten die Bestellnummer, die Adresse Ihres Shops, Beträge, Zeitpunkte, die Artikel, die Kunden über eine Schaltfläche von Upsurge hinzugefügt haben, sowie den Besuch und die Kampagnen, zu denen eine Bestellung gehört.
+
+## Zur Upsurge App wechseln {#move-to-the-upsurge-app}
+
+Sie können später von Ihren eigenen Webhooks zur Upsurge App wechseln. Die App lässt sich verknüpfen, wenn beides zutrifft:
+
+- Ihr Upsurge-Tarif wird nicht per Karte direkt bei Upsurge bezahlt. Tarife für die App werden über Shopify abgerechnet.
+- Ihr Upsurge-Konto hat nur diese eine Website.
+
+Nachdem Sie die App verknüpft haben:
+
+1. Entfernen Sie den Upsurge-Code aus Ihrem Theme oder Tag-Manager. Neben der App hat er keinen Nutzen. Bleibt er stehen, überlässt er der App das Zählen. Lesen Sie, [was sich sonst noch ändert](/de/integrations/shopify-without-the-app#move-to-the-upsurge-app).
+2. Löschen Sie die drei Webhooks in Shopify. Ihre Bestellungen sendet jetzt die App. Es schadet nicht, wenn Sie die Webhooks stehen lassen: Eine Bestellung, die auf beiden Wegen ankommt, zählt einmal.
+
+Wenn Sie auch Ihre Produkte auf diesem Weg übernommen haben, lesen Sie, [was mit ihnen geschieht](/de/integrations/shopify-products#move-to-the-upsurge-app).
+
+Bestellungen aus der Zeit vor dem Wechsel bleiben in Ihren Analysen.

@@ -1,0 +1,106 @@
+---
+title: "Das erste Ereignis senden und prüfen"
+sidebarTitle: "Erstes Ereignis"
+description: "Senden Sie ein Ereignis aus dem Shop und prüfen Sie, ob der Browser es überträgt und die Analysen es erfassen."
+---
+
+Bei der Initialisierung wird automatisch ein `page_view` eingereiht. Senden Sie als erstes eigenes Handelsereignis eine Produktansicht und leeren Sie danach die Warteschlange. So müssen Sie nicht auf das Standardintervall warten.
+
+## Produktansicht senden {#send-a-product-view}
+
+<Tabs>
+  <Tab title="SDK ist geladen">
+
+Führen Sie diesen Code aus, sobald `window.upsurge.isInitialized()` den Wert `true` zurückgibt:
+
+```js
+window.upsurge.trackProductView({
+  product_id: 'SKU-TRAIL-123',
+  product_name: 'Trail Runner',
+  product_category: 'Shoes',
+  product_price: 129.0,
+  currency: 'USD',
+});
+
+await window.upsurge.flush();
+```
+
+  </Tab>
+  <Tab title="Skript lädt noch">
+
+Reihen Sie beide Aufrufe nacheinander ein. Das SDK führt sie nach der Initialisierung aus:
+
+```js
+window.UpsurgeQueue = window.UpsurgeQueue || [];
+window.UpsurgeQueue.push([
+  'trackProductView',
+  {
+    product_id: 'SKU-TRAIL-123',
+    product_name: 'Trail Runner',
+    product_category: 'Shoes',
+    product_price: 129.0,
+    currency: 'USD',
+  },
+]);
+window.UpsurgeQueue.push(['flush']);
+```
+
+  </Tab>
+</Tabs>
+
+Verwenden Sie gleichbleibende Katalog-IDs. Geldfelder enthalten Zahlenwerte in der angegebenen Währung. Bleiben Sie in Ihrer gesamten Integration bei einer Schreibweise.
+
+## Netzwerkantwort prüfen {#verify-the-network-response}
+
+1. Öffnen Sie die Entwicklertools des Browsers und wählen Sie **Netzwerk**.
+2. Filtern Sie nach `events/batch`.
+3. Prüfen Sie, ob die Anfrage-URL Ihren Upsurge-Ursprung verwendet und nicht den Ursprung des Shops.
+4. Prüfen Sie, ob das SDK zuerst den Bootstrap mit `site_id` ausführt und den Batch dann mit `Authorization: Bearer <runtime_token>` und ohne API-Schlüssel sendet.
+5. Sehen Sie sich die Antwort an.
+
+Ein vollständig erfolgreicher Batch liefert `201` und einen Antworttext in dieser Form:
+
+```json
+{
+  "success": true,
+  "data": {
+    "processed": 2,
+    "succeeded": 2,
+    "failed": 0,
+    "results": [
+      {
+        "event_id": "evt_example_1",
+        "timestamp": "2026-07-11T20:00:00.000Z",
+        "success": true
+      },
+      {
+        "event_id": "evt_example_2",
+        "timestamp": "2026-07-11T20:00:00.010Z",
+        "success": true
+      }
+    ]
+  }
+}
+```
+
+`207` bedeutet, dass die Anfrage angenommen wurde, aber mindestens ein Ereignis fehlgeschlagen ist. Lesen Sie jeden Eintrag in `results`, bevor Sie den Batch als erfolgreich werten.
+
+## Analysen prüfen {#verify-analytics}
+
+1. Öffnen Sie **Dashboard → Analysen**.
+2. Wählen Sie einen Zeitraum, der den heutigen Tag enthält.
+3. Wählen Sie die verbundene Website aus oder lassen Sie den Website-Filter auf allen Websites stehen.
+4. Wählen Sie die First-Party-Datenquelle aus.
+5. Aktualisieren Sie die Seite, nachdem die Anfrage erfolgreich war.
+
+Die Ereignissummen und der Aktivitätsverlauf sollten die neue Aktivität enthalten. Je nach Analyse-Umgebung kann die Zusammenfassung der Daten nach der Antwort noch kurz dauern.
+
+## Checkliste zum Abschluss {#completion-checklist}
+
+- Das Core-Skript liefert `200`.
+- `window.upsurge.isInitialized()` gibt `true` zurück.
+- Die Batch-Anfrage geht an den Upsurge-Ursprung.
+- Der Batch meldet keine fehlgeschlagenen Ereignisse.
+- Die Analysen zeigen Aktivität für die richtige Website und den richtigen Zeitraum.
+
+Richten Sie als Nächstes alle [Handelsereignisse](/developers/sdk/event-tracking) ein oder erstellen Sie Ihr erstes [Overlay](/de/overlays) oder Ihren ersten [Chatbot](/de/chatbots).

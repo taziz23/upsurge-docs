@@ -1,0 +1,89 @@
+---
+title: "Conectar una tienda"
+description: "Registre la tienda e inicialice el SDK para navegador con su ID del sitio público."
+---
+
+Upsurge aloja el SDK para navegador de producción y las API de la plataforma. El SDK se carga desde `cdn.upsur.ge`; las solicitudes de eventos, configuración y widgets van a la API en `api.upsur.ge`. Registre primero el dominio de la tienda para que el tráfico de la plataforma se asocie con el sitio correcto.
+
+## Obtener el ID del sitio {#get-the-site-id}
+
+Siga la opción que corresponda a la situación de su espacio de trabajo.
+
+<Tabs>
+  <Tab title="Durante la configuración">
+
+Complete los cinco pasos del asistente de configuración. La pantalla final muestra el ID del sitio y un fragmento de instalación listo para pegar.
+
+  </Tab>
+  <Tab title="Añadir otro sitio">
+
+Abra **Panel → Sitios**, seleccione **Agregar sitio** y complete el formulario del sitio. Puede incluir el nuevo ID del sitio en el código de la tienda sin riesgo. Consulte [Sitios y claves API](/workspace/sites-and-api-keys).
+
+  </Tab>
+  <Tab title="Acceso a la API desde el servidor">
+
+Abra **Panel → Claves API** solo para integraciones REST de servidor a servidor. El SDK para navegador nunca usa estas claves.
+
+  </Tab>
+</Tabs>
+
+El ID del sitio es público. La seguridad en el navegador se basa en el token de ejecución de corta duración, vinculado al origen, que el SDK obtiene automáticamente. No depende de mantener en secreto el ID del sitio ni de CORS.
+
+## Añadir el script para navegador {#add-the-browser-script}
+
+Sustituya `site_replace_me` por el ID del sitio que aparece en el panel. Los orígenes de la CDN de producción y del panel son direcciones fijas de la plataforma.
+
+Las tiendas de Shopify pueden seguir la [guía ilustrada de configuración de la app de Shopify](/es/integrations/shopify) para instalar la app y configurar su app embed y sus bloques de app en el tema, en lugar de editar el código del tema. Las tiendas de WooCommerce pueden usar el plugin de Upsurge para WordPress.
+
+Para conectar Shopify sin la app, elija **Shopify Manual Tag** al añadir el sitio. Upsurge le muestra el código y en qué parte del tema va. Consulte [Conectar Shopify sin la app](/es/integrations/shopify-without-the-app). Los pasos siguientes son para otras plataformas.
+
+Añada esto lo antes posible dentro del `<head>` de la tienda:
+
+```html storefront.html
+<script>
+  window.UpsurgeQueue = window.UpsurgeQueue || [];
+  window.UpsurgeQueue.push([
+    'init',
+    {
+      siteId: 'site_replace_me',
+      conversionEventType: 'purchase',
+      respectDoNotTrack: true,
+    },
+  ]);
+</script>
+<script
+  async
+  src="https://cdn.upsur.ge/sdk/upsurge.min.js"
+></script>
+```
+
+Si la tienda envía una política de seguridad de contenido (Content Security Policy), permita los orígenes de la CDN y de la API como se describe en [Content Security Policy](/developers/sdk/installation#content-security-policy).
+
+## Poner en cola llamadas antes de que cargue el script {#queue-calls-made-before-the-script-loads}
+
+Como el script es asíncrono, añada las primeras llamadas como arrays:
+
+```html
+<script>
+  window.UpsurgeQueue.push([
+    'trackProductView',
+    {
+      product_id: 'SKU-TRAIL-123',
+      product_name: 'Trail Runner',
+      product_price: 129.0,
+      currency: 'USD',
+    },
+  ]);
+</script>
+```
+
+Tras la inicialización, el objeto de seguimiento está disponible como `window.upsurge` y puede llamar directamente a sus métodos.
+
+## Opciones de inicialización {#optional-initialization-choices}
+
+- `conversionEventType` puede ser `purchase` (valor predeterminado) o `checkout_complete`.
+- `respectDoNotTrack` es `false` de forma predeterminada; actívelo cuando su política de consentimiento exija que la señal DNT del navegador desactive el seguimiento.
+- `enableFingerprinting` es `false` de forma predeterminada y debe seguir siendo opcional.
+- el seguimiento automático de la primera vista de página y de la navegación en aplicaciones de una sola página está activado de forma predeterminada.
+
+Continúe con [Enviar y verificar el primer evento](/es/getting-started/first-event).
