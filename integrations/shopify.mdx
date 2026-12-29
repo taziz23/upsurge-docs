@@ -24,9 +24,11 @@ In Upsurge, open **Dashboard → Integrations**, choose **Shopify**, and select 
 
 ## 2. Open the Upsurge link flow
 
-Open Upsurge from your Shopify admin, then select **Link Upsurge** on App Home. Shopify sends you to the secure Upsurge connection page.
+Open Upsurge from your Shopify admin. The **Setup guide** starts with **Connect your store**. If it asks you to choose a plan first, select **Choose a plan**, pick one in Shopify, and come back. Then select **Connect Upsurge**. Shopify sends you to the secure Upsurge connection page.
 
-![Open the Upsurge link flow](/images/shopify-app/block_open-link-flow.png)
+If you closed the guide, open **Settings** in the app and select **Connect store**.
+
+![The first step of the Setup guide, with the Connect Upsurge button](/images/shopify-app/connect-your-store.png)
 
 ## 3. Choose an Upsurge site
 
@@ -36,17 +38,17 @@ Sign in to Upsurge if prompted. Under **Upsurge site**, choose a site you own or
 
 ## 4. Sync your store data
 
-On App Home, select **Start full sync** to import your catalog. To sync customers, select **Start profile sync** separately.
+In the app, open **Data sync** and select **Import products** to import your catalog. To import customers, select **Import profiles**. The **Setup guide** offers the same two imports, products first. After the first time, the buttons say **Import again**.
 
-Open **Dashboard → Customers → All customers** in Upsurge. The default **Active + imported** view includes eligible Shopify customers even before they sign in. Choose **Status → Imported** to see shoppers who have no matching profile. A shopper with a profile appears once under that profile’s status.
+Open **Dashboard → Customers → All customers** in Upsurge. The default **Active + imported** view includes eligible Shopify customers even before they sign in. Choose **Status → Imported** to see customers who have no matching profile. A customer with a profile appears once under that profile’s status.
 
 The [Shopify summary](/customers#shopify-imports) shows order counts and value ranges. A sync does not record a visit, grant consent, or start tracking. The storefront uses Shopify’s privacy controls to determine when tracking and personalization are allowed.
 
-![Sync your store data](/images/shopify-app/block_sync-store-data.png)
+![The Data sync page, with Import products and Import profiles](/images/shopify-app/data-sync.png)
 
 ## 5. Turn on consent-aware analytics
 
-Select **Activate Web Pixel** on App Home. The pixel sends storefront behavior only after Shopify's customer-privacy consent allows it. If the pixel is already active and you need to refresh its registration, use **Update Web Pixel** instead.
+In the **Setup guide**, under **Turn on storefront analytics**, select **Activate web pixel**. The same button is in the app under **Settings**. The pixel sends storefront behavior only after Shopify's customer-privacy consent allows it. If the pixel is already active and you need to refresh its registration, select **Update web pixel** there.
 
 ## Choose the storefront features you need
 
@@ -83,7 +85,7 @@ Select **Save**, then refresh the theme preview before checking the result. The 
 
 ## 8. Add an Upsurge recommendations block
 
-On a product, collection, home, or cart template, use Add block inside a compatible section, or use Add section and choose Apps. Select **Upsurge recommendations**, then place it where shoppers should see the recommendations.
+On a product, collection, home, or cart template, use Add block inside a compatible section, or use Add section and choose Apps. Select **Upsurge recommendations**, then place it where customers should see the recommendations.
 
 ### Choose the campaign and appearance
 
@@ -106,7 +108,7 @@ Use **Campaign ID (advanced)** only when you cannot use the picker. A picked cam
 
 With neither selected, the block checks active defaults for the page in order of creation. It uses the oldest one that matches the visitor’s audience or shows general recommendations when none qualify.
 
-In Upsurge, **Review** links to the theme editor. Open the existing block or add one, choose your campaign and save the theme. For manual bundles, enable bundle discounts in the Upsurge Shopify app before activating the campaign. See [Shopify setup](/recommendations#shopify-setup).
+In Upsurge, **Review** links to the theme editor. Open the existing block or add one, choose your campaign and save the theme. For manual bundles, select **Enable bundle discounts** under **Discounts** in the Upsurge Shopify app before activating the campaign. See [Shopify setup](/recommendations#shopify-setup).
 
 ## 9. Add and configure Upsurge Smart Search
 
@@ -152,7 +154,7 @@ Check the features you enabled:
 - **Recommendations and Smart Collections:** confirm the selected campaign or collection, product links, sorting, and any applicable search filters. Check a page that uses the template you edited.
 - **Embedded overlay:** check the campaign on the correct site, with its eligibility conditions met and the required visitor consent granted. Do not expect it to appear before consent.
 
-Return to Upsurge App Home and confirm linking, the data syncs you selected, the Web Pixel, and the theme embed show the expected status. Optional profile sync and recommendation blocks do not have to be completed when you are not using them.
+Go back to the app in Shopify admin. The **Setup guide** marks what is done: the connection, the imports, storefront analytics, the app embed, and recommendations. If you closed the guide, the app's home page shows the imports, storefront analytics, and the app embed under **Store data**. You can skip customer profiles and recommendation blocks when you don't use them. Their steps in the guide then stay open.
 
 ## Troubleshooting
 
@@ -160,10 +162,10 @@ Return to Upsurge App Home and confirm linking, the data syncs you selected, the
 
 - Store not enabled for the pilot: ask the Upsurge team to add the exact `myshopify.com` store domain to the pilot allowlist.
 - Install option is unavailable: if the dialog shows **Install URL unavailable** or **Shopify setup is temporarily unavailable. Try again later.**, wait and retry or contact Upsurge support.
-- Link expired: return to App Home and select **Link Upsurge** again. Each link can be used once and expires after ten minutes.
-- Sync stays pending or fails: refresh its status, then retry **Start full sync** or **Start profile sync** for the data type that needs attention.
+- Link expired: go back to the app and select **Connect Upsurge** again. Each link can be used once and expires after ten minutes.
+- An import doesn't finish: open **Data sync** and select **Refresh status**. If the import stopped, select **Retry import**. If the app says that Shopify didn't confirm the start, contact Upsurge support.
 - A synced customer is missing from **Imported**. Check the linked website, choose **Everyone**, clear list and search filters, and turn off **Anonymous visitors only**. Try **All statuses** to find a matching profile. Withdrawn or erased customers cannot reappear as imports after another sync.
-- Theme bootstrap is not observed: confirm you edited the intended theme, turned on **Upsurge storefront**, selected **Save**, and previewed that same theme.
+- **App embed** says **Not detected**: confirm you edited the intended theme, turned on **Upsurge storefront**, and selected **Save**. Then visit your storefront, so that Upsurge can detect it.
 
 ### Missing blocks, picker entries, or content
 
@@ -176,4 +178,4 @@ Return to Upsurge App Home and confirm linking, the data syncs you selected, the
 - If **Apps** is missing from **Add block**, try an app-compatible section or **Add section → Apps**. Some themes and sections do not support app blocks.
 - If an overlay is still missing, check its active **Embedded** campaign type, site, Campaign ID, targeting, and visitor consent in addition to the app embed.
 
-Discount and product-write capabilities remain optional. Enable them only when your Upsurge workflow needs them.
+Access to discounts and to product updates is optional. Turn it on only when you need it: **Enable coupon import** and **Enable bundle discounts** under **Discounts**, and **Allow product updates** under **Settings**.

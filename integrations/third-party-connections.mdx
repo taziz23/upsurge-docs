@@ -61,17 +61,16 @@ Connection states include `pending`, `connected`, `needs_attention`, and `revoke
 
 ### Shopify
 
-Shopify uses the **Upsurge-managed Shopify app**. Select **Install Upsurge Shopify app** in Integrations, approve the install in Shopify, then select **Link Upsurge** in the app to bind the store to an Upsurge site.
+Shopify uses the **Upsurge-managed Shopify app**. Select **Install Upsurge Shopify app** in Integrations, approve the install in Shopify, then select **Connect Upsurge** in the app to bind the store to an Upsurge site.
 
 Follow [Shopify app setup and configuration](/integrations/shopify) for the illustrated walkthrough, including app embed settings, recommendation blocks, Smart Search, and embedded overlays.
 
-From the app's home page in Shopify admin you can:
+In the app in Shopify admin you can:
 
-- **Start full sync** to import the catalog, and **Start profile sync** to import customers;
-- **Activate Web Pixel** for consent-aware storefront events;
-- **Open app embeds** to turn on **Upsurge storefront**; add recommendation, Smart Search, and embedded overlay blocks separately in the theme editor;
-- **Enable coupon import** to allow Upsurge to read existing discounts (optional `read_discounts` access);
-- **Allow product updates** to let authorized workflows update products (optional `write_products` access).
+- under **Data sync**, select **Import products** to import the catalog, and **Import profiles** to import customers;
+- under **Storefront**, select **Open app embeds** to turn on **Upsurge storefront**; add recommendation, Smart Search, and embedded overlay blocks separately in the theme editor;
+- under **Discounts**, select **Enable coupon import** to allow Upsurge to read existing discounts (optional `read_discounts` access);
+- under **Settings**, select **Activate web pixel** for consent-aware storefront events, and **Allow product updates** to let authorized workflows update products (optional `write_products` access).
 
 After linking, open the connection in **Dashboard → Integrations** and select **Sync connection**. It refreshes every supported data type at once — products and variants, customer profiles, order history, coupons, and linked segment membership — and shows whether each import started, was skipped, or needs attention. WooCommerce connections use the same **Sync connection** action. Shopify access tokens are held by the Upsurge Shopify app and are never entered or shown in the dashboard.
 
@@ -162,7 +161,7 @@ Shopify connections cannot be created through this API; the request is rejected 
 |---|---|
 | OAuth redirects back with an error | Provider app callback URL, client ID/secret, requested scopes, and the ten-minute authorization window |
 | **Check connection** fails | Credential permissions, token expiry, provider account access, and required connection settings |
-| Shopify store is missing or unlinked | Reopen the Upsurge Shopify app in Shopify admin and select **Link Upsurge** |
+| Shopify store is missing or unlinked | Reopen the Upsurge Shopify app in Shopify admin and select **Connect Upsurge** |
 | Workflow action is unavailable | The provider connection is `connected` and declares `workflow_action` |
-| Commerce sync is unavailable | WooCommerce or BigCommerce: the connection is connected and has an Upsurge site selected. Shopify: use **Sync connection**, or **Start full sync** in the app |
+| Commerce sync is unavailable | WooCommerce or BigCommerce: the connection is connected and has an Upsurge site selected. Shopify: use **Sync connection**, or **Data sync → Import products** in the app |
 | Google service account cannot write | The spreadsheet or folder is shared with the service-account email |

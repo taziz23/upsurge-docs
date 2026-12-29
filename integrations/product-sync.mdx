@@ -9,7 +9,7 @@ Product sync imports products from a connected commerce provider into the catalo
 
 | Provider | Imported data | How to sync |
 |---|---|---|
-| Shopify | Products, variants, images, price, inventory, status, handles, tags, metafields, and selected options | **Start full sync** in the Upsurge Shopify app, **Sync connection** in **Dashboard → Integrations**, or **Sync from Integration** in **Dashboard → Products** |
+| Shopify | Products, variants, images, price, inventory, status, handles, tags, metafields, and selected options | **Data sync → Import products** in the Upsurge Shopify app, **Sync connection** in **Dashboard → Integrations**, or **Sync from Integration** in **Dashboard → Products** |
 | WooCommerce | Products, variations, images, price, stock, status, SKU, categories, tags, attributes, and product meta | **Sync connection** in **Dashboard → Integrations**, or **Sync from Integration** in **Dashboard → Products** |
 | BigCommerce | Catalog products, variants, images, price, inventory, visibility, categories, and custom fields | **Sync from Integration** in **Dashboard → Products** |
 
@@ -19,7 +19,7 @@ Provider metafields, options, attributes, and meta become available as source fi
 
 1. Create the destination site in Upsurge.
 2. Connect the store:
-   - **Shopify:** install the Upsurge Shopify app and select **Link Upsurge**. See [Shopify setup](/integrations/third-party-connections#shopify).
+   - **Shopify:** install the Upsurge Shopify app and select **Connect Upsurge**. See [Shopify setup](/integrations/third-party-connections#shopify).
    - **WooCommerce or BigCommerce:** connect the provider in **Dashboard → Integrations** and select the destination site.
 3. Select **Check connection** for WooCommerce or BigCommerce connections.
 
@@ -29,7 +29,7 @@ For WooCommerce, the store URL must use HTTPS in production.
 
 ### Shopify
 
-Open the Upsurge Shopify app in Shopify admin and select **Start full sync**, select **Sync connection** on the Shopify connection in **Dashboard → Integrations**, or use **Sync from Integration** in **Dashboard → Products**. Each starts a full catalog refresh through the app. Shopify also sends product changes to Upsurge automatically after the store is linked.
+Open the Upsurge Shopify app in Shopify admin and select **Data sync → Import products** (**Import again** after the first time), select **Sync connection** on the Shopify connection in **Dashboard → Integrations**, or use **Sync from Integration** in **Dashboard → Products**. Each starts a full catalog refresh through the app. Shopify also sends product changes to Upsurge automatically after the store is linked.
 
 ### From the Products page
 
@@ -87,7 +87,7 @@ Provider webhooks are verified before they affect the catalog. If a webhook deli
 | Problem | Resolution |
 |---|---|
 | **Sync from Integration** is disabled | Connect WooCommerce or BigCommerce, or link Shopify through the Upsurge Shopify app, and select an Upsurge site. |
-| Request says the connection does not support product sync | Use **Start full sync** or **Sync connection** for Shopify. For other providers, confirm the connection is WooCommerce or BigCommerce and is connected. |
+| Request says the connection does not support product sync | For Shopify, use **Data sync → Import products** in the app or **Sync connection**. For other providers, confirm the connection is WooCommerce or BigCommerce and is connected. |
 | Products go to the wrong site | Correct `settings.website_id`, then run the sync again. |
 | Sync repeatedly needs attention | Verify credentials and provider scopes; check that the store URL/domain still matches the connected account. |
 | A mapped metafield or attribute is missing | Run a full sync so Upsurge fetches the source field, then check the mapping in **Product fields**. |
